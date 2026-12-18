@@ -1,0 +1,1330 @@
+{"id":"errors-spec.ts:7","tex":"1\\over 2\\over 3","options":{}}
+{"id":"errors-spec.ts:12","tex":"1\\over 2\\choose 3","options":{}}
+{"id":"errors-spec.ts:20","tex":"{1^}","options":{}}
+{"id":"errors-spec.ts:24","tex":"1_","options":{}}
+{"id":"errors-spec.ts:28","tex":"1^\\sqrt{2}","options":{}}
+{"id":"errors-spec.ts:36","tex":"\\alpha\\limits\\omega","options":{}}
+{"id":"errors-spec.ts:41","tex":"\\limits\\omega","options":{}}
+{"id":"errors-spec.ts:46","tex":"1^2^3","options":{}}
+{"id":"errors-spec.ts:48","tex":"1^{2+3}_4^5","options":{}}
+{"id":"errors-spec.ts:52","tex":"1'_2^3","options":{}}
+{"id":"errors-spec.ts:54","tex":"1^2'","options":{}}
+{"id":"errors-spec.ts:56","tex":"1^2_3'","options":{}}
+{"id":"errors-spec.ts:58","tex":"1'_2'","options":{}}
+{"id":"errors-spec.ts:62","tex":"1_2_3","options":{}}
+{"id":"errors-spec.ts:64","tex":"1_{2+3}^4_5","options":{}}
+{"id":"errors-spec.ts:71","tex":"\\begin{foo}bar\\end{foo}","options":{}}
+{"id":"errors-spec.ts:76","tex":"\\begin{pmatrix}1&2\\\\3&4\\end{bmatrix}+5","options":{}}
+{"id":"errors-spec.ts:82","tex":"\\begin{ma trix}x\\end{ma trix}","options":{}}
+{"id":"errors-spec.ts:87","tex":"\\begin{\\text{a}}","options":{}}
+{"id":"errors-spec.ts:90","tex":"\\begin{ma~trix}x\\end{ma~trix}","options":{}}
+{"id":"errors-spec.ts:96","tex":"\\begin{alignedat}{\\text{2}}a&b\\end{alignedat}","options":{}}
+{"id":"errors-spec.ts:101","tex":"\\begin{alignedat}{2.5}a&b\\end{alignedat}","options":{}}
+{"id":"errors-spec.ts:106","tex":"\\begin{alignedat}{0}a&b\\end{alignedat}","options":{}}
+{"id":"errors-spec.ts:115","tex":"\\text{\\sqrt2 is irrational}","options":{}}
+{"id":"errors-spec.ts:120","tex":"$","options":{}}
+{"id":"errors-spec.ts:124","tex":"\\'echec","options":{"strict":true}}
+{"id":"errors-spec.ts:132","tex":"2\\sqrt","options":{}}
+{"id":"errors-spec.ts:137","tex":"1^{2\\sqrt}","options":{}}
+{"id":"errors-spec.ts:142","tex":"\\sqrt\\over2","options":{}}
+{"id":"errors-spec.ts:150","tex":"\\xyz","options":{}}
+{"id":"errors-spec.ts:158","tex":"\\verb|hello","options":{}}
+{"id":"errors-spec.ts:162","tex":"\\verb|hello\nworld|","options":{}}
+{"id":"errors-spec.ts:173","tex":"{1+2}}","options":{}}
+{"id":"errors-spec.ts:177","tex":"x\\end{matrix}","options":{}}
+{"id":"errors-spec.ts:182","tex":"1&2","options":{}}
+{"id":"errors-spec.ts:189","tex":"\\left(1+2)","options":{}}
+{"id":"errors-spec.ts:194","tex":"{\\left(1+2}\\right)","options":{}}
+{"id":"errors-spec.ts:205","tex":"\\textcolor#ffffff{text}","options":{}}
+{"id":"errors-spec.ts:210","tex":"\\rule{1em}[2em]","options":{}}
+{"id":"errors-spec.ts:215","tex":"\\textcolor{#ffffff{text}","options":{}}
+{"id":"errors-spec.ts:220","tex":"\\rule[1em{2em}{3em}","options":{}}
+{"id":"errors-spec.ts:225","tex":"\\rule[1em","options":{}}
+{"id":"errors-spec.ts:230","tex":"\\textcolor{#123456","options":{}}
+{"id":"errors-spec.ts:238","tex":"\\sqrt{2","options":{}}
+{"id":"errors-spec.ts:245","tex":"\\sqrt[3","options":{}}
+{"id":"errors-spec.ts:250","tex":"\\sqrt[3{2}","options":{}}
+{"id":"errors-spec.ts:262","tex":"\\begin{matrix}1","options":{}}
+{"id":"errors-spec.ts:267","tex":"{\\begin{matrix}1}\\end{matrix}","options":{}}
+{"id":"errors-spec.ts:275","tex":"\\begin{array}{cba}\\end{array}","options":{}}
+{"id":"errors-spec.ts:287","tex":"\\bigl 1 + 2 \\bigr","options":{}}
+{"id":"errors-spec.ts:292","tex":"\\bigl(1+2\\bigr=3","options":{}}
+{"id":"errors-spec.ts:297","tex":"\\bigl{((}1+2\\bigr)3","options":{}}
+{"id":"errors-spec.ts:304","tex":"\\begin x\\end y","options":{}}
+{"id":"errors-spec.ts:315","tex":"\udcba ","options":{}}
+{"id":"errors-spec.ts:320","tex":"\\","options":{}}
+{"id":"errors-spec.ts:327","tex":"\\textcolor{1a2}{foo}","options":{}}
+{"id":"errors-spec.ts:335","tex":"\\rule{0}{2em}","options":{}}
+{"id":"errors-spec.ts:339","tex":"\\rule{1au}{2em}","options":{}}
+{"id":"errors-spec.ts:343","tex":"\\rule{em}{2em}","options":{}}
+{"id":"errors-spec.ts:352","tex":"Ą","options":{}}
+{"id":"katex-spec.ts:36","tex":"","options":{"strict":true}}
+{"id":"katex-spec.ts:40","tex":"    x    y    ","options":{"strict":true}}
+{"id":"katex-spec.ts:40","tex":"xy","options":{}}
+{"id":"katex-spec.ts:44","tex":"    x   ^ y    ","options":{"strict":true}}
+{"id":"katex-spec.ts:44","tex":"x^y","options":{}}
+{"id":"katex-spec.ts:52","tex":"\\frac{x}{y}","options":{}}
+{"id":"katex-spec.ts:67","tex":"\\begin{subarray}{c}a \\\\ b\\end{subarray}","options":{}}
+{"id":"katex-spec.ts:72","tex":"+-*\\cdot\\pm\\div","options":{}}
+{"id":"katex-spec.ts:90","tex":"=<>\\leq\\geq\\neq\\nleq\\ngeq\\cong","options":{}}
+{"id":"katex-spec.ts:91","tex":"\\not=\\not<\\not>\\not\\leq\\not\\geq\\not\\in","options":{}}
+{"id":"katex-spec.ts:119","tex":"\\mathinner{\\langle{\\psi}\\rangle}","options":{}}
+{"id":"katex-spec.ts:120","tex":"\\frac 1 {\\mathinner{\\langle{\\psi}\\rangle}}","options":{}}
+{"id":"katex-spec.ts:125","tex":"Ax2k\\omega\\Omega\\imath+","options":{}}
+{"id":"katex-spec.ts:134","tex":"\\frac{x}{y}","options":{"strict":true}}
+{"id":"katex-spec.ts:186","tex":"\\KaTeX","options":{}}
+{"id":"katex-spec.ts:192","tex":"x^2","options":{}}
+{"id":"katex-spec.ts:196","tex":"x_3","options":{}}
+{"id":"katex-spec.ts:200","tex":"x^2_3","options":{}}
+{"id":"katex-spec.ts:202","tex":"x_2^3","options":{}}
+{"id":"katex-spec.ts:206","tex":"^3","options":{}}
+{"id":"katex-spec.ts:207","tex":"^3+","options":{}}
+{"id":"katex-spec.ts:208","tex":"_2","options":{}}
+{"id":"katex-spec.ts:209","tex":"^3_2","options":{}}
+{"id":"katex-spec.ts:210","tex":"_2^3","options":{}}
+{"id":"katex-spec.ts:241","tex":"x_3^2","options":{}}
+{"id":"katex-spec.ts:254","tex":"x^x^x","options":{}}
+{"id":"katex-spec.ts:256","tex":"x_x_x","options":{}}
+{"id":"katex-spec.ts:258","tex":"x_x^x_x","options":{}}
+{"id":"katex-spec.ts:260","tex":"x_x^x^x","options":{}}
+{"id":"katex-spec.ts:262","tex":"x^x_x_x","options":{}}
+{"id":"katex-spec.ts:264","tex":"x^x_x^x","options":{}}
+{"id":"katex-spec.ts:268","tex":"x^{2+3}","options":{}}
+{"id":"katex-spec.ts:270","tex":"x_{3-2}","options":{}}
+{"id":"katex-spec.ts:272","tex":"x^{2+3}_3","options":{}}
+{"id":"katex-spec.ts:274","tex":"x^2_{3-2}","options":{}}
+{"id":"katex-spec.ts:276","tex":"x^{2+3}_{3-2}","options":{}}
+{"id":"katex-spec.ts:278","tex":"x_{3-2}^{2+3}","options":{}}
+{"id":"katex-spec.ts:280","tex":"x_3^{2+3}","options":{}}
+{"id":"katex-spec.ts:282","tex":"x_{3-2}^2","options":{}}
+{"id":"katex-spec.ts:286","tex":"x^{x^x}","options":{}}
+{"id":"katex-spec.ts:287","tex":"x^{x_x}","options":{}}
+{"id":"katex-spec.ts:288","tex":"x_{x^x}","options":{}}
+{"id":"katex-spec.ts:289","tex":"x_{x_x}","options":{}}
+{"id":"katex-spec.ts:293","tex":"A² + B²⁺³ + ¹²C + E₂³ + F₂₊₃","options":{}}
+{"id":"katex-spec.ts:293","tex":"A^{2} + B^{2+3} + ^{12}C + E_{2}^{3} + F_{2+3}","options":{}}
+{"id":"katex-spec.ts:297","tex":"\\hskip1em\\relax^2","options":{"strict":true}}
+{"id":"katex-spec.ts:301","tex":"x^\\relax 2","options":{}}
+{"id":"katex-spec.ts:302","tex":"x_\\relax 2","options":{}}
+{"id":"katex-spec.ts:302","tex":"x_2","options":{}}
+{"id":"katex-spec.ts:317","tex":"3\\nolimits_2^2","options":{}}
+{"id":"katex-spec.ts:318","tex":"\\sqrt\\limits_2^2","options":{}}
+{"id":"katex-spec.ts:319","tex":"45 +\\nolimits 45","options":{}}
+{"id":"katex-spec.ts:323","tex":"\\int\\limits_2^2 3","options":{}}
+{"id":"katex-spec.ts:324","tex":"\\sum\\nolimits_3^4 4","options":{}}
+{"id":"katex-spec.ts:328","tex":"\\int_2^2\\limits","options":{}}
+{"id":"katex-spec.ts:329","tex":"\\int^2\\nolimits_2","options":{}}
+{"id":"katex-spec.ts:330","tex":"\\int_2\\limits^2","options":{}}
+{"id":"katex-spec.ts:334","tex":"\\int_2\\nolimits^2\\limits 3","options":{}}
+{"id":"katex-spec.ts:335","tex":"\\int\\nolimits\\limits_2^2","options":{}}
+{"id":"katex-spec.ts:336","tex":"\\int\\limits\\limits\\limits_2^2","options":{}}
+{"id":"katex-spec.ts:345","tex":"\\int\\limits_2\\nolimits^2","options":{}}
+{"id":"katex-spec.ts:352","tex":"{xy}","options":{}}
+{"id":"katex-spec.ts:369","tex":"\\begingroup xy \\endgroup","options":{}}
+{"id":"katex-spec.ts:373","tex":"\\begingroup xy","options":{}}
+{"id":"katex-spec.ts:374","tex":"\\begingroup xy }","options":{}}
+{"id":"katex-spec.ts:390","tex":"\\begingroup x+ \\endgroup y","options":{}}
+{"id":"katex-spec.ts:390","tex":"x+y","options":{}}
+{"id":"katex-spec.ts:396","tex":"\\Large x","options":{}}
+{"id":"katex-spec.ts:397","tex":"abc {abc \\Large xyz} abc","options":{}}
+{"id":"katex-spec.ts:401","tex":"\\Large abc","options":{}}
+{"id":"katex-spec.ts:413","tex":"a \\Large abc","options":{}}
+{"id":"katex-spec.ts:424","tex":"a { b \\Large c } d","options":{}}
+{"id":"katex-spec.ts:435","tex":"\\sqrt[\\small 3]{x}","options":{}}
+{"id":"katex-spec.ts:436","tex":"\\def\\bold{\\bgroup\\bf\\let\\next= }\\bold{a}","options":{}}
+{"id":"katex-spec.ts:440","tex":"\\sqrt[\\color{red} 3]{x}","options":{}}
+{"id":"katex-spec.ts:445","tex":"\\sqrt[\\textstyle 3]{x}","options":{}}
+{"id":"katex-spec.ts:450","tex":"\\sqrt[\\tt 3]{x}","options":{}}
+{"id":"katex-spec.ts:458","tex":"\\div","options":{}}
+{"id":"katex-spec.ts:462","tex":"\\blue x","options":{}}
+{"id":"katex-spec.ts:466","tex":"\\frac 1 2","options":{}}
+{"id":"katex-spec.ts:470","tex":"\\blue","options":{}}
+{"id":"katex-spec.ts:474","tex":"\\frac","options":{}}
+{"id":"katex-spec.ts:476","tex":"\\frac 1","options":{}}
+{"id":"katex-spec.ts:480","tex":"\\redx","options":{}}
+{"id":"katex-spec.ts:484","tex":"\\frac12","options":{}}
+{"id":"katex-spec.ts:488","tex":"\\;x","options":{}}
+{"id":"katex-spec.ts:494","tex":"\\dfrac{x}{y}","options":{}}
+{"id":"katex-spec.ts:495","tex":"\\tfrac{x}{y}","options":{}}
+{"id":"katex-spec.ts:496","tex":"\\cfrac{x}{y}","options":{}}
+{"id":"katex-spec.ts:497","tex":"\\genfrac ( ] {0.06em}{0}{a}{b+c}","options":{}}
+{"id":"katex-spec.ts:498","tex":"\\genfrac ( ] {0.8pt}{}{a}{b+c}","options":{}}
+{"id":"katex-spec.ts:563","tex":"\\genfrac ( ] {0.06em}{0}{a}","options":{}}
+{"id":"katex-spec.ts:572","tex":"x \\atop y","options":{}}
+{"id":"katex-spec.ts:582","tex":"1 \\over x","options":{}}
+{"id":"katex-spec.ts:583","tex":"1+2i \\over 3+4i","options":{}}
+{"id":"katex-spec.ts:584","tex":"a+b \\brace c+d","options":{}}
+{"id":"katex-spec.ts:585","tex":"a+b \\brack c+d","options":{}}
+{"id":"katex-spec.ts:641","tex":"\\over x","options":{}}
+{"id":"katex-spec.ts:649","tex":"1 \\over","options":{}}
+{"id":"katex-spec.ts:657","tex":"\\displaystyle 1 \\over 2","options":{}}
+{"id":"katex-spec.ts:665","tex":"\\textstyle 1 \\over 2","options":{}}
+{"id":"katex-spec.ts:665","tex":"\\frac{\\textstyle 1}{2}","options":{}}
+{"id":"katex-spec.ts:666","tex":"{\\textstyle 1} \\over 2","options":{}}
+{"id":"katex-spec.ts:670","tex":"{1 \\over 2} \\over 3","options":{}}
+{"id":"katex-spec.ts:681","tex":"1 \\over 2 + 3 \\over 4","options":{}}
+{"id":"katex-spec.ts:684","tex":"1 \\over 2 \\choose 3","options":{}}
+{"id":"katex-spec.ts:697","tex":"\\genfrac {} {} {0.8pt}{}{a}{b+c}","options":{}}
+{"id":"katex-spec.ts:698","tex":"\\genfrac [ {} {0.8pt}{}{a}{b+c}","options":{}}
+{"id":"katex-spec.ts:702","tex":"x_{\\tfrac{1}{2}}","options":{}}
+{"id":"katex-spec.ts:702","tex":"x_{\\textstyle\\frac{1}{2}}","options":{}}
+{"id":"katex-spec.ts:706","tex":"x_{\\dfrac{a}{b}}","options":{}}
+{"id":"katex-spec.ts:706","tex":"x_{\\displaystyle\\frac{a}{b}}","options":{}}
+{"id":"katex-spec.ts:707","tex":"x_{y_{\\dfrac{a}{b}}}","options":{}}
+{"id":"katex-spec.ts:708","tex":"x_{y_{\\displaystyle\\frac{a}{b}}}","options":{}}
+{"id":"katex-spec.ts:713","tex":"\\mathsf{\\dfrac{ABC123}{xyz456}}","options":{}}
+{"id":"katex-spec.ts:714","tex":"\\mathsf{\\tfrac{ABC123}{xyz456}}","options":{}}
+{"id":"katex-spec.ts:715","tex":"\\mathsf{\\cfrac{ABC123}{xyz456}}","options":{}}
+{"id":"katex-spec.ts:716","tex":"\\mathsf{\\genfrac{}{}{0.8pt}{0}{ABC123}{xyz456}}","options":{}}
+{"id":"katex-spec.ts:729","tex":"a \\over b","options":{}}
+{"id":"katex-spec.ts:730","tex":"a \\atop b","options":{}}
+{"id":"katex-spec.ts:731","tex":"a \\choose b","options":{}}
+{"id":"katex-spec.ts:732","tex":"a \\brace b","options":{}}
+{"id":"katex-spec.ts:733","tex":"a \\brack b","options":{}}
+{"id":"katex-spec.ts:738","tex":"\\Huge{x}\\small{x}","options":{}}
+{"id":"katex-spec.ts:754","tex":"\\text{a b}","options":{}}
+{"id":"katex-spec.ts:755","tex":"\\text x","options":{}}
+{"id":"katex-spec.ts:757","tex":"\\text{a {b} \\blue{c} \\textcolor{#fff}{x} \\llap{x}}","options":{}}
+{"id":"katex-spec.ts:758","tex":"\\text{  a \\  }","options":{}}
+{"id":"katex-spec.ts:759","tex":"\\text {moo}","options":{}}
+{"id":"katex-spec.ts:760","tex":"\\text{a b%}","options":{}}
+{"id":"katex-spec.ts:761","tex":"\\text{\\sqrt{x}}","options":{}}
+{"id":"katex-spec.ts:762","tex":"\\text{sin}^2","options":{}}
+{"id":"katex-spec.ts:810","tex":"\\text{\\ \t\r \n \t\r  }","options":{}}
+{"id":"katex-spec.ts:810","tex":"\\text{\\ }","options":{}}
+{"id":"katex-spec.ts:825","tex":"\\text{graph: $y = mx + b$}","options":{"strict":true}}
+{"id":"katex-spec.ts:826","tex":"\\text{graph: \\(y = mx + b\\)}","options":{"strict":true}}
+{"id":"katex-spec.ts:830","tex":"\\text{hello $x + \\text{world $y$} + z$}","options":{"strict":true}}
+{"id":"katex-spec.ts:831","tex":"\\text{hello \\(x + \\text{world $y$} + z\\)}","options":{"strict":true}}
+{"id":"katex-spec.ts:832","tex":"\\text{hello $x + \\text{world \\(y\\)} + z$}","options":{"strict":true}}
+{"id":"katex-spec.ts:833","tex":"\\text{hello \\(x + \\text{world \\(y\\)} + z\\)}","options":{"strict":true}}
+{"id":"katex-spec.ts:837","tex":"\\(","options":{}}
+{"id":"katex-spec.ts:838","tex":"\\text{$\\(x\\)$}","options":{}}
+{"id":"katex-spec.ts:842","tex":"$x$","options":{}}
+{"id":"katex-spec.ts:843","tex":"\\text{\\($x$\\)}","options":{}}
+{"id":"katex-spec.ts:847","tex":"\\)","options":{}}
+{"id":"katex-spec.ts:848","tex":"\\text{\\)}","options":{}}
+{"id":"katex-spec.ts:853","tex":"\\text{$}","options":{}}
+{"id":"katex-spec.ts:857","tex":"\\text{$x\\)}","options":{}}
+{"id":"katex-spec.ts:858","tex":"\\text{\\(x$}","options":{}}
+{"id":"katex-spec.ts:862","tex":"a b\\, \\; \\! \\: \\> ~ \\thinspace \\medspace \\quad \\ ","options":{}}
+{"id":"katex-spec.ts:863","tex":"\\enspace \\thickspace \\qquad \\space \\nobreakspace","options":{}}
+{"id":"katex-spec.ts:867","tex":"\\text{\\textellipsis !}","options":{}}
+{"id":"katex-spec.ts:867","tex":"\\text{\\textellipsis!}","options":{}}
+{"id":"katex-spec.ts:871","tex":"\\text{a \\vdots b ⋮ d}","options":{}}
+{"id":"katex-spec.ts:877","tex":"\\lang\\N\\darr\\R\\dArr\\Z\\Darr\\alef\\rang","options":{}}
+{"id":"katex-spec.ts:878","tex":"\\alefsym\\uarr\\Alpha\\uArr\\Beta\\Uarr\\Chi","options":{}}
+{"id":"katex-spec.ts:879","tex":"\\clubs\\diamonds\\hearts\\spades\\cnums\\Complex","options":{}}
+{"id":"katex-spec.ts:880","tex":"\\Dagger\\empty\\harr\\Epsilon\\hArr\\Eta\\Harr\\exist","options":{}}
+{"id":"katex-spec.ts:881","tex":"\\image\\larr\\infin\\lArr\\Iota\\Larr\\isin\\Kappa","options":{}}
+{"id":"katex-spec.ts:882","tex":"\\Mu\\lrarr\\natnums\\lrArr\\Nu\\Lrarr\\Omicron","options":{}}
+{"id":"katex-spec.ts:883","tex":"\\real\\rarr\\plusmn\\rArr\\reals\\Rarr\\Reals\\Rho","options":{}}
+{"id":"katex-spec.ts:884","tex":"\\text{\\sect}\\sdot\\sub\\sube\\supe","options":{}}
+{"id":"katex-spec.ts:885","tex":"\\Tau\\thetasym\\weierp\\Zeta","options":{}}
+{"id":"katex-spec.ts:890","tex":"\\blue{x}","options":{}}
+{"id":"katex-spec.ts:891","tex":"\\redA{x}","options":{}}
+{"id":"katex-spec.ts:892","tex":"\\textcolor{#fA6}{x}","options":{}}
+{"id":"katex-spec.ts:893","tex":"\\textcolor{#fA6fA6}{x}","options":{}}
+{"id":"katex-spec.ts:894","tex":"\\textcolor{fA6fA6}{x}","options":{}}
+{"id":"katex-spec.ts:895","tex":"\\textcolor{bad-color}{x}","options":{}}
+{"id":"katex-spec.ts:896","tex":"\\textcolor{#fA6f1}{x}","options":{}}
+{"id":"katex-spec.ts:897","tex":"\\textcolor{#gA6}{x}","options":{}}
+{"id":"katex-spec.ts:898","tex":"\\color{#fA6}xy","options":{}}
+{"id":"katex-spec.ts:939","tex":"\\textcolor{#fA6}{xy}","options":{}}
+{"id":"katex-spec.ts:943","tex":"\\color{#fA6}xy","options":{"colorIsTextColor":false}}
+{"id":"katex-spec.ts:949","tex":"\\color{#fA6}xy","options":{"colorIsTextColor":true}}
+{"id":"katex-spec.ts:949","tex":"\\textcolor{#fA6}{x}y","options":{}}
+{"id":"katex-spec.ts:966","tex":"\\textcolor{#ff000080}{x}","options":{}}
+{"id":"katex-spec.ts:967","tex":"\\textcolor{#1234ABCD}{z}","options":{}}
+{"id":"katex-spec.ts:968","tex":"\\textcolor{#abc8}{w}","options":{}}
+{"id":"katex-spec.ts:981","tex":"\\textcolor{#ff00008g}{x}","options":{}}
+{"id":"katex-spec.ts:982","tex":"\\textcolor{#ff00008}{x}","options":{}}
+{"id":"katex-spec.ts:983","tex":"\\textcolor{#ff000080f}{x}","options":{}}
+{"id":"katex-spec.ts:995","tex":"\\text{a~ b}","options":{}}
+{"id":"katex-spec.ts:998","tex":"a~b","options":{}}
+{"id":"katex-spec.ts:1027","tex":"\\bigl |","options":{}}
+{"id":"katex-spec.ts:1028","tex":"\\bigl x","options":{}}
+{"id":"katex-spec.ts:1029","tex":"\\Biggr \\langle","options":{}}
+{"id":"katex-spec.ts:1030","tex":"\\bigl{|}","options":{}}
+{"id":"katex-spec.ts:1043","tex":"\\bigl{x}","options":{}}
+{"id":"katex-spec.ts:1078","tex":"\\overline{x}","options":{}}
+{"id":"katex-spec.ts:1093","tex":"\\rlap{\\,/}{=}","options":{}}
+{"id":"katex-spec.ts:1094","tex":"\\mathrlap{\\,/}{=}","options":{}}
+{"id":"katex-spec.ts:1095","tex":"{=}\\llap{/\\,}","options":{}}
+{"id":"katex-spec.ts:1096","tex":"{=}\\mathllap{/\\,}","options":{}}
+{"id":"katex-spec.ts:1097","tex":"\\sum_{\\clap{ABCDEFG}}","options":{}}
+{"id":"katex-spec.ts:1098","tex":"\\sum_{\\mathclap{ABCDEFG}}","options":{}}
+{"id":"katex-spec.ts:1102","tex":"\\mathrlap{\\frac{a}{b}}{=}","options":{}}
+{"id":"katex-spec.ts:1103","tex":"{=}\\mathllap{\\frac{a}{b}}","options":{}}
+{"id":"katex-spec.ts:1104","tex":"\\sum_{\\mathclap{\\frac{a}{b}}}","options":{}}
+{"id":"katex-spec.ts:1108","tex":"\\rlap{\\frac{a}{b}}{=}","options":{}}
+{"id":"katex-spec.ts:1109","tex":"{=}\\llap{\\frac{a}{b}}","options":{}}
+{"id":"katex-spec.ts:1110","tex":"\\sum_{\\clap{\\frac{a}{b}}}","options":{}}
+{"id":"katex-spec.ts:1114","tex":"\\mathrlap{\\,/}","options":{}}
+{"id":"katex-spec.ts:1121","tex":"\\rule{1em}{2em}","options":{}}
+{"id":"katex-spec.ts:1122","tex":"\\rule{1ex}{2em}","options":{}}
+{"id":"katex-spec.ts:1124","tex":"\\rule{1em}{em}","options":{}}
+{"id":"katex-spec.ts:1125","tex":"\\rule{1em}","options":{}}
+{"id":"katex-spec.ts:1126","tex":"\\rule{   01.24ex}{2.450   em   }","options":{}}
+{"id":"katex-spec.ts:1134","tex":"\\kern1au","options":{}}
+{"id":"katex-spec.ts:1136","tex":"\\kern em","options":{}}
+{"id":"katex-spec.ts:1168","tex":"\\rule{-1em}{- 0.2em}","options":{}}
+{"id":"katex-spec.ts:1175","tex":"\\text{a\\rule{1em}{2em}b}","options":{}}
+{"id":"katex-spec.ts:1180","tex":"\\kern{1em}","options":{}}
+{"id":"katex-spec.ts:1181","tex":"\\kern{1ex}","options":{}}
+{"id":"katex-spec.ts:1182","tex":"\\mkern{1mu}","options":{}}
+{"id":"katex-spec.ts:1183","tex":"a\\kern{1em}b","options":{}}
+{"id":"katex-spec.ts:1184","tex":"\\kern{1au}","options":{}}
+{"id":"katex-spec.ts:1185","tex":"\\kern{em}","options":{}}
+{"id":"katex-spec.ts:1188","tex":"\\kern1em","options":{}}
+{"id":"katex-spec.ts:1189","tex":"\\kern 1 ex","options":{}}
+{"id":"katex-spec.ts:1190","tex":"\\mkern 1mu","options":{}}
+{"id":"katex-spec.ts:1205","tex":"\\kern{-1em}","options":{}}
+{"id":"katex-spec.ts:1210","tex":"\\kern{+1em}","options":{}}
+{"id":"katex-spec.ts:1219","tex":"a\\mkern1mub","options":{}}
+{"id":"katex-spec.ts:1220","tex":"a\\mkern-1mub","options":{}}
+{"id":"katex-spec.ts:1221","tex":"a\\mkern-1mu b","options":{}}
+{"id":"katex-spec.ts:1263","tex":"\\kern-1em","options":{}}
+{"id":"katex-spec.ts:1268","tex":"\\kern+1em","options":{}}
+{"id":"katex-spec.ts:1273","tex":"a\\mkern\t-\r1  \n mu\nb","options":{}}
+{"id":"katex-spec.ts:1283","tex":"\\left( \\dfrac{x}{y} \\right)","options":{}}
+{"id":"katex-spec.ts:1284","tex":"\\left( \\dfrac{x}{y} \\right.","options":{}}
+{"id":"katex-spec.ts:1299","tex":"\\left( \\dfrac{x}{y}","options":{}}
+{"id":"katex-spec.ts:1300","tex":"\\dfrac{x}{y} \\right)","options":{}}
+{"id":"katex-spec.ts:1308","tex":"{ \\left( \\dfrac{x}{y} } \\right)","options":{}}
+{"id":"katex-spec.ts:1313","tex":"\\left$ \\dfrac{x}{y} \\right)","options":{}}
+{"id":"katex-spec.ts:1322","tex":"\\Bigl .","options":{}}
+{"id":"katex-spec.ts:1327","tex":"\\left( \\dfrac{x}{y} \\middle| \\dfrac{y}{z} \\right)","options":{}}
+{"id":"katex-spec.ts:1332","tex":"\\left( \\dfrac{x}{y} \\middle| \\dfrac{y}{z} \\middle/ \\dfrac{z}{q} \\right)","options":{}}
+{"id":"katex-spec.ts:1337","tex":"\\left( a^2 \\middle| \\left( b \\middle/ c \\right) \\right)","options":{}}
+{"id":"katex-spec.ts:1342","tex":"(\\middle|\\dfrac{x}{y})","options":{}}
+{"id":"katex-spec.ts:1349","tex":"\\left\\langle \\right\\rangle","options":{}}
+{"id":"katex-spec.ts:1349","tex":"\\left< \\right>","options":{}}
+{"id":"katex-spec.ts:1351","tex":"\\left\\lparen \\right\\rparen","options":{}}
+{"id":"katex-spec.ts:1351","tex":"\\left( \\right)","options":{}}
+{"id":"katex-spec.ts:1364","tex":"\\begin{matrix}a&b\\\\c&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1368","tex":"\\begin{array}{cc}a&b\\\\c&d\\end{array}","options":{}}
+{"id":"katex-spec.ts:1372","tex":"\\begin{aligned}\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:1373","tex":"\\begin{matrix}\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1377","tex":"\\begin{matrix}\\hline a&b\\\\ \\hline c&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1378","tex":"\\begin{matrix}\\hline a&b\\cr \\hline c&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1379","tex":"\\begin{matrix}\\hdashline a&b\\\\ \\hdashline c&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1384","tex":"\\begin{matrix}\\hline a\\\\ \\hdashline b\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1390","tex":"\\hline","options":{}}
+{"id":"katex-spec.ts:1394","tex":"\\begin{matrix}a&b\\\\c&d\\end{pmatrix}","options":{}}
+{"id":"katex-spec.ts:1398","tex":"\\begin{matrix}a&b\\\\c&d\\right{pmatrix}","options":{}}
+{"id":"katex-spec.ts:1402","tex":"\\begin{matrix}a&b\\\\c&d","options":{}}
+{"id":"katex-spec.ts:1406","tex":"{\\begin{matrix}a&b\\\\c&d}\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1410","tex":"\\begin{matrix}0&1\\over2&3\\\\4&5&6\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1414","tex":"\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}","options":{}}
+{"id":"katex-spec.ts:1420","tex":"\\begin{matrix}a&b\\cr c&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1425","tex":"\\begin{matrix}a&b\\cr[c]&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1429","tex":"\\begin{matrix}a&b\\\\ [c]&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1430","tex":"a\\\\ [b]","options":{}}
+{"id":"katex-spec.ts:1434","tex":"\\begin{matrix}a&b\\\\ c&d \\\\ \\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1439","tex":"\\def\\arraystretch{1.5}\\begin{matrix}a&b\\\\c&d\\end{matrix}","options":{}}
+{"id":"katex-spec.ts:1444","tex":"\\begin{matrix*}[r] a & -1 \\\\ -1 & d \\end{matrix*}","options":{}}
+{"id":"katex-spec.ts:1445","tex":"\\begin{pmatrix*}[r] a & -1 \\\\ -1 & d \\end{pmatrix*}","options":{}}
+{"id":"katex-spec.ts:1446","tex":"\\begin{bmatrix*}[r] a & -1 \\\\ -1 & d \\end{bmatrix*}","options":{}}
+{"id":"katex-spec.ts:1447","tex":"\\begin{Bmatrix*}[r] a & -1 \\\\ -1 & d \\end{Bmatrix*}","options":{}}
+{"id":"katex-spec.ts:1448","tex":"\\begin{vmatrix*}[r] a & -1 \\\\ -1 & d \\end{vmatrix*}","options":{}}
+{"id":"katex-spec.ts:1449","tex":"\\begin{Vmatrix*}[r] a & -1 \\\\ -1 & d \\end{Vmatrix*}","options":{}}
+{"id":"katex-spec.ts:1450","tex":"\\begin{matrix*} a & -1 \\\\ -1 & d \\end{matrix*}","options":{}}
+{"id":"katex-spec.ts:1451","tex":"\\begin{matrix*}[] a & -1 \\\\ -1 & d \\end{matrix*}","options":{}}
+{"id":"katex-spec.ts:1455","tex":"\\begin{matrix*}[r] a \\\\ -1 & d \\end{matrix*}","options":{}}
+{"id":"katex-spec.ts:1463","tex":"\\sqrt{x}","options":{}}
+{"id":"katex-spec.ts:1464","tex":"\\sqrt","options":{}}
+{"id":"katex-spec.ts:1481","tex":"\\Large\\sqrt[3]{x}","options":{}}
+{"id":"katex-spec.ts:1485","tex":"\\sqrt\\foo","options":{"macros":{"\\foo":"123"}}}
+{"id":"katex-spec.ts:1485","tex":"\\sqrt123","options":{}}
+{"id":"katex-spec.ts:1490","tex":"\\sqrt[2]\\foo","options":{"macros":{"\\foo":"123"}}}
+{"id":"katex-spec.ts:1490","tex":"\\sqrt[2]{123}","options":{}}
+{"id":"katex-spec.ts:1497","tex":"\\frac 2 3","options":{}}
+{"id":"katex-spec.ts:1502","tex":"\\frac{x}","options":{}}
+{"id":"katex-spec.ts:1503","tex":"\\textcolor{#fff}","options":{}}
+{"id":"katex-spec.ts:1505","tex":"\\llap","options":{}}
+{"id":"katex-spec.ts:1506","tex":"\\bigl","options":{}}
+{"id":"katex-spec.ts:1507","tex":"\\text","options":{}}
+{"id":"katex-spec.ts:1516","tex":"x^","options":{}}
+{"id":"katex-spec.ts:1517","tex":"x_","options":{}}
+{"id":"katex-spec.ts:1522","tex":"\\frac \\frac x y z","options":{}}
+{"id":"katex-spec.ts:1523","tex":"\\frac x \\frac y z","options":{}}
+{"id":"katex-spec.ts:1524","tex":"\\frac \\sqrt x y","options":{}}
+{"id":"katex-spec.ts:1525","tex":"\\frac x \\sqrt y","options":{}}
+{"id":"katex-spec.ts:1526","tex":"\\frac \\mathllap x y","options":{}}
+{"id":"katex-spec.ts:1527","tex":"\\frac x \\mathllap y","options":{}}
+{"id":"katex-spec.ts:1533","tex":"\\mathllap \\mathllap x","options":{}}
+{"id":"katex-spec.ts:1534","tex":"\\sqrt \\mathllap x","options":{}}
+{"id":"katex-spec.ts:1544","tex":"\\frac {\\frac x y} z","options":{}}
+{"id":"katex-spec.ts:1545","tex":"\\frac x {\\frac y z}","options":{}}
+{"id":"katex-spec.ts:1546","tex":"\\frac {\\sqrt x} y","options":{}}
+{"id":"katex-spec.ts:1547","tex":"\\frac x {\\sqrt y}","options":{}}
+{"id":"katex-spec.ts:1548","tex":"\\frac {\\mathllap x} y","options":{}}
+{"id":"katex-spec.ts:1549","tex":"\\frac x {\\mathllap y}","options":{}}
+{"id":"katex-spec.ts:1550","tex":"\\mathllap {\\frac x y}","options":{}}
+{"id":"katex-spec.ts:1551","tex":"\\mathllap {\\mathllap x}","options":{}}
+{"id":"katex-spec.ts:1552","tex":"\\sqrt {\\mathllap x}","options":{}}
+{"id":"katex-spec.ts:1562","tex":"x^\\sqrt x","options":{}}
+{"id":"katex-spec.ts:1563","tex":"x^\\mathllap x","options":{}}
+{"id":"katex-spec.ts:1564","tex":"x_\\sqrt x","options":{}}
+{"id":"katex-spec.ts:1565","tex":"x_\\mathllap x","options":{}}
+{"id":"katex-spec.ts:1575","tex":"x^{\\sqrt x}","options":{}}
+{"id":"katex-spec.ts:1576","tex":"x^{\\mathllap x}","options":{}}
+{"id":"katex-spec.ts:1577","tex":"x_{\\sqrt x}","options":{}}
+{"id":"katex-spec.ts:1578","tex":"x_{\\mathllap x}","options":{}}
+{"id":"katex-spec.ts:1587","tex":"x^\\imath","options":{}}
+{"id":"katex-spec.ts:1588","tex":"x_\\imath","options":{}}
+{"id":"katex-spec.ts:1592","tex":"x''''","options":{}}
+{"id":"katex-spec.ts:1593","tex":"x_2''","options":{}}
+{"id":"katex-spec.ts:1594","tex":"x''_2","options":{}}
+{"id":"katex-spec.ts:1598","tex":"\\sqrt^23","options":{}}
+{"id":"katex-spec.ts:1599","tex":"\\frac^234","options":{}}
+{"id":"katex-spec.ts:1600","tex":"\\frac2^34","options":{}}
+{"id":"katex-spec.ts:1604","tex":"\\sqrt2^3","options":{}}
+{"id":"katex-spec.ts:1605","tex":"\\frac23^4","options":{}}
+{"id":"katex-spec.ts:1609","tex":"\\sqrt \\frac x y","options":{}}
+{"id":"katex-spec.ts:1610","tex":"\\sqrt \\text x","options":{}}
+{"id":"katex-spec.ts:1611","tex":"x^\\frac x y","options":{}}
+{"id":"katex-spec.ts:1612","tex":"x_\\text x","options":{}}
+{"id":"katex-spec.ts:1617","tex":"\\frac \\left( x \\right) y","options":{}}
+{"id":"katex-spec.ts:1618","tex":"\\frac x \\left( y \\right)","options":{}}
+{"id":"katex-spec.ts:1619","tex":"\\mathllap \\left( x \\right)","options":{}}
+{"id":"katex-spec.ts:1620","tex":"\\sqrt \\left( x \\right)","options":{}}
+{"id":"katex-spec.ts:1621","tex":"x^\\left( x \\right)","options":{}}
+{"id":"katex-spec.ts:1631","tex":"\\frac {\\left( x \\right)} y","options":{}}
+{"id":"katex-spec.ts:1632","tex":"\\frac x {\\left( y \\right)}","options":{}}
+{"id":"katex-spec.ts:1633","tex":"\\mathllap {\\left( x \\right)}","options":{}}
+{"id":"katex-spec.ts:1634","tex":"\\sqrt {\\left( x \\right)}","options":{}}
+{"id":"katex-spec.ts:1635","tex":"x^{\\left( x \\right)}","options":{}}
+{"id":"katex-spec.ts:1646","tex":"\\int_i^n","options":{}}
+{"id":"katex-spec.ts:1647","tex":"\\iint_i^n","options":{}}
+{"id":"katex-spec.ts:1648","tex":"\\iiint_i^n","options":{}}
+{"id":"katex-spec.ts:1649","tex":"\\int\\nolimits_i^n","options":{}}
+{"id":"katex-spec.ts:1650","tex":"\\iint\\nolimits_i^n","options":{}}
+{"id":"katex-spec.ts:1651","tex":"\\iiint\\nolimits_i^n","options":{}}
+{"id":"katex-spec.ts:1652","tex":"\\oint_i^n","options":{}}
+{"id":"katex-spec.ts:1653","tex":"\\oiint_i^n","options":{}}
+{"id":"katex-spec.ts:1654","tex":"\\oiiint_i^n","options":{}}
+{"id":"katex-spec.ts:1655","tex":"\\oint\\nolimits_i^n","options":{}}
+{"id":"katex-spec.ts:1656","tex":"\\oiint\\nolimits_i^n","options":{}}
+{"id":"katex-spec.ts:1657","tex":"\\oiiint\\nolimits_i^n","options":{}}
+{"id":"katex-spec.ts:1658","tex":"\\mathop{\\int}","options":{}}
+{"id":"katex-spec.ts:1659","tex":"\\mathop \\int","options":{}}
+{"id":"katex-spec.ts:1665","tex":"\\displaystyle x","options":{}}
+{"id":"katex-spec.ts:1666","tex":"\\textstyle x","options":{}}
+{"id":"katex-spec.ts:1667","tex":"\\scriptstyle x","options":{}}
+{"id":"katex-spec.ts:1668","tex":"\\scriptscriptstyle x","options":{}}
+{"id":"katex-spec.ts:1680","tex":"a b { c d \\displaystyle e f } g h","options":{}}
+{"id":"katex-spec.ts:1695","tex":"\\displaystyle","options":{}}
+{"id":"katex-spec.ts:1696","tex":"\\textstyle","options":{}}
+{"id":"katex-spec.ts:1697","tex":"\\scriptstyle","options":{}}
+{"id":"katex-spec.ts:1698","tex":"\\scriptscriptstyle","options":{}}
+{"id":"katex-spec.ts:1708","tex":"\\text{\\sf $x$}","options":{}}
+{"id":"katex-spec.ts:1708","tex":"\\textsf{$x$}","options":{}}
+{"id":"katex-spec.ts:1717","tex":"\\textsf{$\\text{x}$}","options":{}}
+{"id":"katex-spec.ts:1725","tex":"\\mathsf{\\begin{matrix}x\\end{matrix}}","options":{}}
+{"id":"katex-spec.ts:1726","tex":"\\mathsf{\\begin{array}{c}x\\end{array}}","options":{}}
+{"id":"katex-spec.ts:1736","tex":"\\mathsf{\\begin{CD}A @>x>> B\\end{CD}}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:1736","tex":"\\mathsf{\\begin{CD}A @>x>> B\\end{CD}}","options":{}}
+{"id":"katex-spec.ts:1747","tex":"\\mathsf{\\text{x}}","options":{}}
+{"id":"katex-spec.ts:1748","tex":"\\mathsf{\\raisebox{2pt}{x}}","options":{}}
+{"id":"katex-spec.ts:1749","tex":"\\mathsf{\\fbox{x}}","options":{}}
+{"id":"katex-spec.ts:1750","tex":"\\mathsf{\\colorbox{red}{x}}","options":{}}
+{"id":"katex-spec.ts:1751","tex":"\\mathsf{\\fcolorbox{blue}{red}{x}}","options":{}}
+{"id":"katex-spec.ts:1752","tex":"\\mathsf{\\angl{x}}","options":{}}
+{"id":"katex-spec.ts:1753","tex":"\\mathsf{\\hbox{x}}","options":{}}
+{"id":"katex-spec.ts:1766","tex":"\\scriptstyle \\hbox{$x$}","options":{}}
+{"id":"katex-spec.ts:1767","tex":"\\scriptstyle \\fbox{$x$}","options":{}}
+{"id":"katex-spec.ts:1768","tex":"\\scriptstyle \\colorbox{red}{$x$}","options":{}}
+{"id":"katex-spec.ts:1769","tex":"\\scriptstyle \\fcolorbox{blue}{red}{$x$}","options":{}}
+{"id":"katex-spec.ts:1780","tex":"\\mathrm x","options":{}}
+{"id":"katex-spec.ts:1781","tex":"\\mathbb x","options":{}}
+{"id":"katex-spec.ts:1782","tex":"\\mathit x","options":{}}
+{"id":"katex-spec.ts:1783","tex":"\\mathnormal x","options":{}}
+{"id":"katex-spec.ts:1784","tex":"\\mathrm {x + 1}","options":{}}
+{"id":"katex-spec.ts:1785","tex":"\\mathbb {x + 1}","options":{}}
+{"id":"katex-spec.ts:1786","tex":"\\mathit {x + 1}","options":{}}
+{"id":"katex-spec.ts:1787","tex":"\\mathnormal {x + 1}","options":{}}
+{"id":"katex-spec.ts:1791","tex":"\\mathcal{ABC123}","options":{}}
+{"id":"katex-spec.ts:1792","tex":"\\mathfrak{abcABC123}","options":{}}
+{"id":"katex-spec.ts:1812","tex":"\\mathcal C","options":{}}
+{"id":"katex-spec.ts:1816","tex":"\\mathfrak C","options":{}}
+{"id":"katex-spec.ts:1822","tex":"\\mathbb{R \\neq \\mathrm{R}}","options":{}}
+{"id":"katex-spec.ts:1835","tex":"\\textcolor{blue}{\\mathbb R}","options":{}}
+{"id":"katex-spec.ts:1845","tex":"\\mathbb \\mathrm R","options":{}}
+{"id":"katex-spec.ts:1849","tex":"\\mathbf{a\\mathrm{b}c}","options":{}}
+{"id":"katex-spec.ts:1860","tex":"e^\\mathbf{x}","options":{}}
+{"id":"katex-spec.ts:1864","tex":"a\\boldsymbol{}b\\boldsymbol{=}c\\boldsymbol{+}d\\boldsymbol{++}e\\boldsymbol{xyz}f","options":{}}
+{"id":"katex-spec.ts:1865","tex":"+ x","options":{}}
+{"id":"katex-spec.ts:1869","tex":"\\rm xyz","options":{}}
+{"id":"katex-spec.ts:1869","tex":"\\mathrm{xyz}","options":{}}
+{"id":"katex-spec.ts:1870","tex":"\\sf xyz","options":{}}
+{"id":"katex-spec.ts:1870","tex":"\\mathsf{xyz}","options":{}}
+{"id":"katex-spec.ts:1871","tex":"\\tt xyz","options":{}}
+{"id":"katex-spec.ts:1871","tex":"\\mathtt{xyz}","options":{}}
+{"id":"katex-spec.ts:1872","tex":"\\bf xyz","options":{}}
+{"id":"katex-spec.ts:1872","tex":"\\mathbf{xyz}","options":{}}
+{"id":"katex-spec.ts:1873","tex":"\\it xyz","options":{}}
+{"id":"katex-spec.ts:1873","tex":"\\mathit{xyz}","options":{}}
+{"id":"katex-spec.ts:1874","tex":"\\cal xyz","options":{}}
+{"id":"katex-spec.ts:1874","tex":"\\mathcal{xyz}","options":{}}
+{"id":"katex-spec.ts:1880","tex":"\\pmb{\\mu}","options":{}}
+{"id":"katex-spec.ts:1881","tex":"\\pmb{=}","options":{}}
+{"id":"katex-spec.ts:1882","tex":"\\pmb{+}","options":{}}
+{"id":"katex-spec.ts:1883","tex":"\\pmb{\\frac{x^2}{x_1}}","options":{}}
+{"id":"katex-spec.ts:1884","tex":"\\pmb{}","options":{}}
+{"id":"katex-spec.ts:1885","tex":"\\def\\x{1}\\pmb{\\x\\def\\x{2}}","options":{}}
+{"id":"katex-spec.ts:1885","tex":"\\pmb{1}","options":{}}
+{"id":"katex-spec.ts:1891","tex":"\\raisebox{5pt}{text}","options":{"strict":true}}
+{"id":"katex-spec.ts:1892","tex":"\\raisebox{-5pt}{text}","options":{"strict":true}}
+{"id":"katex-spec.ts:1896","tex":"\\vcenter{\\frac a b}","options":{"strict":false}}
+{"id":"katex-spec.ts:1900","tex":"\\raisebox{5pt}{\\frac a b}","options":{"strict":false}}
+{"id":"katex-spec.ts:1901","tex":"\\raisebox{-5pt}{\\frac a b}","options":{"strict":false}}
+{"id":"katex-spec.ts:1905","tex":"\\hbox{\\frac a b}","options":{"strict":false}}
+{"id":"katex-spec.ts:1909","tex":"\\raisebox5pt{text}","options":{"strict":true}}
+{"id":"katex-spec.ts:1910","tex":"\\raisebox-5pt{text}","options":{"strict":true}}
+{"id":"katex-spec.ts:1914","tex":"a + \\vcenter{\\hbox{$\\frac{\\frac a b}c$}}","options":{"strict":true}}
+{"id":"katex-spec.ts:1921","tex":"a^2 + b^2 = c^2 % Pythagoras' Theorem\n","options":{}}
+{"id":"katex-spec.ts:1925","tex":"% comment\n","options":{}}
+{"id":"katex-spec.ts:1929","tex":"% comment 1\n% comment 2\n","options":{}}
+{"id":"katex-spec.ts:1933","tex":"x_3 %comment\n^2","options":{}}
+{"id":"katex-spec.ts:1934","tex":"x^ %comment\n{2}","options":{}}
+{"id":"katex-spec.ts:1934","tex":"x^{2}","options":{}}
+{"id":"katex-spec.ts:1935","tex":"x^ %comment\n\\frac{1}{2}","options":{}}
+{"id":"katex-spec.ts:1935","tex":"x^\\frac{1}{2}","options":{}}
+{"id":"katex-spec.ts:1939","tex":"\\kern{1 %kern\nem}","options":{}}
+{"id":"katex-spec.ts:1940","tex":"\\kern1 %kern\nem","options":{}}
+{"id":"katex-spec.ts:1941","tex":"\\color{#f00%red\n}","options":{}}
+{"id":"katex-spec.ts:1945","tex":"%comment\n{2}","options":{}}
+{"id":"katex-spec.ts:1945","tex":"{2}","options":{}}
+{"id":"katex-spec.ts:1955","tex":"\\def\\foo{1 %}\n2}\n\\foo","options":{}}
+{"id":"katex-spec.ts:1955","tex":"12","options":{}}
+{"id":"katex-spec.ts:1959","tex":"\\def\\foo{1\n2}\nx %\\foo\n","options":{}}
+{"id":"katex-spec.ts:1959","tex":"x","options":{}}
+{"id":"katex-spec.ts:1963","tex":"x%y","options":{"strict":true}}
+{"id":"katex-spec.ts:1964","tex":"x%y","options":{"strict":false}}
+{"id":"katex-spec.ts:1968","tex":"\\text{hello% comment 1\nworld}","options":{}}
+{"id":"katex-spec.ts:1968","tex":"\\text{helloworld}","options":{}}
+{"id":"katex-spec.ts:1969","tex":"\\text{hello% comment\n\nworld}","options":{}}
+{"id":"katex-spec.ts:1969","tex":"\\text{hello world}","options":{}}
+{"id":"katex-spec.ts:1973","tex":"5 % comment\n","options":{}}
+{"id":"katex-spec.ts:1973","tex":"5","options":{}}
+{"id":"katex-spec.ts:1979","tex":"\\mathbb{R}","options":{}}
+{"id":"katex-spec.ts:1984","tex":"\\mathrm{R}","options":{}}
+{"id":"katex-spec.ts:1989","tex":"\\mathcal{R}","options":{}}
+{"id":"katex-spec.ts:1994","tex":"\\mathfrak{R}","options":{}}
+{"id":"katex-spec.ts:1999","tex":"\\text{R}","options":{}}
+{"id":"katex-spec.ts:2004","tex":"\\textit{R}","options":{}}
+{"id":"katex-spec.ts:2009","tex":"\\text{\\textit{R}}","options":{}}
+{"id":"katex-spec.ts:2014","tex":"\\textup{R}","options":{}}
+{"id":"katex-spec.ts:2016","tex":"\\textit{\\textup{R}}","options":{}}
+{"id":"katex-spec.ts:2018","tex":"\\textup{\\textit{R}}","options":{}}
+{"id":"katex-spec.ts:2023","tex":"\\text{R\\textit{S}T}","options":{}}
+{"id":"katex-spec.ts:2030","tex":"\\textbf{R }","options":{}}
+{"id":"katex-spec.ts:2035","tex":"\\textmd{R}","options":{}}
+{"id":"katex-spec.ts:2037","tex":"\\textbf{\\textmd{R}}","options":{}}
+{"id":"katex-spec.ts:2039","tex":"\\textmd{\\textbf{R}}","options":{}}
+{"id":"katex-spec.ts:2044","tex":"\\textsf{R}","options":{}}
+{"id":"katex-spec.ts:2049","tex":"\\textsf{\\textit{R}G\\textbf{B}}","options":{}}
+{"id":"katex-spec.ts:2056","tex":"\\textsf{\\textbf{$\\mathrm{A}$}}","options":{}}
+{"id":"katex-spec.ts:2061","tex":"\\textsf{\\textbf{$\\mathrm{\\textsf{A}}$}}","options":{}}
+{"id":"katex-spec.ts:2066","tex":"\\texttt{R}","options":{}}
+{"id":"katex-spec.ts:2075","tex":"\\mathbb{\\textcolor{blue}{R}}","options":{}}
+{"id":"katex-spec.ts:2086","tex":"\\mathbf A = \\mathbf a","options":{}}
+{"id":"katex-spec.ts:2109","tex":"\\sqrt{123}","options":{}}
+{"id":"katex-spec.ts:2135","tex":"\\widetilde{ABCD}","options":{}}
+{"id":"katex-spec.ts:2283","tex":"\\text{for }","options":{}}
+{"id":"katex-spec.ts:2290","tex":"\\text{graph: $y = mx + b$}","options":{}}
+{"id":"katex-spec.ts:2302","tex":"\\includegraphics[height=0.9em, totalheight=0.9em, width=0.9em, alt=KA logo]{https://cdn.kastatic.org/images/apple-touch-icon-57x57-precomposed.new.png}","options":{"trust":true}}
+{"id":"katex-spec.ts:2310","tex":"\\includegraphics[height=0.9em, totalheight=0.9em, width=0.9em, alt=KA logo]{https://cdn.kastatic.org/images/apple-touch-icon-57x57-precomposed.new.png}","options":{}}
+{"id":"katex-spec.ts:2321","tex":"\\includegraphics{'\"}","options":{"trust":true}}
+{"id":"katex-spec.ts:2327","tex":"\\includegraphics[alt='\"]{image.png}","options":{"trust":true}}
+{"id":"katex-spec.ts:2337","tex":"\\htmlId{bar}{x}\\htmlClass{foo}{x}\\htmlStyle{color: red;}{x}\\htmlData{foo=a, bar=b}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2353","tex":"\\htmlStyle{background-color:hsl(9, 100%, 64%);}{x^2+1}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2360","tex":"\\htmlStyle %before\n{width:50%;}%after\n{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2361","tex":"\\htmlStyle{width:50%;}{x}","options":{}}
+{"id":"katex-spec.ts:2365","tex":"\\htmlId{a}{x+}y","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2396","tex":"\\htmlData{foo=a}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2401","tex":"\\htmlData{foo=a=b}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2406","tex":"\\htmlData{foo=}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2410","tex":"\\htmlData{=a}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2415","tex":"\\htmlData{foo= bar }{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2421","tex":"\\htmlData{annotation_text=[a{,}b]}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2427","tex":"\\htmlData{foo=a{,}b, bar=c}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2434","tex":"\\htmlData{list=a{,}b{,}c}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2441","tex":"\\htmlData{foo}{x}","options":{"strict":false,"trust":true}}
+{"id":"katex-spec.ts:2457","tex":"x + y","options":{}}
+{"id":"katex-spec.ts:2471","tex":"x + + 2","options":{}}
+{"id":"katex-spec.ts:2472","tex":"( + 2","options":{}}
+{"id":"katex-spec.ts:2473","tex":"= + 2","options":{}}
+{"id":"katex-spec.ts:2474","tex":"\\sin + 2","options":{}}
+{"id":"katex-spec.ts:2475","tex":", + 2","options":{}}
+{"id":"katex-spec.ts:2479","tex":"\\blue{x}+y","options":{}}
+{"id":"katex-spec.ts:2480","tex":"\\blue{x+}+y","options":{}}
+{"id":"katex-spec.ts:2487","tex":"\\hphantom{a}","options":{}}
+{"id":"katex-spec.ts:2488","tex":"a\\hphantom{=}b","options":{}}
+{"id":"katex-spec.ts:2489","tex":"a\\hphantom{+}b","options":{}}
+{"id":"katex-spec.ts:2490","tex":"\\smash{a}","options":{}}
+{"id":"katex-spec.ts:2491","tex":"\\smash{=}","options":{}}
+{"id":"katex-spec.ts:2492","tex":"a\\smash{+}b","options":{}}
+{"id":"katex-spec.ts:2496","tex":"x\\,\\hphantom{\\!}x","options":{}}
+{"id":"katex-spec.ts:2502","tex":"x\\smash{x}x","options":{}}
+{"id":"katex-spec.ts:2508","tex":"x\\smash[t]{x}x","options":{}}
+{"id":"katex-spec.ts:2516","tex":"\\sigma^2","options":{}}
+{"id":"katex-spec.ts:2524","tex":"jk","options":{}}
+{"id":"katex-spec.ts:2531","tex":"ab","options":{}}
+{"id":"katex-spec.ts:2538","tex":"\\mathrm{fgh}","options":{}}
+{"id":"katex-spec.ts:2546","tex":"\\mathit{fgvw}","options":{}}
+{"id":"katex-spec.ts:2554","tex":"a","options":{}}
+{"id":"katex-spec.ts:2570","tex":"\\vec{x}","options":{}}
+{"id":"katex-spec.ts:2571","tex":"\\vec{x^2}","options":{}}
+{"id":"katex-spec.ts:2572","tex":"\\vec{x}^2","options":{}}
+{"id":"katex-spec.ts:2573","tex":"\\vec x","options":{}}
+{"id":"katex-spec.ts:2574","tex":"\\underbar{X}","options":{}}
+{"id":"katex-spec.ts:2584","tex":"\\vec x^2","options":{}}
+{"id":"katex-spec.ts:2590","tex":"\\widehat{x}","options":{}}
+{"id":"katex-spec.ts:2591","tex":"\\widecheck{x}","options":{}}
+{"id":"katex-spec.ts:2595","tex":"\\overrightarrow{x}","options":{}}
+{"id":"katex-spec.ts:2603","tex":"\\vec{x}_2","options":{}}
+{"id":"katex-spec.ts:2604","tex":"\\vec{x}_2^2","options":{}}
+{"id":"katex-spec.ts:2609","tex":"\\vec +","options":{}}
+{"id":"katex-spec.ts:2611","tex":"\\vec )^2","options":{}}
+{"id":"katex-spec.ts:2623","tex":"\\hat{\\mathbb{I}}","options":{}}
+{"id":"katex-spec.ts:2624","tex":"\\mathbb{\\hat{I}}","options":{}}
+{"id":"katex-spec.ts:2625","tex":"\\hat{\\mathrm{I}}","options":{}}
+{"id":"katex-spec.ts:2626","tex":"\\mathrm{\\hat{I}}","options":{}}
+{"id":"katex-spec.ts:2632","tex":"\\widehat{AB}","options":{}}
+{"id":"katex-spec.ts:2633","tex":"\\widecheck{AB}","options":{}}
+{"id":"katex-spec.ts:2634","tex":"\\widehat{AB}^2","options":{}}
+{"id":"katex-spec.ts:2635","tex":"\\widehat{AB}_2","options":{}}
+{"id":"katex-spec.ts:2636","tex":"\\widehat{AB}_2^2","options":{}}
+{"id":"katex-spec.ts:2641","tex":"\\widehat +","options":{}}
+{"id":"katex-spec.ts:2643","tex":"\\widehat )^2","options":{}}
+{"id":"katex-spec.ts:2650","tex":"\\overrightarrow{AB}","options":{}}
+{"id":"katex-spec.ts:2651","tex":"\\overrightarrow{AB}^2","options":{}}
+{"id":"katex-spec.ts:2652","tex":"\\overrightarrow{AB}_2","options":{}}
+{"id":"katex-spec.ts:2653","tex":"\\overrightarrow{AB}_2^2","options":{}}
+{"id":"katex-spec.ts:2658","tex":"\\overrightarrow +","options":{}}
+{"id":"katex-spec.ts:2660","tex":"\\overrightarrow )^2","options":{}}
+{"id":"katex-spec.ts:2676","tex":"\\underrightarrow{x}","options":{}}
+{"id":"katex-spec.ts:2677","tex":"\\underrightarrow{x^2}","options":{}}
+{"id":"katex-spec.ts:2678","tex":"\\underrightarrow{x}^2","options":{}}
+{"id":"katex-spec.ts:2679","tex":"\\underrightarrow x","options":{}}
+{"id":"katex-spec.ts:2689","tex":"\\underrightarrow x^2","options":{}}
+{"id":"katex-spec.ts:2699","tex":"\\underrightarrow{x}_2","options":{}}
+{"id":"katex-spec.ts:2700","tex":"\\underrightarrow{x}_2^2","options":{}}
+{"id":"katex-spec.ts:2705","tex":"\\underrightarrow +","options":{}}
+{"id":"katex-spec.ts:2707","tex":"\\underrightarrow )^2","options":{}}
+{"id":"katex-spec.ts:2715","tex":"\\xrightarrow{x}","options":{}}
+{"id":"katex-spec.ts:2716","tex":"\\xrightarrow{x^2}","options":{}}
+{"id":"katex-spec.ts:2717","tex":"\\xrightarrow{x}^2","options":{}}
+{"id":"katex-spec.ts:2718","tex":"\\xrightarrow x","options":{}}
+{"id":"katex-spec.ts:2719","tex":"\\xrightarrow[under]{over}","options":{}}
+{"id":"katex-spec.ts:2729","tex":"\\xrightarrow x^2","options":{}}
+{"id":"katex-spec.ts:2739","tex":"\\xrightarrow{x}_2","options":{}}
+{"id":"katex-spec.ts:2740","tex":"\\xrightarrow{x}_2^2","options":{}}
+{"id":"katex-spec.ts:2746","tex":"\\xrightarrow [under]{over}","options":{}}
+{"id":"katex-spec.ts:2747","tex":"\\xrightarrow +","options":{}}
+{"id":"katex-spec.ts:2749","tex":"\\xrightarrow )^2","options":{}}
+{"id":"katex-spec.ts:2756","tex":"\\overbrace{x}","options":{}}
+{"id":"katex-spec.ts:2757","tex":"\\overbrace{x^2}","options":{}}
+{"id":"katex-spec.ts:2758","tex":"\\overbrace{x}^2","options":{}}
+{"id":"katex-spec.ts:2759","tex":"\\overbrace x","options":{}}
+{"id":"katex-spec.ts:2760","tex":"\\underbrace{x}_2","options":{}}
+{"id":"katex-spec.ts:2761","tex":"\\underbrace{x}_2^2","options":{}}
+{"id":"katex-spec.ts:2771","tex":"\\overbrace x^2","options":{}}
+{"id":"katex-spec.ts:2788","tex":"\\overbrace +","options":{}}
+{"id":"katex-spec.ts:2790","tex":"\\overbrace )^2","options":{}}
+{"id":"katex-spec.ts:2797","tex":"\\overbracket{x}","options":{}}
+{"id":"katex-spec.ts:2798","tex":"\\underbracket{x}_2","options":{}}
+{"id":"katex-spec.ts:2802","tex":"\\overbracket x","options":{}}
+{"id":"katex-spec.ts:2811","tex":"\\underbracket x","options":{}}
+{"id":"katex-spec.ts:2816","tex":"\\overbracket x^2","options":{}}
+{"id":"katex-spec.ts:2836","tex":"\\boxed{x}","options":{}}
+{"id":"katex-spec.ts:2837","tex":"\\boxed{x^2}","options":{}}
+{"id":"katex-spec.ts:2838","tex":"\\boxed{x}^2","options":{}}
+{"id":"katex-spec.ts:2839","tex":"\\boxed x","options":{}}
+{"id":"katex-spec.ts:2853","tex":"\\boxed{x}_2","options":{}}
+{"id":"katex-spec.ts:2854","tex":"\\boxed{x}_2^2","options":{}}
+{"id":"katex-spec.ts:2859","tex":"\\boxed +","options":{}}
+{"id":"katex-spec.ts:2861","tex":"\\boxed )^2","options":{}}
+{"id":"katex-spec.ts:2868","tex":"\\fbox{\\frac a b}","options":{}}
+{"id":"katex-spec.ts:2874","tex":"\\colorbox{red}{a b}","options":{}}
+{"id":"katex-spec.ts:2875","tex":"\\colorbox{red}{x}^2","options":{}}
+{"id":"katex-spec.ts:2876","tex":"\\colorbox{red} x","options":{}}
+{"id":"katex-spec.ts:2880","tex":"\\colorbox{red}{\\alpha}","options":{}}
+{"id":"katex-spec.ts:2881","tex":"\\colorbox{red}{\\frac{a}{b}}","options":{}}
+{"id":"katex-spec.ts:2886","tex":"\\colorbox{#197}{a b}","options":{}}
+{"id":"katex-spec.ts:2887","tex":"\\colorbox{#1a9b7c}{a b}","options":{}}
+{"id":"katex-spec.ts:2899","tex":"\\colorbox{red}{a b}^2","options":{}}
+{"id":"katex-spec.ts:2910","tex":"\\fcolorbox{blue}{yellow}{a b}","options":{}}
+{"id":"katex-spec.ts:2911","tex":"\\fcolorbox{blue}{yellow}{x}^2","options":{}}
+{"id":"katex-spec.ts:2912","tex":"\\fcolorbox{blue}{yellow} x","options":{}}
+{"id":"katex-spec.ts:2916","tex":"\\fcolorbox{blue}{yellow}{\\alpha}","options":{}}
+{"id":"katex-spec.ts:2917","tex":"\\fcolorbox{blue}{yellow}{\\frac{a}{b}}","options":{}}
+{"id":"katex-spec.ts:2922","tex":"\\fcolorbox{blue}{#197}{a b}","options":{}}
+{"id":"katex-spec.ts:2923","tex":"\\fcolorbox{blue}{#1a9b7c}{a b}","options":{}}
+{"id":"katex-spec.ts:2935","tex":"\\fcolorbox{blue}{yellow}{a b}^2","options":{}}
+{"id":"katex-spec.ts:2946","tex":"\\cancel{x}","options":{}}
+{"id":"katex-spec.ts:2947","tex":"\\cancel{x^2}","options":{}}
+{"id":"katex-spec.ts:2948","tex":"\\cancel{x}^2","options":{}}
+{"id":"katex-spec.ts:2949","tex":"\\cancel x","options":{}}
+{"id":"katex-spec.ts:2959","tex":"\\cancel x^2","options":{}}
+{"id":"katex-spec.ts:2969","tex":"\\cancel{x}_2","options":{}}
+{"id":"katex-spec.ts:2970","tex":"\\cancel{x}_2^2","options":{}}
+{"id":"katex-spec.ts:2971","tex":"\\sout{x}","options":{"strict":false}}
+{"id":"katex-spec.ts:2972","tex":"\\sout{x}^2","options":{"strict":false}}
+{"id":"katex-spec.ts:2973","tex":"\\sout{x}_2","options":{"strict":false}}
+{"id":"katex-spec.ts:2974","tex":"\\sout{x}_2^2","options":{"strict":false}}
+{"id":"katex-spec.ts:2975","tex":"\\text{\\sout{abc}}","options":{}}
+{"id":"katex-spec.ts:2980","tex":"\\cancel +","options":{}}
+{"id":"katex-spec.ts:2982","tex":"\\cancel )^2","options":{}}
+{"id":"katex-spec.ts:2993","tex":"\\sout{x}","options":{"strict":true}}
+{"id":"katex-spec.ts:2999","tex":"a_{\\angl{n}}","options":{}}
+{"id":"katex-spec.ts:3002","tex":"\\text{a_{\\angl{n}}}","options":{}}
+{"id":"katex-spec.ts:3009","tex":"a_{\\angl{n}i}","options":{}}
+{"id":"katex-spec.ts:3010","tex":"a_{\\angl n}","options":{}}
+{"id":"katex-spec.ts:3011","tex":"a_\\angln","options":{}}
+{"id":"katex-spec.ts:3017","tex":"\\text{\\phase{-78.2^\\circ}}","options":{}}
+{"id":"katex-spec.ts:3020","tex":"\\phase{-78.2^\\circ}","options":{}}
+{"id":"katex-spec.ts:3026","tex":"\\phantom{x}","options":{}}
+{"id":"katex-spec.ts:3027","tex":"\\phantom{x^2}","options":{}}
+{"id":"katex-spec.ts:3028","tex":"\\phantom{x}^2","options":{}}
+{"id":"katex-spec.ts:3029","tex":"\\phantom x","options":{}}
+{"id":"katex-spec.ts:3030","tex":"\\hphantom{x}","options":{}}
+{"id":"katex-spec.ts:3031","tex":"\\hphantom{x^2}","options":{}}
+{"id":"katex-spec.ts:3032","tex":"\\hphantom{x}^2","options":{}}
+{"id":"katex-spec.ts:3033","tex":"\\hphantom x","options":{}}
+{"id":"katex-spec.ts:3050","tex":"\\mathstrut","options":{}}
+{"id":"katex-spec.ts:3059","tex":"\\phantom{x+1}","options":{}}
+{"id":"katex-spec.ts:3066","tex":"\\phantom{x+\\blue{1}}","options":{}}
+{"id":"katex-spec.ts:3075","tex":"\\smash{x}","options":{}}
+{"id":"katex-spec.ts:3076","tex":"\\smash{x^2}","options":{}}
+{"id":"katex-spec.ts:3077","tex":"\\smash{x}^2","options":{}}
+{"id":"katex-spec.ts:3078","tex":"\\smash x","options":{}}
+{"id":"katex-spec.ts:3080","tex":"\\smash[b]{x}","options":{}}
+{"id":"katex-spec.ts:3081","tex":"\\smash[b]{x^2}","options":{}}
+{"id":"katex-spec.ts:3082","tex":"\\smash[b]{x}^2","options":{}}
+{"id":"katex-spec.ts:3083","tex":"\\smash[b] x","options":{}}
+{"id":"katex-spec.ts:3085","tex":"\\smash[]{x}","options":{}}
+{"id":"katex-spec.ts:3086","tex":"\\smash[]{x^2}","options":{}}
+{"id":"katex-spec.ts:3087","tex":"\\smash[]{x}^2","options":{}}
+{"id":"katex-spec.ts:3088","tex":"\\smash[] x","options":{}}
+{"id":"katex-spec.ts:3100","tex":"\\smash{x}","options":{"strict":false}}
+{"id":"katex-spec.ts:3101","tex":"\\smash{x^2}","options":{"strict":false}}
+{"id":"katex-spec.ts:3102","tex":"\\smash{x}^2","options":{"strict":false}}
+{"id":"katex-spec.ts:3103","tex":"\\smash x","options":{"strict":false}}
+{"id":"katex-spec.ts:3105","tex":"\\smash[b]{x}","options":{"strict":false}}
+{"id":"katex-spec.ts:3106","tex":"\\smash[b]{x^2}","options":{"strict":false}}
+{"id":"katex-spec.ts:3107","tex":"\\smash[b]{x}^2","options":{"strict":false}}
+{"id":"katex-spec.ts:3108","tex":"\\smash[b] x","options":{"strict":false}}
+{"id":"katex-spec.ts:3115","tex":"\\sqrt}","options":{}}
+{"id":"katex-spec.ts:3126","tex":"\\frac[1]{2}{3}","options":{}}
+{"id":"katex-spec.ts:3128","tex":"\\rule[0.2em]{1em}{1em}","options":{}}
+{"id":"katex-spec.ts:3132","tex":"\\sqrt[3]{2}","options":{}}
+{"id":"katex-spec.ts:3136","tex":"\\sqrt{2}","options":{}}
+{"id":"katex-spec.ts:3141","tex":"\\rule[1]{2em}{3em}","options":{}}
+{"id":"katex-spec.ts:3145","tex":"\\sqrt[","options":{}}
+{"id":"katex-spec.ts:3152","tex":"\\begin{array}r1\\\\20\\end{array}","options":{}}
+{"id":"katex-spec.ts:3160","tex":"\\begin{array}{|l||c:r::}\\end{array}","options":{}}
+{"id":"katex-spec.ts:3185","tex":"\\begin{subarray}{cc}a \\\\ b\\end{subarray}","options":{}}
+{"id":"katex-spec.ts:3186","tex":"\\begin{subarray}{c}a & b \\\\ c & d\\end{subarray}","options":{}}
+{"id":"katex-spec.ts:3195","tex":"\\sum_{\\substack{ 0<i<m \\\\ 0<j<n }}  P(i,j)","options":{}}
+{"id":"katex-spec.ts:3201","tex":"\\sum_{\\substack{ 0<i<\\varPi \\\\ 0<j<\\pi }}  P(i,j)","options":{}}
+{"id":"katex-spec.ts:3204","tex":"\\sum_{\\substack{}}  P(i,j)","options":{}}
+{"id":"katex-spec.ts:3212","tex":"\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}","options":{}}
+{"id":"katex-spec.ts:3220","tex":"f(a,b)=\\begin{cases}a+1&\\text{if }b\\text{ is odd}\\\\a&\\text{if }b=0\\\\a-1&\\text{otherwise}\\end{cases}","options":{}}
+{"id":"katex-spec.ts:3229","tex":"\\begin{rcases} a &\\text{if } b \\\\ c &\\text{if } d \\end{rcases}⇒…","options":{}}
+{"id":"katex-spec.ts:3238","tex":"\\begin{aligned}a&=b&c&=d\\\\e&=f\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:3242","tex":"\\begin{aligned}[a]&[b]\\\\ [c]&[d]\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:3246","tex":"\\begin{aligned}[a]&[b]\\\\[c]&[d]\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:3250","tex":"\\begin{aligned}&E_1 & (1)\\\\&E_2 & (2)\\\\&E_3 & (3)\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:3255","tex":"\\begin{aligned}(M)\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:3256","tex":"\\begin{aligned}(M)\\\\\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:3257","tex":"\\begin{matrix*}[r]\\displaystyle(M)\\end{matrix*}","options":{}}
+{"id":"katex-spec.ts:3266","tex":"\\begin{aligned}a&=b\\\\c&=d\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:3267","tex":"\\begin{matrix*}[r]\\displaystyle a&\\displaystyle =b\\\\[3pt]\\displaystyle c&\\displaystyle =d\\end{matrix*}","options":{}}
+{"id":"katex-spec.ts:3278","tex":"\\begin{gather}a+b\\\\c+d\\end{gather}","options":{"strict":false}}
+{"id":"katex-spec.ts:3279","tex":"\\begin{gather*}a+b\\\\c+d\\end{gather*}","options":{"strict":false}}
+{"id":"katex-spec.ts:3280","tex":"\\begin{align}a&=b+c\\\\d+e&=f\\end{align}","options":{"strict":false}}
+{"id":"katex-spec.ts:3281","tex":"\\begin{align*}a&=b+c\\\\d+e&=f\\end{align*}","options":{"strict":false}}
+{"id":"katex-spec.ts:3282","tex":"\\begin{alignat}{2}10&x+ &3&y = 2\\\\3&x+&13&y = 4\\end{alignat}","options":{"strict":false}}
+{"id":"katex-spec.ts:3283","tex":"\\begin{alignat*}{2}10&x+ &3&y = 2\\\\3&x+&13&y = 4\\end{alignat*}","options":{"strict":false}}
+{"id":"katex-spec.ts:3284","tex":"\\begin{equation}a=b+c\\end{equation}","options":{"strict":false}}
+{"id":"katex-spec.ts:3285","tex":"\\begin{split}a &=b+c\\\\&=e+f\\end{split}","options":{"strict":false}}
+{"id":"katex-spec.ts:3286","tex":"\\begin{CD}A @>a>> B \\\\@VbVV @AAcA\\\\C @= D\\end{CD}","options":{"strict":false}}
+{"id":"katex-spec.ts:3291","tex":"\\begin{gather}a+b\\\\c+d\\end{gather}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3292","tex":"\\begin{gather*}a+b\\\\c+d\\end{gather*}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3293","tex":"\\begin{align}a&=b+c\\\\d+e&=f\\end{align}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3294","tex":"\\begin{align*}a&=b+c\\\\d+e&=f\\end{align*}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3295","tex":"\\begin{alignat}{2}10&x+ &3&y = 2\\\\3&x+&13&y = 4\\end{alignat}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3296","tex":"\\begin{alignat*}{2}10&x+ &3&y = 2\\\\3&x+&13&y = 4\\end{alignat*}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3297","tex":"\\begin{equation}a=b+c\\end{equation}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3298","tex":"\\begin{equation}\\begin{split}a &=b+c\\\\&=e+f\\end{split}\\end{equation}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3299","tex":"\\begin{split}a &=b+c\\\\&=e+f\\end{split}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3300","tex":"\\begin{CD}A @<a<< B @>>b> C @>>> D\\\\@. @| @AcAA @VVdV \\\\@. E @= F @>>> G\\end{CD}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3304","tex":"\\begin{gather}\\end{gather}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3305","tex":"\\begin{gather*}\\end{gather*}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3306","tex":"\\begin{align}\\end{align}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3307","tex":"\\begin{align*}\\end{align*}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3308","tex":"\\begin{alignat}{2}\\end{alignat}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3309","tex":"\\begin{alignat*}{2}\\end{alignat*}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3310","tex":"\\begin{equation}\\end{equation}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3311","tex":"\\begin{split}\\end{split}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3312","tex":"\\begin{CD}\\end{CD}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3316","tex":"\\begin{equation}a=\\cr b+c\\end{equation}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3319","tex":"\\begin{equation}a &=b+c\\end{equation}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3322","tex":"\\begin{equation}\\begin{split}a &=b &+c\\\\&=e &+f\\end{split}\\end{equation}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3325","tex":"\\begin{array}{2}a & b & c\\\\d & e  f\\end{array}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3331","tex":"\\begin{CD}A @<a<< B @>>b> C @>>> D\\\\@. @| @AcAA @VVdV \\\\@. E @= F @>>> G\\end{CD}","options":{"displayMode":false}}
+{"id":"katex-spec.ts:3337","tex":"\\begin{CD}A @X<a<< B @>>b> C @>>> D\\\\@. @| @AcAA @VVdV \\\\@. E @= F @>>> G\\end{CD}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3340","tex":"\\begin{CD}A @<a< B @>>b> C @>>> D\\\\@. @| @AcAA @VVdV \\\\@. E @= F @>>> G\\end{CD}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3341","tex":"\\begin{CD}A @<a<< B @>>b C @>>> D\\\\@. @| @AcAA @VVdV \\\\@. E @= F @>>> G\\end{CD}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3344","tex":"\\begin{CD}A @<a<< B @>>b> C @>>> D\\\\@. @| @AcAA @VVdV \\\\@. E @= F @>>> G","options":{"displayMode":true}}
+{"id":"katex-spec.ts:3354","tex":"\\operatorname{x*Π∑\\Pi\\sum\\frac a b}","options":{}}
+{"id":"katex-spec.ts:3355","tex":"\\operatorname*{x*Π∑\\Pi\\sum\\frac a b}","options":{}}
+{"id":"katex-spec.ts:3356","tex":"\\operatorname*{x*Π∑\\Pi\\sum\\frac a b}_y x","options":{}}
+{"id":"katex-spec.ts:3357","tex":"\\operatorname*{x*Π∑\\Pi\\sum\\frac a b}\\limits_y x","options":{}}
+{"id":"katex-spec.ts:3359","tex":"\\operatorname{sn}\\limits_{b>c}(b+c)","options":{}}
+{"id":"katex-spec.ts:3365","tex":"\\href{http://example.com/}{\\sin}","options":{"trust":true}}
+{"id":"katex-spec.ts:3366","tex":"\\url{http://example.com/}","options":{"trust":true}}
+{"id":"katex-spec.ts:3370","tex":"\\href{}{example here}","options":{"trust":true}}
+{"id":"katex-spec.ts:3371","tex":"\\url{}","options":{"trust":true}}
+{"id":"katex-spec.ts:3375","tex":"\\href%end","options":{"trust":true}}
+{"id":"katex-spec.ts:3375","tex":"\\href{%}end","options":{}}
+{"id":"katex-spec.ts:3376","tex":"\\url%end","options":{"trust":true}}
+{"id":"katex-spec.ts:3376","tex":"\\url{%}end","options":{}}
+{"id":"katex-spec.ts:3377","tex":"\\url%%end\n","options":{"trust":true}}
+{"id":"katex-spec.ts:3377","tex":"\\url{%}","options":{}}
+{"id":"katex-spec.ts:3378","tex":"\\url end","options":{"trust":true}}
+{"id":"katex-spec.ts:3378","tex":"\\url{e}nd","options":{}}
+{"id":"katex-spec.ts:3379","tex":"\\url {%}end","options":{}}
+{"id":"katex-spec.ts:3383","tex":"\\href %end","options":{"trust":true}}
+{"id":"katex-spec.ts:3384","tex":"\\url %end","options":{"trust":true}}
+{"id":"katex-spec.ts:3404","tex":"\\href{http://example.com/{a}{bar}","options":{}}
+{"id":"katex-spec.ts:3405","tex":"\\href{http://example.com/}a}{bar}","options":{}}
+{"id":"katex-spec.ts:3406","tex":"\\url{http://example.com/{a}","options":{}}
+{"id":"katex-spec.ts:3407","tex":"\\url{http://example.com/}a}","options":{}}
+{"id":"katex-spec.ts:3420","tex":"\\url{http://example.com/}%comment\n","options":{}}
+{"id":"katex-spec.ts:3424","tex":"\\href{http://example.com/}{example here}","options":{"trust":true}}
+{"id":"katex-spec.ts:3424","tex":"\\href{http://example.com/}{example here}","options":{}}
+{"id":"katex-spec.ts:3429","tex":"a\\href{http://example.com/}{+b}","options":{"trust":true}}
+{"id":"katex-spec.ts:3434","tex":"\\href{relative}{foo}","options":{}}
+{"id":"katex-spec.ts:3435","tex":"\\char\"1d7d9","options":{}}
+{"id":"katex-spec.ts:3440","tex":"\\href{ftp://x}{foo}","options":{}}
+{"id":"katex-spec.ts:3448","tex":"\\href{ftp://x}{foo}","options":{"trust":true}}
+{"id":"katex-spec.ts:3454","tex":"\\href{javascript:alert('x')}{foo}","options":{}}
+{"id":"katex-spec.ts:3463","tex":"\\href{JavaScript:alert('x')}{foo}","options":{}}
+{"id":"katex-spec.ts:3501","tex":"\\includegraphics{https://cdn.kastatic.org/images/apple-touch-icon-57x57-precomposed.new.png}","options":{}}
+{"id":"katex-spec.ts:3516","tex":"\\error","options":{}}
+{"id":"katex-spec.ts:3521","tex":"2_\\error","options":{}}
+{"id":"katex-spec.ts:3522","tex":"3^{\\error}_\\error","options":{}}
+{"id":"katex-spec.ts:3523","tex":"\\int\\nolimits^\\error_\\error","options":{}}
+{"id":"katex-spec.ts:3527","tex":"\\frac{345}{\\error}","options":{}}
+{"id":"katex-spec.ts:3528","tex":"\\frac\\error{\\error}","options":{}}
+{"id":"katex-spec.ts:3532","tex":"\\sqrt\\error","options":{}}
+{"id":"katex-spec.ts:3533","tex":"\\sqrt{234\\error}","options":{}}
+{"id":"katex-spec.ts:3537","tex":"\\text{\\error}","options":{}}
+{"id":"katex-spec.ts:3541","tex":"\\begin{\\pmatrix}","options":{}}
+{"id":"katex-spec.ts:3542","tex":"\\begin{\\error}","options":{}}
+{"id":"katex-spec.ts:3543","tex":"\\begin{\\error}x\\end{\\error}","options":{}}
+{"id":"katex-spec.ts:3544","tex":"\\begin{matrix}a\\end{\\pmatrix}","options":{}}
+{"id":"katex-spec.ts:3548","tex":"\\begin{alignedat}{\\error}a&b\\end{alignedat}","options":{}}
+{"id":"katex-spec.ts:3553","tex":"\\@char{\\error}","options":{}}
+{"id":"katex-spec.ts:3564","tex":"2^2^2","options":{}}
+{"id":"katex-spec.ts:3569","tex":"2^&\"<>","options":{}}
+{"id":"katex-spec.ts:3570","tex":"\\htmlId{bar}{x}\\htmlClass{foo}{x}\\htmlStyle{color: red;}{x}\\htmlData{foo=a, bar=b}{x}","options":{}}
+{"id":"katex-spec.ts:3577","tex":"1 + \\fraq{}{}","options":{}}
+{"id":"katex-spec.ts:3592","tex":"\\frac{}","options":{}}
+{"id":"katex-spec.ts:3623","tex":"<","options":{}}
+{"id":"katex-spec.ts:3623","tex":"\\lt","options":{}}
+{"id":"katex-spec.ts:3624","tex":">","options":{}}
+{"id":"katex-spec.ts:3624","tex":"\\gt","options":{}}
+{"id":"katex-spec.ts:3625","tex":"\\left<\\frac{1}{x}\\right>","options":{}}
+{"id":"katex-spec.ts:3625","tex":"\\left\\lt\\frac{1}{x}\\right\\gt","options":{}}
+{"id":"katex-spec.ts:3633","tex":"\\yen\\checkmark\\circledR\\maltese","options":{}}
+{"id":"katex-spec.ts:3641","tex":"e^\\foo","options":{"macros":{"\\foo":"123"}}}
+{"id":"katex-spec.ts:3641","tex":"e^1 23","options":{}}
+{"id":"katex-spec.ts:3646","tex":"\\text{\\foo}","options":{"macros":{"\\foo":" x"}}}
+{"id":"katex-spec.ts:3646","tex":"\\text{ x}","options":{}}
+{"id":"katex-spec.ts:3651","tex":"\\text{\\foo{ x}}","options":{"macros":{"\\foo":"#1"}}}
+{"id":"katex-spec.ts:3656","tex":"\\foo","options":{"macros":{"\\foo":" x"}}}
+{"id":"katex-spec.ts:3660","tex":"\\text{\\foo }","options":{"macros":{"\\foo":"x"}}}
+{"id":"katex-spec.ts:3660","tex":"\\text{x}","options":{}}
+{"id":"katex-spec.ts:3665","tex":"\\text{\\foo }","options":{"macros":{"\\foo":"\\relax"}}}
+{"id":"katex-spec.ts:3665","tex":"\\text{}","options":{}}
+{"id":"katex-spec.ts:3670","tex":"\\text{\\\\ }","options":{"macros":{"\\\\":"\\relax"}}}
+{"id":"katex-spec.ts:3670","tex":"\\text{ }","options":{}}
+{"id":"katex-spec.ts:3675","tex":"\\text{\\relax }","options":{}}
+{"id":"katex-spec.ts:3679","tex":"\\text{\\KaTeX }","options":{}}
+{"id":"katex-spec.ts:3679","tex":"\\text{\\KaTeX}","options":{}}
+{"id":"katex-spec.ts:3683","tex":"\\text{\\% y}","options":{"macros":{"\\%":"x"}}}
+{"id":"katex-spec.ts:3683","tex":"\\text{x y}","options":{}}
+{"id":"katex-spec.ts:3688","tex":"\\text{\\' }","options":{}}
+{"id":"katex-spec.ts:3692","tex":"\\text{\\foo 1 2}","options":{"macros":{"\\foo":"#1#2end"}}}
+{"id":"katex-spec.ts:3692","tex":"\\text{12end}","options":{}}
+{"id":"katex-spec.ts:3694","tex":"\\text{\\foo {1} {2}}","options":{"macros":{"\\foo":"#1#2end"}}}
+{"id":"katex-spec.ts:3699","tex":"1\\foo2","options":{"macros":{"\\bar":"a","\\foo":"\\bar\\bar"}}}
+{"id":"katex-spec.ts:3699","tex":"1aa2","options":{}}
+{"id":"katex-spec.ts:3706","tex":"1\\foo2","options":{"macros":{"\\bar":"#1#1","\\foo":"\\bar{#1}\\bar{#1}"}}}
+{"id":"katex-spec.ts:3706","tex":"12222","options":{}}
+{"id":"katex-spec.ts:3713","tex":"\\foo\\bar","options":{"macros":{"\\bar":"xyz","\\foo":"(#1)"}}}
+{"id":"katex-spec.ts:3713","tex":"(xyz)","options":{}}
+{"id":"katex-spec.ts:3720","tex":"\\foo{e^{x_{12}+3}}","options":{"macros":{"\\foo":"(#1)"}}}
+{"id":"katex-spec.ts:3720","tex":"(e^{x_{12}+3})","options":{}}
+{"id":"katex-spec.ts:3725","tex":"\\expandafter\\foo\\bar","options":{"macros":{"\\bar":"xy","\\foo":"#1+#2"}}}
+{"id":"katex-spec.ts:3729","tex":"\\def\\foo{x}\\def\\bar{\\def\\foo{y}}\\expandafter\\bar\\foo","options":{}}
+{"id":"katex-spec.ts:3731","tex":"\\expandafter\\foo\\def\\foo{x}","options":{}}
+{"id":"katex-spec.ts:3736","tex":"\\noexpand\\foo y","options":{"macros":{"\\foo":"x"}}}
+{"id":"katex-spec.ts:3736","tex":"y","options":{}}
+{"id":"katex-spec.ts:3739","tex":"\\expandafter\\foo\\noexpand\\foo","options":{"macros":{"\\foo":"x"}}}
+{"id":"katex-spec.ts:3742","tex":"\\noexpand\\frac xy","options":{}}
+{"id":"katex-spec.ts:3744","tex":"\\noexpand\\def\\foo{xy}\\foo","options":{}}
+{"id":"katex-spec.ts:3748","tex":"\\text{\\foo\\bar}","options":{"macros":{"\\bar":" ","\\foo":"(#1)"}}}
+{"id":"katex-spec.ts:3748","tex":"\\text{( )}","options":{}}
+{"id":"katex-spec.ts:3755","tex":"\\foo\\bar","options":{"macros":{"\\bar":" ","\\foo":"(#1)"}}}
+{"id":"katex-spec.ts:3755","tex":"()","options":{}}
+{"id":"katex-spec.ts:3762","tex":"\\text{\\foo\\bar\\bar}","options":{"macros":{"\\bar":" ","\\foo":"(#1,#2)"}}}
+{"id":"katex-spec.ts:3762","tex":"\\text{( , )}","options":{}}
+{"id":"katex-spec.ts:3769","tex":"\\text{\\foo\\relax x}","options":{"macros":{"\\foo":"(#1,#2)"}}}
+{"id":"katex-spec.ts:3769","tex":"\\text{(,x)}","options":{}}
+{"id":"katex-spec.ts:3775","tex":"\\foo\\bar\\bar","options":{"macros":{"\\bar":" ","\\foo":"(#1,#2)"}}}
+{"id":"katex-spec.ts:3775","tex":"(,)","options":{}}
+{"id":"katex-spec.ts:3782","tex":"\\foo\\bar","options":{"macros":{"\\bar":"","\\foo":"(#1)"}}}
+{"id":"katex-spec.ts:3789","tex":"\\frac\\bar\\bar","options":{"macros":{"\\bar":" "}}}
+{"id":"katex-spec.ts:3789","tex":"\\frac{}{}","options":{}}
+{"id":"katex-spec.ts:3795","tex":"\\overset{f}{\\rightarrow} Y","options":{}}
+{"id":"katex-spec.ts:3796","tex":"\\underset{f}{\\rightarrow} Y","options":{}}
+{"id":"katex-spec.ts:3800","tex":"X \\iff Y","options":{}}
+{"id":"katex-spec.ts:3801","tex":"X \\implies Y","options":{}}
+{"id":"katex-spec.ts:3802","tex":"X \\impliedby Y","options":{}}
+{"id":"katex-spec.ts:3806","tex":"x’=c","options":{"macros":{"’":"'"}}}
+{"id":"katex-spec.ts:3806","tex":"x'=c","options":{}}
+{"id":"katex-spec.ts:3812","tex":"\\@firstoftwo{yes}{no}","options":{}}
+{"id":"katex-spec.ts:3812","tex":"yes","options":{}}
+{"id":"katex-spec.ts:3813","tex":"\\@firstoftwo{yes}{1'_2^3}","options":{}}
+{"id":"katex-spec.ts:3817","tex":"\\@ifstar{yes}{no}*!","options":{}}
+{"id":"katex-spec.ts:3817","tex":"yes!","options":{}}
+{"id":"katex-spec.ts:3818","tex":"\\@ifstar{yes}{no}?!","options":{}}
+{"id":"katex-spec.ts:3818","tex":"no?!","options":{}}
+{"id":"katex-spec.ts:3822","tex":"\\@ifnextchar!{yes}{no}!!","options":{}}
+{"id":"katex-spec.ts:3822","tex":"yes!!","options":{}}
+{"id":"katex-spec.ts:3823","tex":"\\@ifnextchar!{yes}{no}?!","options":{}}
+{"id":"katex-spec.ts:3827","tex":"\\def\\x#1{\\@ifnextchar x{yes}{no}}\\x{}x\\x{} x","options":{}}
+{"id":"katex-spec.ts:3828","tex":"yesxyesx","options":{}}
+{"id":"katex-spec.ts:3837","tex":"\\TextOrMath{text}{math}","options":{}}
+{"id":"katex-spec.ts:3837","tex":"math","options":{}}
+{"id":"katex-spec.ts:3841","tex":"x+\\TextOrMath{text}{math}","options":{}}
+{"id":"katex-spec.ts:3841","tex":"x+math","options":{}}
+{"id":"katex-spec.ts:3845","tex":"\\text{\\TextOrMath{text}{math}}","options":{}}
+{"id":"katex-spec.ts:3845","tex":"\\text{text}","options":{}}
+{"id":"katex-spec.ts:3849","tex":"\\text{hello \\TextOrMath{text}{math}}","options":{}}
+{"id":"katex-spec.ts:3849","tex":"\\text{hello text}","options":{}}
+{"id":"katex-spec.ts:3853","tex":"\\text{\\TextOrMath{text}{math}}\\TextOrMath{text}{math}","options":{}}
+{"id":"katex-spec.ts:3854","tex":"\\text{text}math","options":{}}
+{"id":"katex-spec.ts:3858","tex":"\\text{$\\TextOrMath{text}{math}$}","options":{}}
+{"id":"katex-spec.ts:3858","tex":"\\text{$math$}","options":{}}
+{"id":"katex-spec.ts:3862","tex":"\\text{$x+\\TextOrMath{text}{math}$}","options":{}}
+{"id":"katex-spec.ts:3862","tex":"\\text{$x+math$}","options":{}}
+{"id":"katex-spec.ts:3866","tex":"\\text{$\\TextOrMath{text}{math}$\\TextOrMath{text}{math}}","options":{}}
+{"id":"katex-spec.ts:3867","tex":"\\text{$math$text}","options":{}}
+{"id":"katex-spec.ts:3871","tex":"\\mode\\text{\\mode$\\mode$\\mode}\\mode","options":{"macros":{"\\mode":"\\TextOrMath{text}{math}"}}}
+{"id":"katex-spec.ts:3872","tex":"math\\text{text$math$text}math","options":{}}
+{"id":"katex-spec.ts:3878","tex":"\\text\\mode","options":{"macros":{"\\mode":"\\TextOrMath{t}{m}"}}}
+{"id":"katex-spec.ts:3878","tex":"\\text t","options":{}}
+{"id":"katex-spec.ts:3883","tex":"\\char`a","options":{}}
+{"id":"katex-spec.ts:3883","tex":"\\char`\\a","options":{}}
+{"id":"katex-spec.ts:3884","tex":"\\char`\\%","options":{}}
+{"id":"katex-spec.ts:3884","tex":"\\char37","options":{}}
+{"id":"katex-spec.ts:3885","tex":"\\char'45","options":{}}
+{"id":"katex-spec.ts:3886","tex":"\\char\"25","options":{}}
+{"id":"katex-spec.ts:3887","tex":"\\char","options":{}}
+{"id":"katex-spec.ts:3888","tex":"\\char`","options":{}}
+{"id":"katex-spec.ts:3889","tex":"\\char'","options":{}}
+{"id":"katex-spec.ts:3890","tex":"\\char\"","options":{}}
+{"id":"katex-spec.ts:3891","tex":"\\char'a","options":{}}
+{"id":"katex-spec.ts:3892","tex":"\\char\"g","options":{}}
+{"id":"katex-spec.ts:3897","tex":"\\@char{\\text{2}}","options":{}}
+{"id":"katex-spec.ts:3902","tex":"\\text{\\@char{6 5}}","options":{}}
+{"id":"katex-spec.ts:3906","tex":"~","options":{}}
+{"id":"katex-spec.ts:3908","tex":"\\char`\\~","options":{}}
+{"id":"katex-spec.ts:3928","tex":"\\char\"110000","options":{}}
+{"id":"katex-spec.ts:3932","tex":"\\gvertneqq\\lvertneqq\\ngeqq\\ngeqslant\\nleqq","options":{}}
+{"id":"katex-spec.ts:3933","tex":"\\nleqslant\\nshortmid\\nshortparallel\\varsubsetneq","options":{}}
+{"id":"katex-spec.ts:3934","tex":"\\varsubsetneqq\\varsupsetneq\\varsupsetneqq","options":{}}
+{"id":"katex-spec.ts:3938","tex":"\\text\\mode","options":{"macros":{"\\mode":"\\TextOrMath{text}{math}"}}}
+{"id":"katex-spec.ts:3943","tex":"\\gdef\\foo{x^2}\\foo+\\foo","options":{}}
+{"id":"katex-spec.ts:3943","tex":"x^2+x^2","options":{}}
+{"id":"katex-spec.ts:3944","tex":"\\gdef\\foo{hi}\\foo+\\text\\foo","options":{}}
+{"id":"katex-spec.ts:3944","tex":"hi+\\text{hi}","options":{}}
+{"id":"katex-spec.ts:3945","tex":"\\gdef\\foo#1{hi #1}\\text{\\foo{Alice}, \\foo{Bob}}","options":{}}
+{"id":"katex-spec.ts:3946","tex":"\\text{hi Alice, hi Bob}","options":{}}
+{"id":"katex-spec.ts:3947","tex":"\\gdef\\foo#1#2{(#1,#2)}\\foo 1 2+\\foo 3 4","options":{}}
+{"id":"katex-spec.ts:3947","tex":"(1,2)+(3,4)","options":{}}
+{"id":"katex-spec.ts:3948","tex":"\\gdef\\foo#2{}","options":{}}
+{"id":"katex-spec.ts:3949","tex":"\\gdef\\foo#a{}","options":{}}
+{"id":"katex-spec.ts:3950","tex":"\\gdef\\foo#1#3{}","options":{}}
+{"id":"katex-spec.ts:3951","tex":"\\gdef\\foo#1#2#3#4#5#6#7#8#9{}","options":{}}
+{"id":"katex-spec.ts:3952","tex":"\\gdef\\foo#1#2#3#4#5#6#7#8#9#10{}","options":{}}
+{"id":"katex-spec.ts:3953","tex":"\\gdef\\foo1","options":{}}
+{"id":"katex-spec.ts:3954","tex":"\\gdef{\\foo}{}","options":{}}
+{"id":"katex-spec.ts:3955","tex":"\\gdef\\foo\\bar","options":{}}
+{"id":"katex-spec.ts:3956","tex":"\\gdef{\\foo\\bar}{}","options":{}}
+{"id":"katex-spec.ts:3957","tex":"\\gdef{}{}","options":{}}
+{"id":"katex-spec.ts:3961","tex":"\\gdef\\foo|#1||{#1}\\text{\\foo| x y ||}","options":{}}
+{"id":"katex-spec.ts:3961","tex":"\\text{ x y }","options":{}}
+{"id":"katex-spec.ts:3962","tex":"\\gdef\\foo#1|#2{#1+#2}\\foo 1 2 |34","options":{}}
+{"id":"katex-spec.ts:3962","tex":"12+34","options":{}}
+{"id":"katex-spec.ts:3963","tex":"\\gdef\\foo#1#{#1}\\foo1^{23}","options":{}}
+{"id":"katex-spec.ts:3963","tex":"1^{23}","options":{}}
+{"id":"katex-spec.ts:3964","tex":"\\gdef\\foo|{}\\foo","options":{}}
+{"id":"katex-spec.ts:3965","tex":"\\gdef\\foo#1|{#1}\\foo1","options":{}}
+{"id":"katex-spec.ts:3966","tex":"\\gdef\\foo#1|{#1}\\foo1}|","options":{}}
+{"id":"katex-spec.ts:3970","tex":"\\def\\foo{a}\\xdef\\bar{\\foo}\\def\\foo{}\\bar","options":{}}
+{"id":"katex-spec.ts:3972","tex":"\\def\\foo{a}\\xdef\\bar{\\def\\noexpand\\foo{}}\\foo\\bar\\foo","options":{}}
+{"id":"katex-spec.ts:3974","tex":"\\def\\foo{a}\\xdef\\bar{\\foo\\noexpand\\foo}\\def\\foo{b}\\bar","options":{}}
+{"id":"katex-spec.ts:3976","tex":"\\xdef\\bar{\\foo}","options":{}}
+{"id":"katex-spec.ts:3980","tex":"\\gdef\\foo{1}","options":{"maxExpand":0}}
+{"id":"katex-spec.ts:3981","tex":"2^\\def\\foo{1}2","options":{}}
+{"id":"katex-spec.ts:3985","tex":"\\def\\x{1}\\x{\\def\\x{2}\\x{\\def\\x{3}\\x}\\x}\\x","options":{}}
+{"id":"katex-spec.ts:3986","tex":"1{2{3}2}1","options":{}}
+{"id":"katex-spec.ts:3987","tex":"\\def\\x{1}\\x\\def\\x{2}\\x{\\def\\x{3}\\x\\def\\x{4}\\x}\\x","options":{}}
+{"id":"katex-spec.ts:3988","tex":"12{34}2","options":{}}
+{"id":"katex-spec.ts:3992","tex":"\\def\\x{1}\\x{\\def\\x{2}\\x{\\gdef\\x{3}\\x}\\x}\\x","options":{}}
+{"id":"katex-spec.ts:3993","tex":"1{2{3}3}3","options":{}}
+{"id":"katex-spec.ts:3994","tex":"\\def\\x{1}\\x{\\def\\x{2}\\x{\\global\\def\\x{3}\\x}\\x}\\x","options":{}}
+{"id":"katex-spec.ts:3996","tex":"\\def\\x{1}\\x{\\def\\x{2}\\x{\\gdef\\x{3}\\x\\def\\x{4}\\x}\\x\\def\\x{5}\\x}\\x","options":{}}
+{"id":"katex-spec.ts:3997","tex":"1{2{34}35}3","options":{}}
+{"id":"katex-spec.ts:4001","tex":"\\global\\def\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4001","tex":"","options":{}}
+{"id":"katex-spec.ts:4002","tex":"\\global\\edef\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4003","tex":"\\def\\DEF{\\def}\\global\\DEF\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4004","tex":"\\global\\global\\def\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4005","tex":"\\global\\long\\def\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4006","tex":"\\global\\foo","options":{}}
+{"id":"katex-spec.ts:4007","tex":"\\global\\bar x","options":{}}
+{"id":"katex-spec.ts:4011","tex":"\\long\\def\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4012","tex":"\\long\\edef\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4013","tex":"\\long\\global\\def\\foo{}\\foo","options":{}}
+{"id":"katex-spec.ts:4014","tex":"\\long\\foo","options":{}}
+{"id":"katex-spec.ts:4018","tex":"\\def\\x{1}\\x\\def\\foo#1{#1}\\foo{\\x\\def\\x{2}\\x}\\x","options":{}}
+{"id":"katex-spec.ts:4019","tex":"1122","options":{}}
+{"id":"katex-spec.ts:4023","tex":"\\def\\x{1}\\x\\textbf{\\x\\def\\x{2}\\x}\\x","options":{}}
+{"id":"katex-spec.ts:4023","tex":"1\\textbf{12}1","options":{}}
+{"id":"katex-spec.ts:4027","tex":"\\def\\x{1}\\def\\y{1}\\x\\y\\sqrt[\\def\\x{2}\\x]{\\def\\y{2}\\y}\\x\\y","options":{}}
+{"id":"katex-spec.ts:4028","tex":"11\\sqrt[2]{2}11","options":{}}
+{"id":"katex-spec.ts:4032","tex":"\\def\\x{1}\\begin{matrix}\\x&\\def\\x{2}\\x&\\x\\end{matrix}\\x","options":{}}
+{"id":"katex-spec.ts:4033","tex":"\\begin{matrix}1&2&1\\end{matrix}1","options":{}}
+{"id":"katex-spec.ts:4034","tex":"\\def\\x{1}\\begin{matrix}\\def\\x{2}\\x&\\x\\end{matrix}\\x","options":{}}
+{"id":"katex-spec.ts:4035","tex":"\\begin{matrix}2&1\\end{matrix}1","options":{}}
+{"id":"katex-spec.ts:4040","tex":"\\gdef\\foo{1}","options":{}}
+{"id":"katex-spec.ts:4046","tex":"\\def\\foo{1}","options":{}}
+{"id":"katex-spec.ts:4052","tex":"\\def\\foo{c^}\\foo","options":{}}
+{"id":"katex-spec.ts:4063","tex":"\\let\\foo=\\frac\\def\\frac{}\\foo12","options":{}}
+{"id":"katex-spec.ts:4064","tex":"\\def\\foo{1}\\let\\bar\\foo\\def\\foo{2}\\bar","options":{}}
+{"id":"katex-spec.ts:4064","tex":"1","options":{}}
+{"id":"katex-spec.ts:4065","tex":"\\let\\foo=\\kern\\edef\\bar{\\foo1em}\\let\\kern=\\relax\\bar","options":{}}
+{"id":"katex-spec.ts:4067","tex":"\\let\\foo{\\sqrt\\foo1}","options":{}}
+{"id":"katex-spec.ts:4067","tex":"\\sqrt{1}","options":{}}
+{"id":"katex-spec.ts:4069","tex":"\\let\\equals==a\\equals b","options":{}}
+{"id":"katex-spec.ts:4069","tex":"a=b","options":{}}
+{"id":"katex-spec.ts:4071","tex":"\\let\\foo=x\\noexpand\\foo","options":{}}
+{"id":"katex-spec.ts:4072","tex":"\\let\\foo=x\\edef\\bar{\\foo}\\def\\foo{y}\\bar","options":{}}
+{"id":"katex-spec.ts:4077","tex":"\\def\\:{\\let\\space= }\\: \\text{\\space}","options":{}}
+{"id":"katex-spec.ts:4083","tex":"\\futurelet\\foo\\frac1{2+\\foo}","options":{}}
+{"id":"katex-spec.ts:4083","tex":"\\frac1{2+1}","options":{}}
+{"id":"katex-spec.ts:4087","tex":"\\int","options":{}}
+{"id":"katex-spec.ts:4087","tex":"\\int\\limits","options":{}}
+{"id":"katex-spec.ts:4101","tex":"\\t x","options":{}}
+{"id":"katex-spec.ts:4114","tex":"\\newcommand\\foo{x^2}\\foo+\\foo","options":{}}
+{"id":"katex-spec.ts:4127","tex":"\\newcommand{\\foo}{x^2}\\foo+\\foo","options":{}}
+{"id":"katex-spec.ts:4129","tex":"\\newcommand\\bar{x^2}\\bar+\\bar","options":{}}
+{"id":"katex-spec.ts:4130","tex":"\\newcommand{\\bar}{x^2}\\bar+\\bar","options":{}}
+{"id":"katex-spec.ts:4132","tex":"\\newcommand\\lambda{x^2}\\lambda","options":{}}
+{"id":"katex-spec.ts:4133","tex":"\\newcommand\\textdollar{x^2}\\textdollar","options":{}}
+{"id":"katex-spec.ts:4135","tex":"\\newcommand{\\foo}{1}\\foo\\newcommand{\\foo}{2}\\foo","options":{}}
+{"id":"katex-spec.ts:4137","tex":"\\newcommand\\limits{}","options":{}}
+{"id":"katex-spec.ts:4141","tex":"\\renewcommand\\foo{x^2}\\foo+\\foo","options":{}}
+{"id":"katex-spec.ts:4142","tex":"\\renewcommand{\\foo}{x^2}\\foo+\\foo","options":{}}
+{"id":"katex-spec.ts:4143","tex":"\\renewcommand\\bar{x^2}\\bar+\\bar","options":{}}
+{"id":"katex-spec.ts:4144","tex":"\\renewcommand{\\bar}{x^2}\\bar+\\bar","options":{}}
+{"id":"katex-spec.ts:4145","tex":"\\newcommand{\\foo}{1}\\foo\\renewcommand{\\foo}{2}\\foo","options":{}}
+{"id":"katex-spec.ts:4149","tex":"\\providecommand\\foo{x^2}\\foo+\\foo","options":{}}
+{"id":"katex-spec.ts:4150","tex":"\\providecommand{\\foo}{x^2}\\foo+\\foo","options":{}}
+{"id":"katex-spec.ts:4151","tex":"\\newcommand{\\foo}{1}\\foo\\providecommand{\\foo}{2}\\foo","options":{}}
+{"id":"katex-spec.ts:4152","tex":"11","options":{}}
+{"id":"katex-spec.ts:4153","tex":"\\providecommand{\\foo}{1}\\foo\\renewcommand{\\foo}{2}\\foo","options":{}}
+{"id":"katex-spec.ts:4155","tex":"\\providecommand{\\foo}{1}\\foo\\providecommand{\\foo}{2}\\foo","options":{}}
+{"id":"katex-spec.ts:4160","tex":"\\newcommand\\foo{1}\\foo{\\renewcommand\\foo{2}\\foo}\\foo","options":{}}
+{"id":"katex-spec.ts:4161","tex":"1{2}1","options":{}}
+{"id":"katex-spec.ts:4165","tex":"\\newcommand\\foo[1]{#1^2}\\foo x+\\foo{y}","options":{}}
+{"id":"katex-spec.ts:4165","tex":"x^2+y^2","options":{}}
+{"id":"katex-spec.ts:4166","tex":"\\newcommand\\foo[10]{#1^2}\\foo 0123456789","options":{}}
+{"id":"katex-spec.ts:4166","tex":"0^2","options":{}}
+{"id":"katex-spec.ts:4167","tex":"\\newcommand\\foo[x]{}","options":{}}
+{"id":"katex-spec.ts:4168","tex":"\\newcommand\\foo[1.5]{}","options":{}}
+{"id":"katex-spec.ts:4174","tex":"\\hspace{1em}","options":{}}
+{"id":"katex-spec.ts:4175","tex":"\\hskip{1em}","options":{}}
+{"id":"katex-spec.ts:4179","tex":"\\limsup","options":{}}
+{"id":"katex-spec.ts:4179","tex":"\\operatorname*{lim\\,sup}","options":{}}
+{"id":"katex-spec.ts:4183","tex":"\\liminf","options":{}}
+{"id":"katex-spec.ts:4183","tex":"\\operatorname*{lim\\,inf}","options":{}}
+{"id":"katex-spec.ts:4187","tex":"\\injlim","options":{}}
+{"id":"katex-spec.ts:4187","tex":"\\operatorname*{inj\\,lim}","options":{}}
+{"id":"katex-spec.ts:4188","tex":"\\projlim","options":{}}
+{"id":"katex-spec.ts:4188","tex":"\\operatorname*{proj\\,lim}","options":{}}
+{"id":"katex-spec.ts:4189","tex":"\\varlimsup","options":{}}
+{"id":"katex-spec.ts:4189","tex":"\\operatorname*{\\overline{lim}}","options":{}}
+{"id":"katex-spec.ts:4190","tex":"\\varliminf","options":{}}
+{"id":"katex-spec.ts:4190","tex":"\\operatorname*{\\underline{lim}}","options":{}}
+{"id":"katex-spec.ts:4191","tex":"\\varinjlim","options":{}}
+{"id":"katex-spec.ts:4191","tex":"\\operatorname*{\\underrightarrow{lim}}","options":{}}
+{"id":"katex-spec.ts:4193","tex":"\\varprojlim","options":{}}
+{"id":"katex-spec.ts:4193","tex":"\\operatorname*{\\underleftarrow{lim}}","options":{}}
+{"id":"katex-spec.ts:4197","tex":"\\plim","options":{}}
+{"id":"katex-spec.ts:4197","tex":"\\mathop{\\operatorname{plim}}\\limits","options":{}}
+{"id":"katex-spec.ts:4201","tex":"\\argmin","options":{}}
+{"id":"katex-spec.ts:4201","tex":"\\operatorname*{arg\\,min}","options":{}}
+{"id":"katex-spec.ts:4205","tex":"\\argmax","options":{}}
+{"id":"katex-spec.ts:4205","tex":"\\operatorname*{arg\\,max}","options":{}}
+{"id":"katex-spec.ts:4209","tex":"\\bra{\\phi}","options":{}}
+{"id":"katex-spec.ts:4209","tex":"\\mathinner{\\langle{\\phi}|}","options":{}}
+{"id":"katex-spec.ts:4213","tex":"\\ket{\\psi}","options":{}}
+{"id":"katex-spec.ts:4213","tex":"\\mathinner{|{\\psi}\\rangle}","options":{}}
+{"id":"katex-spec.ts:4217","tex":"\\braket{\\phi|\\psi}","options":{}}
+{"id":"katex-spec.ts:4217","tex":"\\mathinner{\\langle{\\phi|\\psi}\\rangle}","options":{}}
+{"id":"katex-spec.ts:4221","tex":"\\Bra{\\phi}","options":{}}
+{"id":"katex-spec.ts:4221","tex":"\\left\\langle\\phi\\right|","options":{}}
+{"id":"katex-spec.ts:4225","tex":"\\Ket{\\psi}","options":{}}
+{"id":"katex-spec.ts:4225","tex":"\\left|\\psi\\right\\rangle","options":{}}
+{"id":"katex-spec.ts:4229","tex":"\\Braket{ ϕ | \\frac{∂^2}{∂ t^2} | ψ }","options":{}}
+{"id":"katex-spec.ts:4229","tex":"\\left\\langle ϕ\\,\\middle\\vert\\,\\frac{∂^2}{∂ t^2}\\,\\middle\\vert\\, ψ\\right\\rangle","options":{}}
+{"id":"katex-spec.ts:4233","tex":"\\set{x|x<5|S|}","options":{}}
+{"id":"katex-spec.ts:4233","tex":"\\{\\,x\\mid x<5|S|\\,\\}","options":{}}
+{"id":"katex-spec.ts:4235","tex":"\\set{x||x<5|S|}","options":{}}
+{"id":"katex-spec.ts:4235","tex":"\\{\\,x\\mid |x<5|S|\\,\\}","options":{}}
+{"id":"katex-spec.ts:4236","tex":"\\set{x\\|x<5|S|}","options":{}}
+{"id":"katex-spec.ts:4236","tex":"\\{\\,x\\|x<5\\mid S|\\,\\}","options":{}}
+{"id":"katex-spec.ts:4240","tex":"\\Set{ x | x<\\frac 1 2 |S| }","options":{}}
+{"id":"katex-spec.ts:4241","tex":"\\left\\{\\: x\\;\\middle\\vert\\; x<\\frac 1 2 |S| \\:\\right\\}","options":{}}
+{"id":"katex-spec.ts:4242","tex":"\\Set{ x || x<\\frac 1 2 |S| }","options":{}}
+{"id":"katex-spec.ts:4243","tex":"\\left\\{\\: x\\;\\middle\\Vert\\; x<\\frac 1 2 |S| \\:\\right\\}","options":{}}
+{"id":"katex-spec.ts:4244","tex":"\\Set{ x \\| x<\\frac 1 2 |S| }","options":{}}
+{"id":"katex-spec.ts:4253","tex":"\\tag{hi}x+y","options":{}}
+{"id":"katex-spec.ts:4257","tex":"\\tag{1}\\tag{2}x+y","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4261","tex":"\\begin{align}\\tag{1}x+y\\tag{2}\\end{align}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4265","tex":"\\begin{align}\\tag{1}x\\\\&+y\\tag{2}\\end{align}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4270","tex":"\\begin{align}\\nonumber a\\\\\\tag{1}\\end{align}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4270","tex":"\\begin{align}\\nonumber a\\\\\\tag{1}\\end{align}","options":{}}
+{"id":"katex-spec.ts:4278","tex":"\\begin{align}a&=b\\\\\\end{align}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4278","tex":"\\begin{align}a&=b\\\\\\end{align}","options":{}}
+{"id":"katex-spec.ts:4284","tex":"\\begin{aligned}a&=b\\\\\\end{aligned}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4284","tex":"\\begin{aligned}a&=b\\\\\\end{aligned}","options":{}}
+{"id":"katex-spec.ts:4291","tex":"\\begin{align}\\tag{1}\\nonumber x\\\\&+y\\notag\\end{align}","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4292","tex":"\\begin{align}\\tag{1}x\\\\&+y\\nonumber\\end{align}","options":{}}
+{"id":"katex-spec.ts:4296","tex":"\\tag{hi}x+y","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4300","tex":"x+y\\tag{hi}","options":{}}
+{"id":"katex-spec.ts:4304","tex":"\\tag*{({hi})}x+y","options":{}}
+{"id":"katex-spec.ts:4333","tex":"L\\@binrel+xR","options":{}}
+{"id":"katex-spec.ts:4333","tex":"L\\mathbin xR","options":{}}
+{"id":"katex-spec.ts:4334","tex":"L\\@binrel=xR","options":{}}
+{"id":"katex-spec.ts:4334","tex":"L\\mathrel xR","options":{}}
+{"id":"katex-spec.ts:4335","tex":"L\\@binrel xxR","options":{}}
+{"id":"katex-spec.ts:4335","tex":"L\\mathord xR","options":{}}
+{"id":"katex-spec.ts:4336","tex":"L\\@binrel{+}{x}R","options":{}}
+{"id":"katex-spec.ts:4336","tex":"L\\mathbin{x}R","options":{}}
+{"id":"katex-spec.ts:4337","tex":"L\\@binrel{=}{x}R","options":{}}
+{"id":"katex-spec.ts:4337","tex":"L\\mathrel{x}R","options":{}}
+{"id":"katex-spec.ts:4338","tex":"L\\@binrel{x}{x}R","options":{}}
+{"id":"katex-spec.ts:4338","tex":"L\\mathord{x}R","options":{}}
+{"id":"katex-spec.ts:4342","tex":"L\\@binrel{+x}xR","options":{}}
+{"id":"katex-spec.ts:4343","tex":"L\\@binrel{=x}xR","options":{}}
+{"id":"katex-spec.ts:4344","tex":"L\\@binrel{xx}xR","options":{}}
+{"id":"katex-spec.ts:4363","tex":"ÀÁÂÃÄÅÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝàáâãäåèéêëìíîïñòóôõöùúûüýÿ","options":{"strict":false}}
+{"id":"katex-spec.ts:4365","tex":"\\grave A\\acute A\\hat A\\tilde A\\ddot A\\mathring A","options":{}}
+{"id":"katex-spec.ts:4366","tex":"\\grave E\\acute E\\hat E\\ddot E","options":{}}
+{"id":"katex-spec.ts:4367","tex":"\\grave I\\acute I\\hat I\\ddot I","options":{}}
+{"id":"katex-spec.ts:4368","tex":"\\tilde N","options":{}}
+{"id":"katex-spec.ts:4369","tex":"\\grave O\\acute O\\hat O\\tilde O\\ddot O","options":{}}
+{"id":"katex-spec.ts:4370","tex":"\\grave U\\acute U\\hat U\\ddot U","options":{}}
+{"id":"katex-spec.ts:4371","tex":"\\acute Y","options":{}}
+{"id":"katex-spec.ts:4372","tex":"\\grave a\\acute a\\hat a\\tilde a\\ddot a\\mathring a","options":{}}
+{"id":"katex-spec.ts:4373","tex":"\\grave e\\acute e\\hat e\\ddot e","options":{}}
+{"id":"katex-spec.ts:4374","tex":"\\grave ı\\acute ı\\hat ı\\ddot ı","options":{}}
+{"id":"katex-spec.ts:4375","tex":"\\tilde n","options":{}}
+{"id":"katex-spec.ts:4376","tex":"\\grave o\\acute o\\hat o\\tilde o\\ddot o","options":{}}
+{"id":"katex-spec.ts:4377","tex":"\\grave u\\acute u\\hat u\\ddot u","options":{}}
+{"id":"katex-spec.ts:4378","tex":"\\acute y\\ddot y","options":{}}
+{"id":"katex-spec.ts:4383","tex":"\\text{ÀÁÂÃÄÅÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝàáâãäåèéêëìíîïñòóôõöùúûüýÿ}","options":{"strict":true}}
+{"id":"katex-spec.ts:4385","tex":"\\text{\\`A\\'A\\^A\\~A\\\"A\\r A","options":{}}
+{"id":"katex-spec.ts:4386","tex":"\\`E\\'E\\^E\\\"E","options":{}}
+{"id":"katex-spec.ts:4387","tex":"\\`I\\'I\\^I\\\"I","options":{}}
+{"id":"katex-spec.ts:4388","tex":"\\~N","options":{}}
+{"id":"katex-spec.ts:4389","tex":"\\`O\\'O\\^O\\~O\\\"O","options":{}}
+{"id":"katex-spec.ts:4390","tex":"\\`U\\'U\\^U\\\"U","options":{}}
+{"id":"katex-spec.ts:4391","tex":"\\'Y","options":{}}
+{"id":"katex-spec.ts:4392","tex":"\\`a\\'a\\^a\\~a\\\"a\\r a","options":{}}
+{"id":"katex-spec.ts:4393","tex":"\\`e\\'e\\^e\\\"e","options":{}}
+{"id":"katex-spec.ts:4394","tex":"\\`ı\\'ı\\^ı\\\"ı","options":{}}
+{"id":"katex-spec.ts:4395","tex":"\\~n","options":{}}
+{"id":"katex-spec.ts:4396","tex":"\\`o\\'o\\^o\\~o\\\"o","options":{}}
+{"id":"katex-spec.ts:4397","tex":"\\`u\\'u\\^u\\\"u","options":{}}
+{"id":"katex-spec.ts:4398","tex":"\\'y\\\"y}","options":{}}
+{"id":"katex-spec.ts:4402","tex":"\\text{\\aa\\AA}","options":{"strict":true}}
+{"id":"katex-spec.ts:4402","tex":"\\text{\\r a\\r A}","options":{}}
+{"id":"katex-spec.ts:4403","tex":"\\aa","options":{"strict":true}}
+{"id":"katex-spec.ts:4404","tex":"\\Aa","options":{"strict":true}}
+{"id":"katex-spec.ts:4408","tex":"ÁĆ","options":{"strict":false}}
+{"id":"katex-spec.ts:4408","tex":"Á\\acute C","options":{}}
+{"id":"katex-spec.ts:4409","tex":"\\text{ÁĆ}","options":{"strict":true}}
+{"id":"katex-spec.ts:4409","tex":"\\text{Á\\'C}","options":{}}
+{"id":"katex-spec.ts:4413","tex":"ấā́ắ\\text{ấā́ắ}","options":{"strict":false}}
+{"id":"katex-spec.ts:4419","tex":"íȷ́","options":{"strict":false}}
+{"id":"katex-spec.ts:4419","tex":"\\acute ı\\acute ȷ","options":{}}
+{"id":"katex-spec.ts:4426","tex":"∉∤∦≁≆≠≨≩≮≯≰≱⊀⊁⊈⊉⊊⊋⊬⊭⊮⊯⋠⋡⋦⋧⋨⋩⋬⋭⪇⪈⪉⪊⪵⪶⪹⪺⫋⫌","options":{"strict":true}}
+{"id":"katex-spec.ts:4430","tex":"∈∋∝∼∽≂≃≅≈≊≍≎≏≐≑≒≓≖≗≜≡≤≥≦≧≪≫≬≳≷≺≻≼≽≾≿∴∵∣≔≕⩴⋘⋙⟂⊨∌","options":{"strict":true}}
+{"id":"katex-spec.ts:4435","tex":"⊶⊷","options":{}}
+{"id":"katex-spec.ts:4439","tex":"∏∐∑∫∬∭∮⋀⋁⋂⋃⨀⨁⨂⨄⨆","options":{"strict":true}}
+{"id":"katex-spec.ts:4443","tex":"⊂⊃⊆⊇⊏⊐⊑⊒⊢⊣⊩⊪⊸⋈⋍⋐⋑⋔⋛⋞⋟⌢⌣⩾⪆⪌⪕⪖⪯⪰⪷⪸⫅⫆≘≙≚≛≝≞≟≲⩽⪅≶⋚⪋","options":{"strict":true}}
+{"id":"katex-spec.ts:4447","tex":"£¥ℂℍℑℎℓℕ℘ℙℚℜℝℤℲℵðℶℷℸ⅁∀∁∂∃∇∞∠∡∢♠♡♢♣♭♮♯✓°¬‼⋮·©","options":{"strict":true}}
+{"id":"katex-spec.ts:4448","tex":"\\text{£¥ℂℍℎ©®}","options":{"strict":true}}
+{"id":"katex-spec.ts:4452","tex":"🏳️‍🌈","options":{"strict":false}}
+{"id":"katex-spec.ts:4467","tex":"←↑→↓↔↕↖↗↘↙↚↛↞↠↢↣↦↩↪↫↬↭↮↰↱↶↷↼↽↾↾↿⇀⇁⇂⇃⇄⇆⇇⇈⇉","options":{"strict":true}}
+{"id":"katex-spec.ts:4471","tex":"⇊⇋⇌⇍⇎⇏⇐⇑⇒⇓⇔⇕⇚⇛⇝⟵⟶⟷⟸⟹⟺⟼","options":{"strict":true}}
+{"id":"katex-spec.ts:4475","tex":"±×÷∓∔∧∨∩∪≀⊎⊓⊔⊕⊖⊗⊘⊙⊚⊛⊝◯⊞⊟⊠⊡⊺⊻⊼⋇⋉⋊⋋⋌⋎⋏⋒⋓⩞⋅∘∖∙","options":{"strict":true}}
+{"id":"katex-spec.ts:4479","tex":"§¶£¥∇∞⋅∠∡∢♠♡♢♣♭♮♯✓…⋮⋯⋱! ‼ ⦵","options":{"strict":true}}
+{"id":"katex-spec.ts:4483","tex":"\\left⌊\\frac{a}{b}\\right⌋","options":{}}
+{"id":"katex-spec.ts:4484","tex":"\\left⌈\\frac{a}{b}\\right⌈","options":{}}
+{"id":"katex-spec.ts:4485","tex":"\\left⟮\\frac{a}{b}\\right⟯","options":{}}
+{"id":"katex-spec.ts:4486","tex":"\\left⟨\\frac{a}{b}\\right⟩","options":{}}
+{"id":"katex-spec.ts:4487","tex":"\\left⎰\\frac{a}{b}\\right⎱","options":{}}
+{"id":"katex-spec.ts:4488","tex":"┌x┐ └x┘","options":{}}
+{"id":"katex-spec.ts:4489","tex":"⌜x⌝ ⌞x⌟","options":{}}
+{"id":"katex-spec.ts:4490","tex":"⟦x⟧","options":{}}
+{"id":"katex-spec.ts:4491","tex":"\\llbracket \\rrbracket","options":{}}
+{"id":"katex-spec.ts:4492","tex":"\\lBrace \\rBrace","options":{}}
+{"id":"katex-spec.ts:4529","tex":"\text{","options":{"strict":true}}
+{"id":"katex-spec.ts:4534","tex":"\\rule{999em}{999em}","options":{}}
+{"id":"katex-spec.ts:4537","tex":"\\rule{999em}{999em}","options":{"maxSize":5}}
+{"id":"katex-spec.ts:4549","tex":"\\rule{999em}{999em}","options":{"maxSize":-5}}
+{"id":"katex-spec.ts:4557","tex":"\\gdef\\foo{1}\\foo","options":{}}
+{"id":"katex-spec.ts:4558","tex":"\\gdef\\foo{1}\\foo","options":{"maxExpand":1}}
+{"id":"katex-spec.ts:4559","tex":"\\gdef\\foo{1}\\foo","options":{"maxExpand":0}}
+{"id":"katex-spec.ts:4563","tex":"\\gdef\\foo{\\foo}\\foo","options":{"maxExpand":10}}
+{"id":"katex-spec.ts:4568","tex":"\\edef0{x}\\edef0{00}\\edef0{00}\\edef0{00}\\edef0{00}","options":{"maxExpand":10}}
+{"id":"katex-spec.ts:4572","tex":"\n        \\def\\a#1{\\b{#1}\\b{#1}}\n        \\def\\b#1{\\c{#1}\\c{#1}}\n        \\def\\c#1{\\d{#1}\\d{#1}}\n        \\def\\d#1{\\e{#1}\\e{#1}}\n        \\def\\e#1{\\f{#1}\\f{#1}}\n        \\def\\f#1{#1}\n    ","options":{}}
+{"id":"katex-spec.ts:4582","tex":"\\a{1}","options":{}}
+{"id":"katex-spec.ts:4589","tex":"\\def+{\\a{1}}x⁺x⁺x⁺x⁺","options":{}}
+{"id":"katex-spec.ts:4597","tex":"\\sum_{k = 0}^{\\infty} x^k","options":{}}
+{"id":"katex-spec.ts:4619","tex":"hello \\\\ world","options":{}}
+{"id":"katex-spec.ts:4619","tex":"hello \\newline world","options":{}}
+{"id":"katex-spec.ts:4623","tex":"hello \\newline[w]orld","options":{}}
+{"id":"katex-spec.ts:4627","tex":"hello \\cr world","options":{}}
+{"id":"katex-spec.ts:4631","tex":"M = \\\\ a + \\\\ b \\\\ c","options":{}}
+{"id":"katex-spec.ts:4642","tex":"M\\not=N","options":{}}
+{"id":"katex-spec.ts:4652","tex":"M\\neq N","options":{}}
+{"id":"katex-spec.ts:4663","tex":"\\text{\\i\\j}","options":{"strict":true}}
+{"id":"katex-spec.ts:4667","tex":"A\\;B\\,C\\nobreakspace \\text{A\\;B\\,C\\nobreakspace}","options":{"strict":true}}
+{"id":"katex-spec.ts:4671","tex":"\\\\minuso","options":{"strict":true}}
+{"id":"katex-spec.ts:4675","tex":"\\text{\\ae\\AE\\oe\\OE\\o\\O\\ss}","options":{"strict":true}}
+{"id":"katex-spec.ts:4675","tex":"\\text{æÆœŒøØß}","options":{}}
+{"id":"katex-spec.ts:4681","tex":"é","options":{}}
+{"id":"katex-spec.ts:4682","tex":"試","options":{}}
+{"id":"katex-spec.ts:4683","tex":"é","options":{"strict":"ignore"}}
+{"id":"katex-spec.ts:4684","tex":"試","options":{"strict":"ignore"}}
+{"id":"katex-spec.ts:4692","tex":"é","options":{"strict":true}}
+{"id":"katex-spec.ts:4693","tex":"試","options":{"strict":true}}
+{"id":"katex-spec.ts:4694","tex":"é","options":{"strict":"error"}}
+{"id":"katex-spec.ts:4695","tex":"試","options":{"strict":"error"}}
+{"id":"katex-spec.ts:4708","tex":"\\text{é試}","options":{"strict":false}}
+{"id":"katex-spec.ts:4709","tex":"\\text{é試}","options":{"strict":true}}
+{"id":"katex-spec.ts:4710","tex":"\\text{é試}","options":{}}
+{"id":"katex-spec.ts:4714","tex":"x\\\\y","options":{"displayMode":true}}
+{"id":"katex-spec.ts:4715","tex":"x\\\\y","options":{"displayMode":false}}
+{"id":"katex-spec.ts:4784","tex":"\\origof","options":{"strict":true}}
+{"id":"katex-spec.ts:4785","tex":"\\origof","options":{"strict":"ignore"}}
+{"id":"katex-spec.ts:4786","tex":"\\origof","options":{"strict":"warn"}}
+{"id":"katex-spec.ts:4787","tex":"\\origof","options":{"strict":"error"}}
+{"id":"katex-spec.ts:4801","tex":"\\href{javascript:alert(1)}{x}","options":{}}
+{"id":"katex-spec.ts:4860","tex":"۹۹^{۱۱}","options":{"strict":true}}
+{"id":"katex-spec.ts:4871","tex":"۹۹^{۱۱}","options":{}}
+{"id":"katex-spec.ts:4882","tex":"\\message{Hello, world}","options":{}}
+{"id":"katex-spec.ts:4891","tex":"\\errmessage{Hello, world}","options":{}}
+{"id":"katex-spec.ts:4900","tex":"\\kern2\\relax em","options":{}}
+{"id":"katex-spec.ts:4906","tex":"\\emph{foo \\emph{bar}}","options":{}}
+{"id":"katex-spec.ts:4906","tex":"\\textit{foo \\textup{bar}}","options":{}}
+{"id":"katex-spec.ts:4910","tex":"\\text{\\emph{foo \\emph{bar}}}","options":{}}
+{"id":"katex-spec.ts:4910","tex":"\\text{\\textit{foo \\textup{bar}}}","options":{}}
+{"id":"katex-spec.ts:4914","tex":"\\textup{\\emph{foo \\emph{bar}}}","options":{}}
+{"id":"katex-spec.ts:4914","tex":"\\textup{\\textit{foo \\textup{bar}}}","options":{}}
+{"id":"katex-spec.ts:4918","tex":"\\textit{\\emph{foo \\emph{bar}}}","options":{}}
+{"id":"katex-spec.ts:4918","tex":"\\textit{\\textup{foo \\textit{bar}}}","options":{}}
+{"id":"katex-spec.ts:4924","tex":"\\reflectbox{abc}","options":{}}
+{"id":"katex-spec.ts:4925","tex":"\\reflectbox{$x^2$}","options":{}}
+{"id":"katex-spec.ts:4930","tex":"\\mathreflectbox{abc}","options":{}}
+{"id":"katex-spec.ts:4934","tex":"\\reflectbox{x^2}","options":{}}
+{"id":"katex-spec.ts:4935","tex":"\\mathreflectbox{x^2}","options":{}}
+{"id":"katex-spec.ts:4936","tex":"\\text{\\reflectbox{abc}}","options":{}}
+{"id":"katex-spec.ts:4939","tex":"\\reflectbox{b}","options":{}}
+{"id":"katex-spec.ts:4939","tex":"\\mathreflectbox{b}","options":{}}
+{"id":"katex-spec.ts:4958","tex":"\\scriptstyle\\reflectbox{$\\frac{a}{b}$}","options":{}}
+{"id":"katex-spec.ts:4959","tex":"\\textstyle\\frac{a}{b}","options":{}}
+{"id":"katex-spec.ts:4970","tex":"\\mapsfrom","options":{}}
+{"id":"katex-spec.ts:4971","tex":"a \\mapsto b","options":{}}
+{"id":"katex-spec.ts:4972","tex":"\\mapsto -b","options":{}}
+{"id":"katex-spec.ts:4974","tex":"a ↤ b","options":{}}
+{"id":"katex-spec.ts:4974","tex":"a \\mapsfrom b","options":{}}
+{"id":"mathml-spec.ts:34","tex":"\\sin{x}+1\\;\\text{a}","options":{}}
+{"id":"mathml-spec.ts:38","tex":"\\sin{\\alpha}=0.34=.34^1","options":{}}
+{"id":"mathml-spec.ts:39","tex":"1{,}000{,}000","options":{}}
+{"id":"mathml-spec.ts:43","tex":"f'","options":{}}
+{"id":"mathml-spec.ts:51","tex":"\\displaystyle\\sum_a^b","options":{}}
+{"id":"mathml-spec.ts:60","tex":"\\textstyle\\sum_a^b","options":{}}
+{"id":"mathml-spec.ts:65","tex":"\\limsup_{x \\rightarrow \\infty}","options":{}}
+{"id":"mathml-spec.ts:72","tex":"\\limsup_{x \\rightarrow \\infty}","options":{"displayMode":true}}
+{"id":"mathml-spec.ts:77","tex":"\\raisebox{0.25em}{b}","options":{}}
+{"id":"mathml-spec.ts:81","tex":"\\mathrel{\\vcenter{\\frac{a}{b}}}","options":{}}
+{"id":"mathml-spec.ts:92","tex":"\\colorbox{red}{b}","options":{}}
+{"id":"mathml-spec.ts:104","tex":"\\href{http://example.org}{\\alpha}","options":{"trust":true}}
+{"id":"mathml-spec.ts:106","tex":"p \\Vdash \\beta \\href{http://example.org}{+ \\alpha} \\times \\gamma","options":{}}
+{"id":"mathml-spec.ts:122","tex":"\\boldsymbol{Ax2k\\omega\\Omega\\imath+}","options":{}}
+{"id":"mathml-spec.ts:127","tex":"über fiancée","options":{"unicodeTextInMathMode":true}}
+{"id":"mathml-spec.ts:132","tex":"\\tag{hi} x+y^2","options":{"displayMode":true}}
+{"id":"mathml-spec.ts:137","tex":"\\kern1em\\kern1ex","options":{}}
+{"id":"mathml-spec.ts:267","tex":"\\copyright\\neq\\notin≘\\KaTeX","options":{}}
+{"id":"mathml-spec.ts:277","tex":"a\\mapsfrom b","options":{}}
+{"id":"mathml-spec.ts:281","tex":"x_{\\mathreflectbox{\\frac{a}{b}}}","options":{}}
+{"id":"unicode-spec.ts:8","tex":"\\text{ÀÁÂÃÄÅÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝàáâãäåèéêëìíîïñòóôõöùúûüýÿÆÇÐØÞßæçðøþ}","options":{}}
+{"id":"unicode-spec.ts:13","tex":"\\text{eV·nm}","options":{}}
+{"id":"unicode-spec.ts:17","tex":"x·y","options":{}}
+{"id":"unicode-spec.ts:17","tex":"x\\cdotp y","options":{}}
+{"id":"unicode-spec.ts:21","tex":"\\text{\\cdotp}","options":{}}
+{"id":"unicode-spec.ts:25","tex":"·","options":{"strict":true}}
+{"id":"unicode-spec.ts:29","tex":"\\text{ÀÁÂÃÄÅÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝàáâãäåèéêëìíîïñòóôõöùúûüýÿÇç}","options":{}}
+{"id":"unicode-spec.ts:30","tex":"\\text{\\`A\\'A\\^A\\~A\\\"A\\r A\\`E\\'E\\^E\\\"E\\`I\\'I\\^I\\\"I\\~N\\`O\\'O\\^O\\~O\\\"O\\`U\\'U\\^U\\\"U\\'Y\\`a\\'a\\^a\\~a\\\"a\\r a\\`e\\'e\\^e\\\"e\\`ı\\'ı\\^ı\\\"ı\\~n\\`o\\'o\\^o\\~o\\\"o\\`u\\'u\\^u\\\"u\\'y\\\"y\\c C\\c c}","options":{}}
+{"id":"unicode-spec.ts:42","tex":"ÀÁÂÃÄÅÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝàáâãäåèéêëìíîïñòóôõöùúûüýÿÇÐÞçðþ","options":{"strict":false}}
+{"id":"unicode-spec.ts:47","tex":"αβγδεϵζηθϑικλμνξοπϖρϱςστυφϕχψω","options":{}}
+{"id":"unicode-spec.ts:51","tex":"ΓΔΘΛΞΠΣΥΦΨΩ","options":{}}
+{"id":"unicode-spec.ts:55","tex":"\\text{БГДЖЗЙЛФЦШЫЮЯ}","options":{}}
+{"id":"unicode-spec.ts:59","tex":"БГДЖЗЙЛФЦШЫЮЯ","options":{"strict":false}}
+{"id":"unicode-spec.ts:63","tex":"БГДЖЗЙЛФЦШЫЮЯ","options":{"strict":true}}
+{"id":"unicode-spec.ts:67","tex":"\\text{私はバナナです}","options":{}}
+{"id":"unicode-spec.ts:68","tex":"\\text{여보세요}","options":{}}
+{"id":"unicode-spec.ts:72","tex":"私はバナナです","options":{"strict":false}}
+{"id":"unicode-spec.ts:73","tex":"여보세요","options":{"strict":false}}
+{"id":"unicode-spec.ts:77","tex":"私はバナナです。","options":{"strict":true}}
+{"id":"unicode-spec.ts:78","tex":"여보세요","options":{"strict":true}}
+{"id":"unicode-spec.ts:82","tex":"\\text{नमस्ते}","options":{}}
+{"id":"unicode-spec.ts:86","tex":"नमस्ते","options":{"strict":false}}
+{"id":"unicode-spec.ts:90","tex":"नमस्ते","options":{"strict":true}}
+{"id":"unicode-spec.ts:94","tex":"\\text{გამარჯობა}","options":{}}
+{"id":"unicode-spec.ts:98","tex":"გამარჯობა","options":{"strict":false}}
+{"id":"unicode-spec.ts:102","tex":"გამარჯობა","options":{"strict":true}}
+{"id":"unicode-spec.ts:106","tex":"ԱԲԳաբգ","options":{"strict":false}}
+{"id":"unicode-spec.ts:107","tex":"\\text{ԱԲԳաբգ}","options":{"strict":false}}
+{"id":"unicode-spec.ts:111","tex":"\\text{ěščřžůřťďňőİı}","options":{}}
+{"id":"unicode-spec.ts:115","tex":"ěščřžůřťďňőİı","options":{"strict":true}}
+{"id":"unicode-spec.ts:119","tex":"✌","options":{"strict":true}}
+{"id":"unicode-spec.ts:120","tex":"\\text{✌}","options":{"strict":true}}
+{"id":"unicode-spec.ts:125","tex":"✌","options":{}}
+{"id":"unicode-spec.ts:126","tex":"\\text{✌}","options":{}}

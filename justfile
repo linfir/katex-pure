@@ -16,3 +16,8 @@ vendor:
     mkdir -p vendor/katex-src
     tar xzf {{katex_archive}} -C vendor
     tar xzf {{katex_src_archive}} -C vendor/katex-src --strip-components=1
+
+# Extract TeX inputs from vendor/katex-src into corpus/
+corpus:
+    [ -d tools/node_modules ] || npm ci --prefix tools --silent
+    node tools/extract-corpus.mjs vendor/katex-src corpus
