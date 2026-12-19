@@ -5,26 +5,41 @@ download_dir := "downloads"
 katex_archive := download_dir / "katex-" + katex_version + ".tar.gz"
 katex_src_archive := download_dir / "katex-src-" + katex_version + ".tar.gz"
 
-# Download the KaTeX release bundle into vendor/katex and its sources into vendor/katex-src
-vendor:
+# Download and extract both KaTeX archives into vendor/
+vendor: katex-dist katex-src
+
+# Download and extract the KaTeX release bundle into vendor/katex-dist, unless already there
+katex-dist: (fetch katex_archive "https://github.com/KaTeX/KaTeX/releases/download/" + katex_version + "/katex.tar.gz" katex_sha256 "vendor/katex-dist")
+
+# Download and extract the KaTeX sources into vendor/katex-src, unless already there
+katex-src: (fetch katex_src_archive "https://github.com/KaTeX/KaTeX/archive/refs/tags/" + katex_version + ".tar.gz" katex_src_sha256 "vendor/katex-src")
+
+# Download archive from url, check its hash, and extract it into dir, stamped with the version
+[private]
+fetch archive url sha256 dir:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ "$(cat {{dir}}/.version 2>/dev/null)" = "{{katex_version}}" ] && exit 0
     mkdir -p {{download_dir}}
-    [ -f {{katex_archive}} ] || curl -sSfL -o {{katex_archive}} https://github.com/KaTeX/KaTeX/releases/download/{{katex_version}}/katex.tar.gz
-    [ -f {{katex_src_archive}} ] || curl -sSfL -o {{katex_src_archive}} https://github.com/KaTeX/KaTeX/archive/refs/tags/{{katex_version}}.tar.gz
-    echo "{{katex_sha256}}  {{katex_archive}}" | sha256sum -c -
-    echo "{{katex_src_sha256}}  {{katex_src_archive}}" | sha256sum -c -
-    rm -rf vendor
-    mkdir -p vendor/katex-src
-    tar xzf {{katex_archive}} -C vendor
-    tar xzf {{katex_src_archive}} -C vendor/katex-src --strip-components=1
+    [ -f {{archive}} ] || curl -sSfL -o {{archive}} {{url}}
+    echo "{{sha256}}  {{archive}}" | sha256sum -c --quiet -
+    rm -rf {{dir}}
+    mkdir -p {{dir}}
+    tar xzf {{archive}} -C {{dir}} --strip-components=1
+    echo "{{katex_version}}" > {{dir}}/.version
 
 # Extract TeX inputs from vendor/katex-src into corpus/
-corpus:
-    [ -d tools/node_modules ] || npm ci --prefix tools --silent
+corpus: katex-src tools-deps
     node tools/extract-corpus.mjs vendor/katex-src corpus
 
+# Install the npm dependencies of tools/, unless already there
+[private]
+tools-deps:
+    [ -d tools/node_modules ] || npm ci --prefix tools --silent
+
 # Render corpus/ with real KaTeX into expected/, and time it
-oracle:
-    node tools/render-oracle.mjs vendor/katex corpus expected
+oracle: katex-dist
+    node tools/render-oracle.mjs vendor/katex-dist corpus expected
 
 # Regenerate corpus/bee.jsonl from the formulas of bee's sites
 corpus-bee:
