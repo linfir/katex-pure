@@ -1,3 +1,4 @@
 /vendor/
 /downloads/
 /tools/node_modules/
+/expected/

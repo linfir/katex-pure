@@ -22,6 +22,10 @@ corpus:
     [ -d tools/node_modules ] || npm ci --prefix tools --silent
     node tools/extract-corpus.mjs vendor/katex-src corpus
 
+# Render corpus/ with real KaTeX into expected/, and time it
+oracle:
+    node tools/render-oracle.mjs vendor/katex corpus expected
+
 # Regenerate corpus/bee.jsonl from the formulas of bee's sites
 corpus-bee:
     bee export-math corpus/bee.jsonl
