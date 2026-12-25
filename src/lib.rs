@@ -1,5 +1,8 @@
 //! Port of KaTeX in pure Rust, for server-side rendering.
 
+// Not used yet.
+#[allow(dead_code)]
+mod data;
 mod error;
 mod options;
 

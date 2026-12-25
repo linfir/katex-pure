@@ -41,6 +41,11 @@ tools-deps:
 oracle: katex-dist
     node tools/render-oracle.mjs vendor/katex-dist corpus expected
 
+# Generate the data tables of src/data/ from the KaTeX sources
+data: katex-src
+    node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/generate-data.mjs vendor/katex-src src/data
+    cargo +nightly fmt
+
 # Regenerate corpus/bee.jsonl from the formulas of bee's sites
 corpus-bee:
     bee export-math corpus/bee.jsonl
