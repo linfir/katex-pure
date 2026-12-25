@@ -1,11 +1,34 @@
+use crate::{error::ParseError, token::SourceLocation};
+
 /// What to do with input that LaTeX would not accept.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Strict {
     Ignore,
-    /// Same output as `Ignore`, except where KaTeX itself makes a difference.
+    /// Same as `Ignore`: warnings are not reported.
     #[default]
     Warn,
     Error,
+}
+
+impl Strict {
+    /// Fail in `Error` mode on input that LaTeX would not accept.
+    /// Warnings are not reported.
+    pub(crate) fn report(
+        self,
+        code: &str,
+        message: &str,
+        loc: Option<SourceLocation>,
+    ) -> Result<(), ParseError> {
+        if self != Strict::Error {
+            return Ok(());
+        }
+        Err(ParseError::at(
+            format!(
+                "LaTeX-incompatible input and strict mode is set to 'error': {message} [{code}]"
+            ),
+            loc,
+        ))
+    }
 }
 
 /// Rendering options, with the same defaults as KaTeX.

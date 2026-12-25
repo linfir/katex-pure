@@ -4,7 +4,11 @@
 #[allow(dead_code)]
 mod data;
 mod error;
+#[allow(dead_code)]
+mod lexer;
 mod options;
+#[allow(dead_code)]
+mod token;
 
 pub use error::ParseError;
 pub use options::{Options, Strict};
