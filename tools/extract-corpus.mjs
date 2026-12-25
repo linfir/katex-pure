@@ -22,6 +22,8 @@ function sortKeys(v) {
 // Add a record unless an identical (tex, options) pair is already in the corpus.
 // The output key is dropped: the oracle always renders HTML only.
 function add(records, id, tex, options) {
+    // A Rust &str cannot hold lone surrogates.
+    if (!tex.isWellFormed()) return;
     const {output, ...rest} = options || {};
     options = sortKeys(rest);
     const key = JSON.stringify([tex, options]);

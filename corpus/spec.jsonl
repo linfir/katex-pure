@@ -51,7 +51,6 @@
 {"id":"errors-spec.ts:292","tex":"\\bigl(1+2\\bigr=3","options":{}}
 {"id":"errors-spec.ts:297","tex":"\\bigl{((}1+2\\bigr)3","options":{}}
 {"id":"errors-spec.ts:304","tex":"\\begin x\\end y","options":{}}
-{"id":"errors-spec.ts:315","tex":"\udcba ","options":{}}
 {"id":"errors-spec.ts:320","tex":"\\","options":{}}
 {"id":"errors-spec.ts:327","tex":"\\textcolor{1a2}{foo}","options":{}}
 {"id":"errors-spec.ts:335","tex":"\\rule{0}{2em}","options":{}}

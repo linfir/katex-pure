@@ -44,3 +44,15 @@ oracle: katex-dist
 # Regenerate corpus/bee.jsonl from the formulas of bee's sites
 corpus-bee:
     bee export-math corpus/bee.jsonl
+
+# Compare our output with expected/, printing the first few diffs of each file (DIFFS=n, CORPUS=name)
+test:
+    cargo test --release -- --nocapture
+
+# Same as test, but record the new pass counts in tests/pass-counts.json
+test-update:
+    UPDATE=1 cargo test --release -- --nocapture
+
+# Time our renderer on corpus/, to compare with the timings of oracle
+bench:
+    cargo bench --bench corpus
