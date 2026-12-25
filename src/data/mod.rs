@@ -1,6 +1,7 @@
 //! Tables generated from the KaTeX sources by `just data`, and lookups into them.
 
 mod font_metrics;
+mod functions;
 mod macros;
 mod svg_paths;
 mod symbols;
@@ -71,6 +72,48 @@ const fn symbol(font: SymbolFont, group: Group, replace: Option<char>) -> Symbol
     }
 }
 
+/// How to parse an argument of a function.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ArgType {
+    Color,
+    Size,
+    Url,
+    Raw,
+    Original,
+    Hbox,
+    Primitive,
+    Math,
+    Text,
+}
+
+/// How to parse a call to a function.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FunctionSpec {
+    pub num_args: usize,
+    pub num_optional_args: usize,
+    /// Optional arguments come first.
+    pub arg_types: &'static [ArgType],
+    pub allowed_in_argument: bool,
+    pub allowed_in_text: bool,
+    pub allowed_in_math: bool,
+    pub infix: bool,
+    /// Whether it is a TeX primitive.
+    pub primitive: bool,
+}
+
+impl FunctionSpec {
+    const DEFAULT: Self = FunctionSpec {
+        num_args: 0,
+        num_optional_args: 0,
+        arg_types: &[],
+        allowed_in_argument: false,
+        allowed_in_text: false,
+        allowed_in_math: true,
+        infix: false,
+        primitive: false,
+    };
+}
+
 /// Commands that produce an accent, in each mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Accent {
@@ -97,6 +140,13 @@ pub fn find_symbol(mode: Mode, name: &str) -> Option<Symbol> {
     };
     let i = table.binary_search_by(|row| row.0.cmp(name)).ok()?;
     Some(table[i].1)
+}
+
+pub fn find_function(name: &str) -> Option<&'static FunctionSpec> {
+    let i = functions::FUNCTIONS
+        .binary_search_by(|row| row.0.cmp(name))
+        .ok()?;
+    Some(&functions::FUNCTIONS[i].1)
 }
 
 /// Body of a built-in macro, unless it is implemented in code.
@@ -185,6 +235,7 @@ mod tests {
         assert_sorted(symbols::MATH, |row| row.0);
         assert_sorted(symbols::TEXT, |row| row.0);
         assert_sorted(macros::MACROS, |row| row.0);
+        assert_sorted(functions::FUNCTIONS, |row| row.0);
         assert_sorted(svg_paths::PATHS, |row| row.0);
         assert_sorted(unicode::ACCENTS, |row| row.0);
         assert_sorted(unicode::ACCENTED, |row| row.0);

@@ -5,6 +5,8 @@
 mod data;
 mod error;
 #[allow(dead_code)]
+mod gullet;
+#[allow(dead_code)]
 mod lexer;
 mod options;
 #[allow(dead_code)]

@@ -45,6 +45,7 @@ const load = name => import(pathToFileURL(path.join(srcDir, name)));
 
 const {default: macros} = await load("macros.ts");
 await load("environments.ts");
+const {default: functions} = await load("functions.ts");
 const {default: symbols} = await load("symbols.ts");
 const {default: metricMap} = await load("fontMetricsData.js");
 const {extraCharacterMap, getGlobalMetrics} = await load("fontMetrics.ts");
@@ -160,6 +161,27 @@ function macroTable() {
     console.log(`${strings.length} string macros; to port by hand: ${others.join(" ")}`);
 }
 
+function functionTable() {
+    // Values that differ from KaTeX's defaults, given by DEFAULT.
+    const rows = sorted(functions).map(([name, spec]) => {
+        const fields = [];
+        if (spec.numArgs) fields.push(`num_args: ${spec.numArgs}`);
+        if (spec.numOptionalArgs) fields.push(`num_optional_args: ${spec.numOptionalArgs}`);
+        if (spec.argTypes) fields.push(`arg_types: &[${spec.argTypes.map(pascal).join(", ")}]`);
+        if (spec.allowedInArgument) fields.push("allowed_in_argument: true");
+        if (spec.allowedInText) fields.push("allowed_in_text: true");
+        if (spec.allowedInMath === false) fields.push("allowed_in_math: false");
+        if (spec.infix) fields.push("infix: true");
+        if (spec.primitive) fields.push("primitive: true");
+        const value = fields.length ? `FunctionSpec { ${fields.join(", ")}, ..DEFAULT }` : "DEFAULT";
+        return `(${str(name)}, ${value})`;
+    });
+    write("functions.rs",
+        "use super::{ArgType::*, FunctionSpec};\n",
+        "const DEFAULT: FunctionSpec = FunctionSpec::DEFAULT;\n",
+        table("FUNCTIONS", "(&str, FunctionSpec)", rows));
+}
+
 function unicode() {
     const accents = sorted(unicodeAccents).map(([c, {text, math}]) =>
         `(${char(c)}, ${str(text)}, ${math ? `Some(${str(math)})` : "None"})`);
@@ -184,6 +206,7 @@ fs.mkdirSync(outDir, {recursive: true});
 fontMetrics();
 symbolTables();
 macroTable();
+functionTable();
 write("svg_paths.rs",
     "/// Fixed SVG paths, on a scale of 1000 units per em.",
     table("PATHS", "(&str, &str)", sorted(svgPaths).map(([k, v]) => `(${str(k)}, ${str(v)})`)));
