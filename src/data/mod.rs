@@ -2,12 +2,14 @@
 
 mod font_metrics;
 mod functions;
+mod index;
 mod macros;
 mod svg_paths;
 mod symbols;
 mod unicode;
 
 pub use font_metrics::{Font, GlobalMetrics};
+use index::NameIndex;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
@@ -134,19 +136,17 @@ fn find<T, K: Ord>(table: &'static [T], key: K, key_of: impl Fn(&T) -> K) -> Opt
 }
 
 pub fn find_symbol(mode: Mode, name: &str) -> Option<Symbol> {
-    let table = match mode {
-        Mode::Math => symbols::MATH,
-        Mode::Text => symbols::TEXT,
-    };
-    let i = table.binary_search_by(|row| row.0.cmp(name)).ok()?;
-    Some(table[i].1)
+    static MATH: NameIndex<4096> = NameIndex::new(symbols::MATH);
+    static TEXT: NameIndex<2048> = NameIndex::new(symbols::TEXT);
+    match mode {
+        Mode::Math => MATH.find(symbols::MATH, name).copied(),
+        Mode::Text => TEXT.find(symbols::TEXT, name).copied(),
+    }
 }
 
 pub fn find_function(name: &str) -> Option<&'static FunctionSpec> {
-    let i = functions::FUNCTIONS
-        .binary_search_by(|row| row.0.cmp(name))
-        .ok()?;
-    Some(&functions::FUNCTIONS[i].1)
+    static INDEX: NameIndex<1024> = NameIndex::new(functions::FUNCTIONS);
+    INDEX.find(functions::FUNCTIONS, name)
 }
 
 /// All functions, for tests.
@@ -157,10 +157,8 @@ pub fn functions() -> &'static [(&'static str, FunctionSpec)] {
 
 /// Body of a built-in macro, unless it is implemented in code.
 pub fn find_macro(name: &str) -> Option<&'static str> {
-    let i = macros::MACROS
-        .binary_search_by(|row| row.0.cmp(name))
-        .ok()?;
-    Some(macros::MACROS[i].1)
+    static INDEX: NameIndex<1024> = NameIndex::new(macros::MACROS);
+    INDEX.find(macros::MACROS, name).copied()
 }
 
 pub fn svg_path(name: &str) -> Option<&'static str> {
@@ -201,6 +199,9 @@ pub fn global_metrics(size: usize) -> &'static GlobalMetrics {
 
 /// Name of the script of a character, among those KaTeX allows in text mode.
 pub fn script_of(c: char) -> Option<&'static str> {
+    if c.is_ascii() {
+        return None;
+    }
     let code = u32::from(c);
     unicode::SCRIPT_BLOCKS
         .iter()
@@ -230,6 +231,26 @@ mod tests {
     fn assert_sorted<T, K: Ord>(table: &'static [T], key: impl Fn(&'static T) -> K) {
         assert!(!table.is_empty());
         assert!(table.windows(2).all(|w| key(&w[0]) < key(&w[1])));
+    }
+
+    #[test]
+    fn indexes_find_every_row() {
+        for (name, symbol) in symbols::MATH {
+            assert_eq!(find_symbol(Mode::Math, name), Some(*symbol));
+        }
+        for (name, symbol) in symbols::TEXT {
+            assert_eq!(find_symbol(Mode::Text, name), Some(*symbol));
+        }
+        for (name, body) in macros::MACROS {
+            assert_eq!(find_macro(name), Some(*body));
+        }
+        for (name, spec) in functions::FUNCTIONS {
+            assert!(std::ptr::eq(find_function(name).unwrap(), spec));
+        }
+        for name in ["", "\\", "\\nothing"] {
+            assert_eq!(find_macro(name), None);
+            assert!(find_function(name).is_none());
+        }
     }
 
     #[test]
