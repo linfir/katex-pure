@@ -1,23 +1,14 @@
 //! Port of KaTeX in pure Rust, for server-side rendering.
 
-// Some parts are not used yet.
-#[allow(dead_code)]
 mod build;
-#[allow(dead_code)]
 mod data;
 mod error;
-#[allow(dead_code)]
 mod gullet;
-#[allow(dead_code)]
 mod lexer;
 mod options;
-#[allow(dead_code)]
 mod parse_node;
-#[allow(dead_code)]
 mod parser;
-#[allow(dead_code)]
 mod token;
-#[allow(dead_code)]
 mod units;
 
 use bumpalo::Bump;

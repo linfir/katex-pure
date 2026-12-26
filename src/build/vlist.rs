@@ -37,6 +37,14 @@ impl<'a> VElem<'a> {
         }
     }
 
+    /// An element with an image that stretches.
+    pub fn svg(node: NodeRef<'a>) -> Self {
+        VElem {
+            classes: &["svg-align"],
+            ..VElem::new(node)
+        }
+    }
+
     fn size(&self) -> f64 {
         self.node.height + self.node.depth
     }

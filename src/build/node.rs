@@ -5,7 +5,7 @@ use std::cell::Cell;
 use bumpalo::{Bump, collections::Vec as BumpVec};
 
 use super::{
-    css::{self, Style, Value, write_escaped, write_property},
+    css::{self, Style, Value, write_em, write_escaped, write_property},
     options::Options,
     svg::Svg,
 };
@@ -55,10 +55,21 @@ pub enum Kind<'a> {
         children: Children<'a>,
     },
     Svg(&'a Svg<'a>),
+    Strikes(Strikes),
     Image {
         src: &'a str,
         alt: &'a str,
     },
+}
+
+/// An image with the diagonals of its box.
+#[derive(Clone, Copy, Debug)]
+pub struct Strikes {
+    pub height: f64,
+    /// The one from the top left.
+    pub is_down: bool,
+    /// The one from the bottom left.
+    pub is_up: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -164,7 +175,7 @@ impl<'a> Node<'a> {
 
     pub fn children(&self) -> &[NodeRef<'a>] {
         match &self.kind {
-            Kind::Symbol(_) | Kind::Svg(_) | Kind::Image { .. } => &[],
+            Kind::Symbol(_) | Kind::Svg(_) | Kind::Strikes(_) | Kind::Image { .. } => &[],
             Kind::Span { children, .. } | Kind::Fragment { children } => children,
         }
     }
@@ -251,6 +262,7 @@ impl<'a> Node<'a> {
             }
             Kind::Fragment { children } => write_all(children, out),
             Kind::Svg(svg) => svg.write(out),
+            Kind::Strikes(strikes) => strikes.write(out),
             Kind::Image { src, alt } => {
                 out.push_str("<img src=\"");
                 write_escaped(src, out);
@@ -293,6 +305,28 @@ impl<'a> Node<'a> {
             write_property(name, *value, out);
         }
         out.push('"');
+    }
+}
+
+impl Strikes {
+    fn write(&self, out: &mut String) {
+        out.push_str("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"");
+        write_em(self.height, out);
+        out.push_str("\">");
+        let mut line = |y1, y2| {
+            out.push_str("<line x1=\"0\" y1=\"");
+            out.push_str(y1);
+            out.push_str("\" x2=\"100%\" y2=\"");
+            out.push_str(y2);
+            out.push_str("\" stroke-width=\"0.046em\"/>");
+        };
+        if self.is_down {
+            line("0", "100%");
+        }
+        if self.is_up {
+            line("100%", "0");
+        }
+        out.push_str("</svg>");
     }
 }
 

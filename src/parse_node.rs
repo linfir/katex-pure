@@ -249,7 +249,6 @@ pub struct Infix<'a> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MathClass {
     Ord,
-    Op,
     Bin,
     Rel,
     Open,

@@ -147,10 +147,7 @@ impl<'a> Builder<'a> {
         let body = self.vlist(
             Position::Shift(0.0),
             [
-                VItem::Elem(VElem {
-                    classes: &["svg-align"],
-                    ..VElem::new(inner)
-                }),
+                VItem::Elem(VElem::svg(inner)),
                 VItem::Kern(-(height + shift)),
                 VItem::Elem(VElem::new(surd.node)),
                 VItem::Kern(thickness),

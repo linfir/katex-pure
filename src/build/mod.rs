@@ -1,5 +1,7 @@
 //! Builds HTML from a parse tree.
 
+mod accents;
+mod arrays;
 mod css;
 mod delimiters;
 mod expression;
@@ -8,6 +10,7 @@ mod groups;
 mod node;
 mod operators;
 mod options;
+mod stretchy;
 mod svg;
 mod symbols;
 mod vlist;

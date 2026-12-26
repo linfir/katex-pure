@@ -46,10 +46,14 @@ impl<'a> Builder<'a> {
                     self.operator_name(body, Some((*sup, *sub)), options)
                 }
                 Some(ParseNode::Accent(accent)) if accent.base.is_character_box() => {
-                    Err(not_implemented(&ParseNode::Accent(accent)))
+                    self.accent_with_scripts(accent, *sup, *sub, options)
                 }
-                Some(node @ ParseNode::HorizBrace { is_over, .. }) if sub.is_none() == *is_over => {
-                    Err(not_implemented(node))
+                Some(ParseNode::HorizBrace {
+                    label,
+                    base,
+                    is_over,
+                }) if sub.is_none() == *is_over => {
+                    self.brace(label, base, *is_over, (*sup, *sub), options)
                 }
                 _ => self.sup_sub(*base, *sup, *sub, options),
             },
@@ -168,7 +172,32 @@ impl<'a> Builder<'a> {
             }
             ParseNode::Kern(size) => Ok(self.glue(*size, options)),
             ParseNode::Verb { body, star } => self.verb(body, *star, options),
-            _ => Err(not_implemented(node)),
+            ParseNode::Array(array) => self.array(array, options),
+            ParseNode::Accent(accent) => self.accent(accent, options),
+            ParseNode::AccentUnder { label, base } => self.accent_under(label, base, options),
+            ParseNode::XArrow { label, body, below } => self.arrow(label, *body, *below, options),
+            ParseNode::HorizBrace {
+                label,
+                base,
+                is_over,
+            } => self.brace(label, base, *is_over, (None, None), options),
+            ParseNode::Enclose { body, kind } => self.enclosure(body, kind, options),
+            ParseNode::CdLabel { side, label } => self.cd_label(*side, label, options),
+            ParseNode::CdVertArrow(arrow) => {
+                let node = self.group(arrow, options)?;
+                let node = self.unwrap_fragment(node, options);
+                node.classes.push("cd-vert-arrow");
+                Ok(node)
+            }
+            ParseNode::Infix(_)
+            | ParseNode::Internal
+            | ParseNode::Right { .. }
+            | ParseNode::End { .. }
+            | ParseNode::Tag { .. }
+            | ParseNode::ColorToken(_)
+            | ParseNode::Raw(_)
+            | ParseNode::Url(_)
+            | ParseNode::Size { .. } => Err(unknown_group(node)),
         }
     }
 
@@ -224,10 +253,7 @@ impl<'a> Builder<'a> {
             Group::Punct => "mpunct",
             Group::Rel => "mrel",
             Group::AccentToken | Group::OpToken => {
-                return Err(ParseError::new(format!(
-                    "Got group of unknown type: '{}'",
-                    ParseNode::Symbol(*symbol).type_name()
-                )));
+                return Err(unknown_group(&ParseNode::Symbol(*symbol)));
             }
         };
         self.math_symbol(symbol.text, symbol.mode, options, Some(class))
@@ -479,7 +505,7 @@ impl<'a> Builder<'a> {
     }
 
     /// Superscript and subscript, placed by rule 18 of appendix G of the TeXbook.
-    fn sup_sub(
+    pub fn sup_sub(
         &self,
         base_node: Option<&'a ParseNode<'a>>,
         sup: Option<&'a ParseNode<'a>>,
@@ -589,15 +615,14 @@ impl<'a> Builder<'a> {
     }
 }
 
-fn not_implemented(node: &ParseNode) -> ParseError {
+fn unknown_group(node: &ParseNode) -> ParseError {
     let name = node.type_name();
-    ParseError::new(format!("HTML of {name} is not implemented"))
+    ParseError::new(format!("Got group of unknown type: '{name}'"))
 }
 
 fn class_name(class: MathClass) -> &'static str {
     match class {
         MathClass::Ord => "mord",
-        MathClass::Op => "mop",
         MathClass::Bin => "mbin",
         MathClass::Rel => "mrel",
         MathClass::Open => "mopen",

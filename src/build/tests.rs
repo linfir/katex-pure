@@ -89,6 +89,12 @@ fn deepest_nesting_fits_in_the_stack() {
         ("\\sum\\limits_{", "}"),
         ("\\operatorname{", "}"),
         ("\\smash[t]{", "}"),
+        ("\\hat{", "}"),
+        ("\\hat{x}^{", "}"),
+        ("\\overbrace{", "}^2"),
+        ("\\fbox{$", "$}"),
+        ("\\xrightarrow{", "}"),
+        ("\\begin{matrix}", "\\end{matrix}"),
     ] {
         // The deepest input that the parser accepts.
         let html = (1..200)
@@ -128,4 +134,21 @@ fn middle_delimiters_grow_with_the_content() {
 fn unknown_delimiters_are_errors() {
     let error = render_to_string("\\left\\surd x\\right)", &Options::default());
     assert!(error.is_err());
+}
+
+#[test]
+fn accents_do_not_move_scripts() {
+    let sup = |tex| {
+        let html = render_to_string(tex, &Options::default()).unwrap();
+        let (_, scripts) = html.split_once("msupsub").unwrap();
+        scripts.to_owned()
+    };
+    assert_eq!(sup("\\hat{x}^2"), sup("x^2"));
+    assert_ne!(sup("\\hat{xy}^2"), sup("xy^2"));
+}
+
+#[test]
+fn separators_after_the_last_column() {
+    let html = render_to_string("\\begin{array}{|c||}a\\end{array}", &Options::default()).unwrap();
+    assert_eq!(html.matches("vertical-separator").count(), 3);
 }

@@ -76,6 +76,17 @@ impl<'a> Builder<'a> {
             (true, false) => ("oiiintSize1", 1.304, 0.499),
             (true, true) => ("oiiintSize2", 1.98, 0.659),
         };
+        self.static_svg(name, width, height, options)
+    }
+
+    /// An image that does not stretch, to put over something else.
+    pub fn static_svg(
+        &self,
+        name: &str,
+        width: f64,
+        height: f64,
+        options: &Options<'a>,
+    ) -> NodeRef<'a> {
         let svg = Svg {
             width: Value::Em(width),
             height,
@@ -133,6 +144,18 @@ pub fn sqrt_path(arena: &Bump, view_height: f64) -> &str {
          h-12l-28-84c-16.667-52-96.667 -294.333-240-727l-212 -643 -85 170\n\
          c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667\n\
          219 661 l218 661zM702 80H400000v40H742z"
+    );
+    path.into_bump_str()
+}
+
+/// The angle of `\phase`, in a view box of the given height.
+pub fn phase_path(arena: &Bump, height: f64) -> &str {
+    let mut path = BumpString::new_in(arena);
+    let _ = write!(
+        path,
+        "M400000 {height} H0 L{} 0 l65 45 L145 {} H400000z",
+        height / 2.0,
+        height - 80.0
     );
     path.into_bump_str()
 }
