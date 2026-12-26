@@ -5,11 +5,12 @@
 //! CORPUS=name restricts the run to one file.
 //! UPDATE=1 records the new counts.
 
+#[allow(dead_code)]
 mod common;
 
 use std::{collections::BTreeMap, env, fs, panic};
 
-use common::{Case, corpus_names, load_cases, read_jsonl, root};
+use common::{Case, corpus_names, load_cases, read_jsonl, render, root};
 use serde::{Deserialize, Serialize};
 
 /// Warnings are not compared, since we do not emit any.
@@ -132,22 +133,6 @@ fn check(name: &str, cases: &[Case], expected: &[Expected], max_diffs: usize) ->
         percent(passed.error, total.error),
     );
     passed
-}
-
-/// Render a case, in the format of the oracle.
-fn render(case: &Case) -> (&'static str, String) {
-    match panic::catch_unwind(|| katex_pure::render_to_string(&case.tex, &case.options)) {
-        Ok(Ok(html)) => ("html", html),
-        Ok(Err(e)) => ("error", format!("ParseError: {e}")),
-        Err(payload) => {
-            let message = payload
-                .downcast_ref::<String>()
-                .map(String::as_str)
-                .or_else(|| payload.downcast_ref::<&str>().copied())
-                .unwrap_or("unknown");
-            ("panic", message.to_owned())
-        }
-    }
 }
 
 /// Print both strings around their first difference.

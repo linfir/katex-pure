@@ -1,8 +1,8 @@
-//! Corpus loading, shared by the corpus test and bench.
+//! Loading and rendering of cases, shared by the corpus test, the bench and the fuzzer.
 
 use std::{
     collections::BTreeMap,
-    fs,
+    fs, panic,
     path::{Path, PathBuf},
 };
 
@@ -57,6 +57,16 @@ enum StrictName {
     Error,
 }
 
+impl From<RawCase> for Case {
+    fn from(raw: RawCase) -> Self {
+        Case {
+            id: raw.id,
+            tex: raw.tex,
+            options: raw.options.into(),
+        }
+    }
+}
+
 impl From<RawOptions> for Options {
     fn from(raw: RawOptions) -> Self {
         let default = Options::default();
@@ -103,12 +113,28 @@ pub fn load_cases(name: &str) -> Vec<Case> {
     let path = root().join("corpus").join(format!("{name}.jsonl"));
     read_jsonl::<RawCase>(&path)
         .into_iter()
-        .map(|raw| Case {
-            id: raw.id,
-            tex: raw.tex,
-            options: raw.options.into(),
-        })
+        .map(Case::from)
         .collect()
+}
+
+pub fn parse_case(json: &str) -> serde_json::Result<Case> {
+    serde_json::from_str::<RawCase>(json).map(Case::from)
+}
+
+/// Render a case, in the format of the oracle.
+pub fn render(case: &Case) -> (&'static str, String) {
+    match panic::catch_unwind(|| katex_pure::render_to_string(&case.tex, &case.options)) {
+        Ok(Ok(html)) => ("html", html),
+        Ok(Err(e)) => ("error", format!("ParseError: {e}")),
+        Err(payload) => {
+            let message = payload
+                .downcast_ref::<String>()
+                .map(String::as_str)
+                .or_else(|| payload.downcast_ref::<&str>().copied())
+                .unwrap_or("unknown");
+            ("panic", message.to_owned())
+        }
+    }
 }
 
 pub fn read_jsonl<T: DeserializeOwned>(path: &PathBuf) -> Vec<T> {

@@ -61,3 +61,8 @@ test-update:
 # Time our renderer on corpus/, to compare with the timings of oracle
 bench:
     cargo bench --bench corpus
+
+# Compare our output with KaTeX's on random formulas, from a random seed unless given
+fuzz count="20000" seed="": katex-dist
+    cargo build --release --example render
+    node tools/fuzz.mjs vendor/katex-dist target/release/examples/render {{count}} {{seed}}
