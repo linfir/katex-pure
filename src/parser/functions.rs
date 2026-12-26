@@ -28,6 +28,7 @@ pub struct Call<'a> {
 /// A function that parses what follows its arguments.
 #[derive(Clone, Copy, Debug)]
 enum ScopedFunction {
+    Begin,
     Left,
     Font(MathFont),
     Style(Style),
@@ -39,6 +40,7 @@ enum ScopedFunction {
 impl ScopedFunction {
     fn find(name: &str) -> Option<Self> {
         Some(match name {
+            "\\begin" => ScopedFunction::Begin,
             "\\left" => ScopedFunction::Left,
             "\\rm" => ScopedFunction::Font(MathFont::Rm),
             "\\sf" => ScopedFunction::Font(MathFont::Sf),
@@ -428,12 +430,9 @@ impl<'a> Parser<'a> {
             | "\\xtofrom"
             | "\\xrightleftarrows"
             | "\\xrightequilibrium"
-            | "\\xleftequilibrium"
-            | "\\\\cdrightarrow"
-            | "\\\\cdleftarrow"
-            | "\\\\cdlongequal" => ParseNode::XArrow {
+            | "\\xleftequilibrium" => ParseNode::XArrow {
                 label: name,
-                body: self.alloc(args[0]),
+                body: Some(self.alloc(args[0])),
                 below: opt_arg.map(|below| self.alloc(below)),
             },
 
@@ -454,13 +453,16 @@ impl<'a> Parser<'a> {
                     "\\verb ended by end of line instead of matching delimiter",
                 ));
             }
+            "\\end" => ParseNode::End {
+                name: self.environment_name(args[0])?,
+            },
             "\\hline" | "\\hdashline" => {
                 return Err(ParseError::new(format!(
                     "{name} valid only within array environment"
                 )));
             }
             _ if self.gullet.run_assignment(name)? => ParseNode::Internal,
-            _ => return Err(ParseError::new(format!("{name} is not implemented"))),
+            _ => return Err(ParseError::new(format!("No function handler for {name}"))),
         })
     }
 
@@ -475,6 +477,7 @@ impl<'a> Parser<'a> {
             return Ok(None);
         };
         let node = match function {
+            ScopedFunction::Begin => self.begin(args[0]),
             ScopedFunction::Left => self.left(call.name, args[0]),
             ScopedFunction::Font(font) => self.old_font(font, call),
             ScopedFunction::Style(style) => self.style(style, call),
@@ -836,21 +839,8 @@ impl<'a> Parser<'a> {
 
     /// A character given by its code.
     fn character(&self, arg: ParseNode<'a>) -> Result<ParseNode<'a>, ParseError> {
-        let mut number = String::new();
-        for node in self.nodes_of(arg) {
-            match node {
-                ParseNode::Symbol(symbol) if symbol.group == Group::Textord => {
-                    number.push_str(symbol.text);
-                }
-                _ => {
-                    return Err(ParseError::at(
-                        "\\@char has non-numeric argument",
-                        arg.loc(),
-                    ));
-                }
-            }
-        }
-        let Some(code) = parse_int(&number) else {
+        let number = self.plain_text(arg, false, "\\@char has non-numeric argument")?;
+        let Some(code) = parse_int(number) else {
             return Err(ParseError::new(format!(
                 "\\@char has non-numeric argument {number}"
             )));
@@ -881,7 +871,7 @@ fn check_delimiter<'a>(func: &str, node: ParseNode<'a>) -> Result<Symbol<'a>, Pa
 }
 
 /// Value of an argument parsed as a size.
-fn size_of_node(node: ParseNode) -> Measurement {
+pub(super) fn size_of_node(node: ParseNode) -> Measurement {
     match node {
         ParseNode::Size { value, .. } => value,
         _ => unreachable!("not a size: {node:?}"),

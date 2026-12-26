@@ -1,5 +1,8 @@
 use super::*;
-use crate::options::Strict;
+use crate::{
+    options::Strict,
+    parse_node::{LeftRight, RowTag},
+};
 
 /// Write nodes in a compact form, for comparisons.
 fn show(nodes: Nodes) -> String {
@@ -165,10 +168,9 @@ fn with_node(input: &str, check: impl FnOnce(&ParseNode)) {
 
 #[test]
 fn all_functions_have_a_handler() {
-    let pending = ["\\begin", "\\end"];
     for (name, spec) in data::functions() {
         // Names starting with two backslashes cannot be entered.
-        if pending.contains(name) || (name.starts_with("\\\\") && name.len() > 2) {
+        if name.starts_with("\\\\") && name.len() > 2 {
             continue;
         }
         let mut input = format!("{name} ");
@@ -185,7 +187,7 @@ fn all_functions_have_a_handler() {
             Mode::Text
         };
         if let Err(error) = parse_in(&input, &Options::default(), mode) {
-            assert!(!error.contains("not implemented"), "{error}");
+            assert!(!error.contains("No function handler"), "{error}");
         }
     }
 }
@@ -284,9 +286,122 @@ fn deep_functions_do_not_overflow_the_stack() {
         ("\\text{$", "$}"),
         ("x^{\\frac{", "}2}"),
         ("\\color{red}", ""),
+        ("\\begin{matrix}", "\\end{matrix}"),
     ] {
         let input = open.repeat(10_000) + "x" + &close.repeat(10_000);
         let error = parse_in(&input, &Options::default(), Mode::Math).unwrap_err();
         assert!(error.contains("Too many nested groups"), "{error}");
     }
+}
+
+/// Parse in display mode, and describe the array that is the only node.
+fn show_array(input: &str) -> String {
+    let arena = Bump::new();
+    let options = Options {
+        display_mode: true,
+        ..Options::default()
+    };
+    let nodes = match parse(&arena, input, &options) {
+        Ok(nodes) => nodes,
+        Err(e) => return e.to_string(),
+    };
+    let array = match nodes {
+        [ParseNode::Array(array)] => array,
+        [
+            ParseNode::LeftRight(LeftRight {
+                body: [ParseNode::Array(array)],
+                ..
+            }),
+        ] => array,
+        _ => panic!("{nodes:?}"),
+    };
+    let show_cell = |cell: &ParseNode| match cell {
+        ParseNode::Styling { body, .. } => show(body),
+        _ => panic!("{cell:?}"),
+    };
+    let rows: Vec<String> = array
+        .rows
+        .iter()
+        .map(|row| row.iter().map(show_cell).collect::<Vec<_>>().join("&"))
+        .collect();
+    let tags: String = array
+        .tags
+        .unwrap_or_default()
+        .iter()
+        .map(|tag| match tag {
+            RowTag::None => '-',
+            RowTag::Auto => 'a',
+            RowTag::Manual(_) => 'm',
+        })
+        .collect();
+    assert_eq!(array.lines_before_row.len(), array.rows.len().max(1) + 1);
+    let lines: Vec<usize> = array.lines_before_row.iter().map(|l| l.len()).collect();
+    let columns = array.columns.map_or(0, |columns| columns.len());
+    format!(
+        "{} tags:{tags} lines:{lines:?} columns:{columns}",
+        rows.join("/")
+    )
+}
+
+#[test]
+fn arrays() {
+    for (input, expected) in [
+        (
+            "\\begin{array}{l|c}\\hline a&b\\\\[1em] c\\\\\\hline\\hdashline\\end{array}",
+            "{a}&{b}/{c} tags: lines:[1, 0, 2] columns:3",
+        ),
+        (
+            "\\begin{pmatrix*}[r]a&b\\cr c\\end{pmatrix*}",
+            "{a}&{b}/{c} tags: lines:[0, 0, 0] columns:2",
+        ),
+        (
+            "\\begin{align}a&=b\\\\c\\nonumber\\\\d\\tag{x}\\end{align}",
+            "{a}&{{}=b}/{c}/{d} tags:a-m lines:[0, 0, 0, 0] columns:2",
+        ),
+        (
+            "\\begin{align*}a&b&c\\\\\\end{align*}",
+            "{a}&{{}b}&{c} tags:-- lines:[0, 0] columns:3",
+        ),
+        (
+            "\\begin{gather}\\end{gather}",
+            "{} tags:a lines:[0, 0] columns:1",
+        ),
+    ] {
+        assert_eq!(show_array(input), expected, "{input}");
+    }
+}
+
+#[test]
+fn alignat_checks_columns() {
+    let array = |n, body| show_array(&format!("\\begin{{alignat}}{{{n}}}{body}\\end{{alignat}}"));
+    let expected = "{a}&{{}b}&{c}&{{}d} tags:a lines:[0, 0] columns:4";
+    assert_eq!(array("2", "a&b&c&d"), expected);
+    assert_eq!(array("99999999999999999999999", "a&b&c&d"), expected);
+    assert_eq!(
+        array("1", "a&b&c"),
+        "KaTeX parse error: Too many math in a row: expected 1, but got 1.5"
+    );
+}
+
+#[test]
+fn commutative_diagrams() {
+    let arena = Bump::new();
+    let options = Options {
+        display_mode: true,
+        ..Options::default()
+    };
+    let input = "\\begin{CD}A @>f>g> B\\\\@VVV @AAhA\\\\C @= D\\end{CD}";
+    let nodes = parse(&arena, input, &options).unwrap();
+    let [ParseNode::Array(array)] = nodes else {
+        panic!("{nodes:?}");
+    };
+    let lengths: Vec<usize> = array.rows.iter().map(|row| row.len()).collect();
+    assert_eq!(lengths, [3, 3, 3, 0]);
+    // An odd row without arrows is empty.
+    let nodes = parse(&arena, "\\begin{CD}A\\\\B\\end{CD}", &options).unwrap();
+    assert!(matches!(nodes, [ParseNode::Array(array)] if array.rows[1].is_empty()));
+    let error = show_array("\\begin{CD}A @>f> B\\end{CD}");
+    assert!(error.contains("Missing a > character"), "{error}");
+    let error = show_array("\\begin{CD}A @\\end{CD}");
+    assert!(error.contains("Expected one of"), "{error}");
 }

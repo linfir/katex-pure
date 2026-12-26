@@ -80,6 +80,18 @@ pub enum ParseNode<'a> {
     Middle {
         delim: &'a str,
     },
+    Array(&'a Array<'a>),
+    /// A `\end`, until it is matched with its `\begin`.
+    End {
+        name: &'a str,
+    },
+    /// Label of a vertical arrow in a `CD` environment.
+    CdLabel {
+        side: Side,
+        label: &'a ParseNode<'a>,
+    },
+    /// A vertical arrow with its labels, in a `CD` environment.
+    CdVertArrow(&'a ParseNode<'a>),
     MathClass {
         body: Nodes<'a>,
         class: MathClass,
@@ -87,7 +99,7 @@ pub enum ParseNode<'a> {
     MathChoice(&'a MathChoice<'a>),
     XArrow {
         label: &'a str,
-        body: &'a ParseNode<'a>,
+        body: Option<&'a ParseNode<'a>>,
         below: Option<&'a ParseNode<'a>>,
     },
     HorizBrace {
@@ -293,6 +305,89 @@ pub struct LeftRight<'a> {
     pub right_color: Option<&'a str>,
 }
 
+#[derive(Clone, Copy, Debug)]
+pub struct Array<'a> {
+    pub rows: &'a [Nodes<'a>],
+    /// `None` if the environment says nothing about them.
+    pub columns: Option<&'a [Column]>,
+    pub separation: Option<ColSeparation>,
+    /// Extra space after each row but the last one.
+    pub row_gaps: &'a [Option<Measurement>],
+    /// Horizontal lines before each row and after the last one.
+    /// Each one is true if the line is dashed.
+    pub lines_before_row: &'a [&'a [bool]],
+    /// `None` if rows cannot have tags.
+    /// There may be one more than rows, if the last row was empty.
+    pub tags: Option<&'a [RowTag<'a>]>,
+    /// Factor on the height of rows.
+    pub stretch: f64,
+    /// Whether to add a space on both sides.
+    pub outer_space: bool,
+    pub add_jot: bool,
+}
+
+impl Array<'_> {
+    pub fn num_columns(&self) -> usize {
+        self.rows.iter().map(|row| row.len()).max().unwrap_or(0)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Column {
+    Separator {
+        is_dashed: bool,
+    },
+    Align {
+        /// `l`, `c` or `r`.
+        align: char,
+        /// Space before and after, in ems, or `None` for the default.
+        pregap: Option<f64>,
+        postgap: Option<f64>,
+    },
+}
+
+impl Column {
+    pub const fn aligned(align: char) -> Self {
+        Column::Align {
+            align,
+            pregap: None,
+            postgap: None,
+        }
+    }
+
+    pub const fn spaced(align: char, pregap: f64, postgap: f64) -> Self {
+        Column::Align {
+            align,
+            pregap: Some(pregap),
+            postgap: Some(postgap),
+        }
+    }
+}
+
+/// Kind of space between columns.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ColSeparation {
+    Align,
+    AlignAt,
+    Gather,
+    Small,
+    Cd,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub enum RowTag<'a> {
+    None,
+    /// The number of the equation.
+    Auto,
+    Manual(Nodes<'a>),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Side {
+    Left,
+    Right,
+}
+
 /// What to show in each style.
 #[derive(Clone, Copy, Debug)]
 pub struct MathChoice<'a> {
@@ -423,6 +518,10 @@ impl ParseNode<'_> {
             ParseNode::LeftRight(_) => "leftright",
             ParseNode::Right { .. } => "leftright-right",
             ParseNode::Middle { .. } => "middle",
+            ParseNode::Array(_) => "array",
+            ParseNode::End { .. } => "environment",
+            ParseNode::CdLabel { .. } => "cdlabel",
+            ParseNode::CdVertArrow(_) => "cdlabelparent",
             ParseNode::MathClass { .. } => "mclass",
             ParseNode::MathChoice(_) => "mathchoice",
             ParseNode::XArrow { .. } => "xArrow",

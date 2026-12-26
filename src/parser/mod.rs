@@ -2,6 +2,8 @@
 //! Port of KaTeX's `Parser.ts`.
 
 mod arguments;
+mod cd;
+mod environments;
 mod functions;
 mod html;
 mod symbols;

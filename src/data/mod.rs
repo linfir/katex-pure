@@ -102,7 +102,7 @@ pub struct FunctionSpec {
 }
 
 impl FunctionSpec {
-    const DEFAULT: Self = FunctionSpec {
+    pub const DEFAULT: Self = FunctionSpec {
         num_args: 0,
         num_optional_args: 0,
         arg_types: &[],
