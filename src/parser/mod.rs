@@ -3,6 +3,7 @@
 
 mod arguments;
 mod functions;
+mod html;
 mod symbols;
 
 use std::fmt;
@@ -21,7 +22,7 @@ use crate::{
 };
 
 /// Limit on nested groups, to protect the stack.
-const MAX_NESTING: usize = 200;
+const MAX_NESTING: usize = 100;
 
 /// Role of a group, for error messages.
 #[derive(Clone, Copy, Debug)]
@@ -52,6 +53,8 @@ struct Parser<'a> {
     /// Next token, fully expanded, if already fetched.
     next_token: Option<Token<'a>>,
     nesting: usize,
+    /// Number of open `\left`, to check `\middle`.
+    left_depth: usize,
 }
 
 /// Parse a whole input. Port of KaTeX's `parseTree.ts`.
@@ -86,6 +89,7 @@ impl<'a> Parser<'a> {
             gullet: MacroExpander::new(arena, input, options, Mode::Math),
             next_token: None,
             nesting: 0,
+            left_depth: 0,
         }
     }
 
@@ -111,15 +115,21 @@ impl<'a> Parser<'a> {
         Ok(())
     }
 
+    /// Fail unless the next token is the given one.
+    fn check_next(&mut self, text: &str) -> Result<(), ParseError> {
+        let token = self.fetch()?;
+        if token.text == text {
+            return Ok(());
+        }
+        Err(ParseError::at(
+            format!("Expected '{text}', got '{}'", token.text),
+            token.loc,
+        ))
+    }
+
     /// Consume the next token, which must be the given one.
     fn expect(&mut self, text: &str) -> Result<(), ParseError> {
-        let token = self.fetch()?;
-        if token.text != text {
-            return Err(ParseError::at(
-                format!("Expected '{text}', got '{}'", token.text),
-                token.loc,
-            ));
-        }
+        self.check_next(text)?;
         self.consume();
         Ok(())
     }
@@ -414,6 +424,23 @@ impl<'a> Parser<'a> {
             ));
         }
         self.consume();
+        Ok(Some(self.unsupported_command(text)))
+    }
+
+    /// Show the name of a command in the error color.
+    fn unsupported_command(&self, name: &'a str) -> ParseNode<'a> {
+        let node = ParseNode::Text {
+            body: self.text_letters(name),
+            font: None,
+        };
+        ParseNode::Color {
+            color: &self.options.error_color,
+            body: self.arena.alloc_slice_copy(&[node]),
+        }
+    }
+
+    /// Make a text symbol from each character.
+    fn text_letters(&self, text: &'a str) -> Nodes<'a> {
         let mut letters = BumpVec::new_in(self.arena);
         letters.extend(text.char_indices().map(|(i, c)| {
             ParseNode::Symbol(Symbol {
@@ -423,13 +450,7 @@ impl<'a> Parser<'a> {
                 mode: Mode::Text,
             })
         }));
-        let node = ParseNode::Text {
-            body: letters.into_bump_slice(),
-        };
-        Ok(Some(ParseNode::Color {
-            color: &self.options.error_color,
-            body: self.arena.alloc_slice_copy(&[node]),
-        }))
+        letters.into_bump_slice()
     }
 }
 

@@ -149,6 +149,12 @@ pub fn find_function(name: &str) -> Option<&'static FunctionSpec> {
     Some(&functions::FUNCTIONS[i].1)
 }
 
+/// All functions, for tests.
+#[cfg(test)]
+pub fn functions() -> &'static [(&'static str, FunctionSpec)] {
+    functions::FUNCTIONS
+}
+
 /// Body of a built-in macro, unless it is implemented in code.
 pub fn find_macro(name: &str) -> Option<&'static str> {
     let i = macros::MACROS

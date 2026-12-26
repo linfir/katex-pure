@@ -265,7 +265,7 @@ fn is_size_prefix(s: &str) -> bool {
 }
 
 /// First match of `/([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/`, as a number and its unit.
-fn find_size(s: &str) -> Option<(f64, &str)> {
+pub(super) fn find_size(s: &str) -> Option<(f64, &str)> {
     let mut rest = s;
     while let Some(first) = rest.chars().next() {
         let start = skip_spaces(rest.strip_prefix(['-', '+']).unwrap_or(rest));

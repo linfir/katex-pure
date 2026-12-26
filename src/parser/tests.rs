@@ -135,7 +135,7 @@ fn undefined_commands_are_shown() {
         panic!("{nodes:?}");
     };
     assert_eq!(*color, options.error_color);
-    let [ParseNode::Text { body }] = body else {
+    let [ParseNode::Text { body, font: None }] = body else {
         panic!("{body:?}");
     };
     assert_eq!(show(body), "\\xy");
@@ -148,4 +148,145 @@ fn nesting_is_limited() {
     check(&expected, &expected);
     let error = parse_in(&nested(100_000), &Options::default(), Mode::Math).unwrap_err();
     assert!(error.contains("Too many nested groups"), "{error}");
+}
+
+/// Parse with `trust`, and return the only node.
+#[track_caller]
+fn with_node(input: &str, check: impl FnOnce(&ParseNode)) {
+    let arena = Bump::new();
+    let options = Options {
+        trust: true,
+        ..Options::default()
+    };
+    let nodes = parse(&arena, input, &options).unwrap();
+    assert_eq!(nodes.len(), 1, "{nodes:?}");
+    check(&nodes[0]);
+}
+
+#[test]
+fn all_functions_have_a_handler() {
+    let pending = ["\\begin", "\\end"];
+    for (name, spec) in data::functions() {
+        // Names starting with two backslashes cannot be entered.
+        if pending.contains(name) || (name.starts_with("\\\\") && name.len() > 2) {
+            continue;
+        }
+        let mut input = format!("{name} ");
+        for i in spec.num_optional_args..spec.num_optional_args + spec.num_args {
+            input += match spec.arg_types.get(i) {
+                Some(data::ArgType::Color) => "{red}",
+                Some(data::ArgType::Size) => "{1em}",
+                _ => "{1}",
+            };
+        }
+        let mode = if spec.allowed_in_math {
+            Mode::Math
+        } else {
+            Mode::Text
+        };
+        if let Err(error) = parse_in(&input, &Options::default(), mode) {
+            assert!(!error.contains("not implemented"), "{error}");
+        }
+    }
+}
+
+#[test]
+fn fractions() {
+    for input in [
+        "a\\above1pt b",
+        "\\frac{a}{b}",
+        "a \\over b",
+        "\\genfrac(]{0pt}{}ab",
+    ] {
+        with_node(input, |node| {
+            let ParseNode::GenFrac(fraction) = node else {
+                panic!("{node:?}");
+            };
+            assert_eq!(show_node(&fraction.numer), "{a}");
+            assert_eq!(show_node(&fraction.denom), "{b}");
+            assert_eq!(fraction.has_bar_line, !input.contains("genfrac"));
+        });
+    }
+}
+
+#[test]
+fn delimiters() {
+    with_node("\\left( \\color{red} a \\middle| b \\right]", |node| {
+        let ParseNode::LeftRight(node) = node else {
+            panic!("{node:?}");
+        };
+        assert_eq!((node.left, node.right), ("(", "]"));
+        assert_eq!(node.right_color, Some("red"));
+    });
+    let options = Options::default();
+    check_error(
+        "\\middle|",
+        &options,
+        "\\middle without preceding \\left at position 8: \\middle|\u{332}",
+    );
+    check_error(
+        "\\big{ab}",
+        &options,
+        "Invalid delimiter type 'ordgroup' at position 5: \
+         \\big{\u{332}a\u{332}b\u{332}}\u{332}",
+    );
+}
+
+#[test]
+fn links() {
+    let is_trusted = |url: &str| {
+        let mut result = false;
+        with_node(&format!("\\url{{{url}}}"), |node| {
+            result = matches!(node, ParseNode::Href { .. });
+        });
+        result
+    };
+    for url in ["a/b:c", "HTTP://a", "", "#a", "a&b", "x-y+z.1:"] {
+        assert!(is_trusted(url), "{url:?}");
+    }
+    for url in ["1a:b", ":", "javascript&colon;a", "a&#0058;b", "a&#X03A;b"] {
+        assert!(!is_trusted(url), "{url:?}");
+    }
+}
+
+#[test]
+fn html_data() {
+    with_node("\\htmlData{a=1, b =2{,}3=4,a=5}{x}", |node| {
+        let ParseNode::Html { attributes, .. } = node else {
+            panic!("{node:?}");
+        };
+        assert_eq!(*attributes, [("data-a", "5"), ("data-b", "2,3=4")]);
+    });
+    let error = "\\htmlData key/value 'b' missing equals sign";
+    check_error("\\htmlData{a=1,b}{x}", &Options::default(), error);
+}
+
+#[test]
+fn images() {
+    with_node(
+        "\\includegraphics[width=2em, height=3]{a/b.c.png}",
+        |node| {
+            let ParseNode::IncludeGraphics(image) = node else {
+                panic!("{node:?}");
+            };
+            assert_eq!(image.alt, "b.c");
+            assert_eq!(image.width.unit.name(), "em");
+            assert_eq!((image.height.number, image.height.unit.name()), (3.0, "bp"));
+        },
+    );
+}
+
+#[test]
+fn deep_functions_do_not_overflow_the_stack() {
+    for (open, close) in [
+        ("\\left(", "\\right)"),
+        ("\\sqrt{", "}"),
+        ("\\text{$", "$}"),
+        ("x^{\\frac{", "}2}"),
+        ("\\color{red}", ""),
+    ] {
+        let input = open.repeat(10_000) + "x" + &close.repeat(10_000);
+        let error = parse_in(&input, &Options::default(), Mode::Math).unwrap_err();
+        assert!(error.contains("Too many nested groups"), "{error}");
+    }
 }

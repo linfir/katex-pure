@@ -23,6 +23,10 @@ pub enum ParseNode<'a> {
         sub: Option<&'a ParseNode<'a>>,
     },
     Accent(&'a Accent<'a>),
+    AccentUnder {
+        label: &'a str,
+        base: &'a ParseNode<'a>,
+    },
     Op(Op<'a>),
     OperatorName {
         body: Nodes<'a>,
@@ -35,6 +39,12 @@ pub enum ParseNode<'a> {
     Internal,
     Text {
         body: Nodes<'a>,
+        /// `None` keeps the current font.
+        font: Option<TextFont>,
+    },
+    Font {
+        body: &'a ParseNode<'a>,
+        font: MathFont,
     },
     Color {
         color: &'a str,
@@ -45,6 +55,94 @@ pub enum ParseNode<'a> {
         style: Style,
         reset_font: bool,
     },
+    Sizing {
+        body: Nodes<'a>,
+        /// From 1 for `\tiny` to 11 for `\Huge`.
+        size: u8,
+    },
+    GenFrac(&'a GenFrac<'a>),
+    Sqrt {
+        body: &'a ParseNode<'a>,
+        index: Option<&'a ParseNode<'a>>,
+    },
+    DelimSizing {
+        delim: &'a str,
+        /// From 1 for `\big` to 4 for `\Bigg`.
+        size: u8,
+        class: MathClass,
+    },
+    LeftRight(&'a LeftRight<'a>),
+    /// A `\right`, until it is matched with its `\left`.
+    Right {
+        delim: &'a str,
+        color: Option<&'a str>,
+    },
+    Middle {
+        delim: &'a str,
+    },
+    MathClass {
+        body: Nodes<'a>,
+        class: MathClass,
+    },
+    MathChoice(&'a MathChoice<'a>),
+    XArrow {
+        label: &'a str,
+        body: &'a ParseNode<'a>,
+        below: Option<&'a ParseNode<'a>>,
+    },
+    HorizBrace {
+        label: &'a str,
+        base: &'a ParseNode<'a>,
+        is_over: bool,
+    },
+    Enclose {
+        body: &'a ParseNode<'a>,
+        kind: &'a Enclosure<'a>,
+    },
+    Overline(&'a ParseNode<'a>),
+    Underline(&'a ParseNode<'a>),
+    HBox(Nodes<'a>),
+    VCenter(&'a ParseNode<'a>),
+    ReflectBox(&'a ParseNode<'a>),
+    RaiseBox {
+        body: &'a ParseNode<'a>,
+        dy: Measurement,
+    },
+    Lap {
+        body: &'a ParseNode<'a>,
+        alignment: Lap,
+    },
+    Smash {
+        body: &'a ParseNode<'a>,
+        height: bool,
+        depth: bool,
+    },
+    Phantom(Nodes<'a>),
+    VPhantom(&'a ParseNode<'a>),
+    /// `\pmb`, a bold font faked with a shadow.
+    PoorMansBold {
+        body: Nodes<'a>,
+        class: MathClass,
+    },
+    Kern(Measurement),
+    Rule(&'a Rule),
+    /// A line break, `\\`.
+    LineBreak {
+        new_line: bool,
+        size: Option<Measurement>,
+    },
+    Href {
+        href: &'a str,
+        body: Nodes<'a>,
+    },
+    Html {
+        /// Names are unique.
+        attributes: &'a [(&'a str, &'a str)],
+        body: Nodes<'a>,
+    },
+    /// The HTML part of `\html@mathml`.
+    HtmlMathml(Nodes<'a>),
+    IncludeGraphics(&'a IncludeGraphics<'a>),
     Verb {
         body: &'a str,
         star: bool,
@@ -129,6 +227,161 @@ pub struct Infix<'a> {
     pub loc: Option<SourceLocation<'a>>,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MathClass {
+    Ord,
+    Op,
+    Bin,
+    Rel,
+    Open,
+    Close,
+    Punct,
+    Inner,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MathFont {
+    Rm,
+    It,
+    Bf,
+    Normal,
+    SfIt,
+    Bb,
+    Cal,
+    Frak,
+    Scr,
+    Sf,
+    Tt,
+    BoldSymbol,
+}
+
+/// Commands that change the font of text.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TextFont {
+    /// `\text`, which resets the shape.
+    Text,
+    Rm,
+    Sf,
+    Tt,
+    Bf,
+    Md,
+    It,
+    Up,
+    Emph,
+}
+
+/// A fraction, or something built like one such as a binomial.
+#[derive(Clone, Copy, Debug)]
+pub struct GenFrac<'a> {
+    pub numer: ParseNode<'a>,
+    pub denom: ParseNode<'a>,
+    /// From `\cfrac`.
+    pub continued: bool,
+    pub has_bar_line: bool,
+    /// `None` for the default thickness.
+    pub bar_size: Option<Measurement>,
+    pub left_delim: Option<&'a str>,
+    pub right_delim: Option<&'a str>,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct LeftRight<'a> {
+    pub body: Nodes<'a>,
+    pub left: &'a str,
+    pub right: &'a str,
+    /// Set by a `\color` in the body.
+    pub right_color: Option<&'a str>,
+}
+
+/// What to show in each style.
+#[derive(Clone, Copy, Debug)]
+pub struct MathChoice<'a> {
+    pub display: Nodes<'a>,
+    pub text: Nodes<'a>,
+    pub script: Nodes<'a>,
+    pub script_script: Nodes<'a>,
+}
+
+/// What to draw around or over a node.
+#[derive(Clone, Copy, Debug)]
+pub enum Enclosure<'a> {
+    ColorBox {
+        background: &'a str,
+    },
+    FColorBox {
+        border: &'a str,
+        background: &'a str,
+    },
+    FBox,
+    Cancel,
+    BCancel,
+    XCancel,
+    Phase,
+    Sout,
+    Angl,
+}
+
+/// Side on which `\llap` and similar commands let their content stick out.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Lap {
+    Left,
+    Right,
+    Center,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Rule {
+    pub shift: Option<Measurement>,
+    pub width: Measurement,
+    pub height: Measurement,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct IncludeGraphics<'a> {
+    pub src: &'a str,
+    pub alt: &'a str,
+    pub width: Measurement,
+    pub height: Measurement,
+    pub total_height: Measurement,
+}
+
+impl<'a> ParseNode<'a> {
+    pub fn loc(&self) -> Option<SourceLocation<'a>> {
+        match self {
+            ParseNode::Symbol(symbol) => symbol.loc.copied(),
+            ParseNode::OrdGroup(group) => group.loc.copied(),
+            ParseNode::Accent(accent) => accent.loc.copied(),
+            _ => None,
+        }
+    }
+
+    /// The content of a group with a single node, or else the node itself.
+    pub fn unwrap_single(self) -> Self {
+        match self {
+            ParseNode::OrdGroup(OrdGroup { body: [node], .. }) => *node,
+            _ => self,
+        }
+    }
+
+    /// Class of the atom that starts the node, if it is a relation or a binary operator.
+    pub fn binrel_class(&self) -> MathClass {
+        let first = match self {
+            ParseNode::OrdGroup(OrdGroup {
+                body: [first, ..], ..
+            }) => first,
+            _ => self,
+        };
+        match first {
+            ParseNode::Symbol(Symbol { group, .. }) => match group {
+                Group::Bin => MathClass::Bin,
+                Group::Rel => MathClass::Rel,
+                _ => MathClass::Ord,
+            },
+            _ => MathClass::Ord,
+        }
+    }
+}
+
 impl<'a> From<Nodes<'a>> for ParseNode<'a> {
     fn from(body: Nodes<'a>) -> Self {
         ParseNode::OrdGroup(OrdGroup {
@@ -136,5 +389,69 @@ impl<'a> From<Nodes<'a>> for ParseNode<'a> {
             loc: None,
             semisimple: false,
         })
+    }
+}
+
+impl ParseNode<'_> {
+    /// KaTeX's name for the type of the node, for error messages.
+    pub fn type_name(&self) -> &'static str {
+        match self {
+            ParseNode::Symbol(symbol) => match symbol.group {
+                Group::AccentToken => "accent-token",
+                Group::Mathord => "mathord",
+                Group::OpToken => "op-token",
+                Group::Spacing => "spacing",
+                Group::Textord => "textord",
+                _ => "atom",
+            },
+            ParseNode::OrdGroup(_) => "ordgroup",
+            ParseNode::SupSub { .. } => "supsub",
+            ParseNode::Accent(_) => "accent",
+            ParseNode::AccentUnder { .. } => "accentUnder",
+            ParseNode::Op(_) => "op",
+            ParseNode::OperatorName { .. } => "operatorname",
+            ParseNode::Infix(_) => "infix",
+            ParseNode::Internal => "internal",
+            ParseNode::Text { .. } => "text",
+            ParseNode::Font { .. } => "font",
+            ParseNode::Color { .. } => "color",
+            ParseNode::Styling { .. } => "styling",
+            ParseNode::Sizing { .. } => "sizing",
+            ParseNode::GenFrac(_) => "genfrac",
+            ParseNode::Sqrt { .. } => "sqrt",
+            ParseNode::DelimSizing { .. } => "delimsizing",
+            ParseNode::LeftRight(_) => "leftright",
+            ParseNode::Right { .. } => "leftright-right",
+            ParseNode::Middle { .. } => "middle",
+            ParseNode::MathClass { .. } => "mclass",
+            ParseNode::MathChoice(_) => "mathchoice",
+            ParseNode::XArrow { .. } => "xArrow",
+            ParseNode::HorizBrace { .. } => "horizBrace",
+            ParseNode::Enclose { .. } => "enclose",
+            ParseNode::Overline(_) => "overline",
+            ParseNode::Underline(_) => "underline",
+            ParseNode::HBox(_) => "hbox",
+            ParseNode::VCenter(_) => "vcenter",
+            ParseNode::ReflectBox(_) => "reflectbox",
+            ParseNode::RaiseBox { .. } => "raisebox",
+            ParseNode::Lap { .. } => "lap",
+            ParseNode::Smash { .. } => "smash",
+            ParseNode::Phantom(_) => "phantom",
+            ParseNode::VPhantom(_) => "vphantom",
+            ParseNode::PoorMansBold { .. } => "pmb",
+            ParseNode::Kern(_) => "kern",
+            ParseNode::Rule(_) => "rule",
+            ParseNode::LineBreak { .. } => "cr",
+            ParseNode::Href { .. } => "href",
+            ParseNode::Html { .. } => "html",
+            ParseNode::HtmlMathml(_) => "htmlmathml",
+            ParseNode::IncludeGraphics(_) => "includegraphics",
+            ParseNode::Verb { .. } => "verb",
+            ParseNode::Tag { .. } => "tag",
+            ParseNode::ColorToken(_) => "color-token",
+            ParseNode::Raw(_) => "raw",
+            ParseNode::Url(_) => "url",
+            ParseNode::Size { .. } => "size",
+        }
     }
 }
