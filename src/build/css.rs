@@ -7,6 +7,15 @@ pub enum Value<'a> {
     Str(&'a str),
 }
 
+impl Value<'_> {
+    pub fn write(self, out: &mut String) {
+        match self {
+            Value::Em(x) => write_em(x, out),
+            Value::Str(s) => write_escaped(s, out),
+        }
+    }
+}
+
 /// CSS properties, in the order they were first set.
 pub type Style<'a> = bumpalo::collections::Vec<'a, (&'static str, Value<'a>)>;
 
@@ -16,6 +25,13 @@ pub fn set<'a>(style: &mut Style<'a>, name: &'static str, value: Value<'a>) {
         Some(property) => property.1 = value,
         None => style.push((name, value)),
     }
+}
+
+pub fn write_property(name: &str, value: Value, out: &mut String) {
+    out.push_str(name);
+    out.push(':');
+    value.write(out);
+    out.push(';');
 }
 
 /// Write `x` in ems, like JavaScript's `+x.toFixed(4) + "em"`.

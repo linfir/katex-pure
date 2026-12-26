@@ -61,13 +61,15 @@ impl<'a> Builder<'a> {
         let mut position = 0.0;
         let mut prev_size = 0.0;
         for (elem, shift) in elems {
-            let start = -shift - elem.node.depth;
+            // In the same order as KaTeX, to get the same rounding.
             if items.is_empty() {
-                bottom = start;
+                position = -shift - elem.node.depth;
+                bottom = position;
             } else {
-                items.push(VItem::Kern(start - position - prev_size));
+                let diff = -shift - position - elem.node.depth;
+                items.push(VItem::Kern(diff - prev_size));
+                position += diff;
             }
-            position = start;
             prev_size = elem.size();
             items.push(VItem::Elem(elem));
         }

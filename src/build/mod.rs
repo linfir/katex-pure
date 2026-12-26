@@ -1,10 +1,14 @@
 //! Builds HTML from a parse tree.
 
 mod css;
+mod delimiters;
 mod expression;
+mod fractions;
 mod groups;
 mod node;
+mod operators;
 mod options;
+mod svg;
 mod symbols;
 mod vlist;
 
@@ -81,6 +85,16 @@ impl<'a> Builder<'a> {
     ) -> NodeRef<'a> {
         let children = bump_vec![in self.arena; child];
         Node::span(self.arena, classes, children, options)
+    }
+
+    /// A horizontal line, drawn as a border.
+    fn line(&self, class: &'static str, thickness: f64, options: &Options<'a>) -> NodeRef<'a> {
+        let line = self.empty_span(&[class]);
+        line.apply(options);
+        line.height = thickness;
+        line.set_em("border-bottom-width", thickness);
+        line.max_font_size = 1.0;
+        line
     }
 
     /// Convert a size to ems of the current size.

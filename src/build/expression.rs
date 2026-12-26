@@ -21,6 +21,8 @@ pub enum GroupKind {
     Root,
     /// Nothing will be added on either side.
     Real,
+    /// The nodes are followed by a closing delimiter.
+    Delimited,
     /// The nodes will be part of a larger group, which will set the space between them.
     Partial,
 }
@@ -190,14 +192,26 @@ impl<'a> Builder<'a> {
         };
         let is_root = kind == GroupKind::Root;
         demote_operators(&children, is_root);
-        self.add_glue(&children, &glue_options, is_root);
+        self.add_glue(&children, &glue_options, kind);
         Ok(children)
     }
 
-    fn add_glue(&self, nodes: &[NodeRef<'a>], options: &Options<'a>, is_root: bool) {
+    fn add_glue(&self, nodes: &[NodeRef<'a>], options: &Options<'a>, kind: GroupKind) {
+        let make_glue = |space: u8| -> &'a Glue {
+            let size = Measurement {
+                number: space.into(),
+                unit: Unit::Mu,
+            };
+            self.arena.alloc(Glue {
+                size: self.em_size(size, options),
+                is_tight: options.style.is_tight(),
+                color: options.css_color(),
+            })
+        };
         // Only depends on the space, so share it between nodes.
         let mut cache: [Option<&'a Glue>; 6] = [None; 6];
-        Atoms::new(is_root).visit(nodes, &mut |atoms, node| {
+        let mut atoms = Atoms::new(kind == GroupKind::Root);
+        atoms.visit(nodes, &mut |atoms, node| {
             let (Some(prev), Some(class), Some(last)) = (
                 atoms.prev.and_then(AtomClass::of),
                 AtomClass::of(node),
@@ -213,19 +227,17 @@ impl<'a> Builder<'a> {
             if space == 0 {
                 return;
             }
-            let glue = cache[usize::from(space)].get_or_insert_with(|| {
-                let size = Measurement {
-                    number: space.into(),
-                    unit: Unit::Mu,
-                };
-                self.arena.alloc(Glue {
-                    size: self.em_size(size, options),
-                    is_tight: options.style.is_tight(),
-                    color: options.css_color(),
-                })
-            });
+            let glue = cache[usize::from(space)].get_or_insert_with(|| make_glue(space));
             last.glue.set(Some(glue));
         });
+        // The only space before a closing delimiter is after punctuation.
+        if kind == GroupKind::Delimited
+            && !options.style.is_tight()
+            && atoms.prev.and_then(AtomClass::of) == Some(AtomClass::Punct)
+            && let Some(last) = atoms.last
+        {
+            last.glue.set(Some(make_glue(3)));
+        }
     }
 
     /// Build the whole formula.
@@ -345,7 +357,7 @@ impl<'a> Builder<'a> {
     }
 }
 
-fn set_strut_size(strut: &mut Node, height: f64, depth: f64) {
+pub fn set_strut_size(strut: &mut Node, height: f64, depth: f64) {
     strut.set_em("height", height + depth);
     if depth != 0.0 {
         strut.set_em("vertical-align", -depth);

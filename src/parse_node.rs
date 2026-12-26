@@ -221,6 +221,13 @@ pub struct Op<'a> {
     pub suppress_base_shift: bool,
 }
 
+impl Op<'_> {
+    /// Whether the operator is drawn with an oval over integrals.
+    pub fn has_oval(&self) -> bool {
+        matches!(self.content, OpContent::Symbol("\\oiint" | "\\oiiint"))
+    }
+}
+
 #[derive(Clone, Copy, Debug)]
 pub enum OpContent<'a> {
     /// A symbol such as `\sum`.

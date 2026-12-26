@@ -4,7 +4,8 @@ use bumpalo::{collections::Vec as BumpVec, vec as bump_vec};
 
 use super::{
     Builder,
-    expression::{AtomClass, GroupKind},
+    css::Value,
+    expression::{AtomClass, GroupKind, set_strut_size},
     node::{Kind, Node, NodeRef},
     options::{MathStyle, Options, TextFamily, TextShape, TextWeight, reset_size_class},
     vlist::{Position, VElem, VItem},
@@ -12,7 +13,8 @@ use super::{
 use crate::{
     data::{Font, Group, Mode},
     error::ParseError,
-    parse_node::{MathClass, Nodes, ParseNode, Symbol, TextFont},
+    parse_node::{IncludeGraphics, Lap, MathClass, Nodes, ParseNode, Rule, Symbol, TextFont},
+    units::Measurement,
 };
 
 impl<'a> Builder<'a> {
@@ -30,7 +32,115 @@ impl<'a> Builder<'a> {
                     self.real_group(&["mord"], group.body, options)
                 }
             }
-            ParseNode::SupSub { base, sup, sub } => self.sup_sub(*base, *sup, *sub, options),
+            ParseNode::SupSub { base, sup, sub } => match base {
+                Some(ParseNode::Op(op))
+                    if op.limits && (options.style.is_display() || op.always_handle_sup_sub) =>
+                {
+                    self.op(op, Some((*sup, *sub)), options)
+                }
+                Some(ParseNode::OperatorName {
+                    body,
+                    limits,
+                    always_handle_sup_sub: true,
+                }) if options.style.is_display() || *limits => {
+                    self.operator_name(body, Some((*sup, *sub)), options)
+                }
+                Some(ParseNode::Accent(accent)) if accent.base.is_character_box() => {
+                    Err(not_implemented(&ParseNode::Accent(accent)))
+                }
+                Some(node @ ParseNode::HorizBrace { is_over, .. }) if sub.is_none() == *is_over => {
+                    Err(not_implemented(node))
+                }
+                _ => self.sup_sub(*base, *sup, *sub, options),
+            },
+            ParseNode::Op(op) => self.op(op, None, options),
+            ParseNode::OperatorName { body, .. } => self.operator_name(body, None, options),
+            ParseNode::GenFrac(frac) => self.fraction(frac, options),
+            ParseNode::Sqrt { body, index } => self.sqrt(body, *index, options),
+            ParseNode::DelimSizing { delim, size, class } => {
+                let class = class_name(*class);
+                if *delim == "." {
+                    Ok(self.empty_span(&[class]))
+                } else {
+                    self.sized_delim(delim, *size, options, &[class])
+                }
+            }
+            ParseNode::LeftRight(group) => self.left_right(group, options),
+            ParseNode::Middle { delim } => self.middle(delim, options),
+            ParseNode::MathChoice(choice) => {
+                let body = match options.style.level {
+                    0 => choice.display,
+                    1 => choice.text,
+                    2 => choice.script,
+                    _ => choice.script_script,
+                };
+                self.partial_group(body, options)
+            }
+            ParseNode::HtmlMathml(body) => self.partial_group(body, options),
+            ParseNode::Phantom(body) => self.partial_group(body, &options.with_phantom()),
+            ParseNode::HBox(body) => self.partial_group(body, &options.with_font(None)),
+            ParseNode::VPhantom(body) => {
+                let body = self.group(body, &options.with_phantom())?;
+                let inner = self.wrap(&["katex-inner"], body, None);
+                let fix = self.empty_span(&["katex-fix"]);
+                let children = bump_vec![in self.arena; inner, fix];
+                Ok(Node::span(
+                    self.arena,
+                    &["mord", "rlap"],
+                    children,
+                    Some(options),
+                ))
+            }
+            ParseNode::Overline(body) => self.overline(body, options),
+            ParseNode::Underline(body) => self.underline(body, options),
+            ParseNode::VCenter(body) => {
+                let body = self.group(body, options)?;
+                let axis_height = options.metrics().axis_height;
+                let shift = 0.5 * ((body.height - axis_height) - (body.depth + axis_height));
+                Ok(self.shifted(body, shift))
+            }
+            ParseNode::RaiseBox { body, dy } => {
+                let body = self.group(body, options)?;
+                Ok(self.shifted(body, -self.em_size(*dy, options)))
+            }
+            ParseNode::ReflectBox(body) => {
+                let body = self.group(body, options)?;
+                Ok(self.wrap(&["mord", "reflectbox"], body, Some(options)))
+            }
+            ParseNode::Lap { body, alignment } => self.lap(body, *alignment, options),
+            ParseNode::Smash {
+                body,
+                height,
+                depth,
+            } => self.smash(body, *height, *depth, options),
+            ParseNode::PoorMansBold { body, class } => {
+                let node = self.real_group(&[class_name(*class)], body, options)?;
+                node.set_style("text-shadow", Value::Str("0.02em 0.01em 0.04px"));
+                Ok(node)
+            }
+            ParseNode::Rule(rule) => Ok(self.rule(rule, options)),
+            ParseNode::LineBreak { new_line, size } => {
+                let node = self.empty_span(&["mspace"]);
+                node.apply(options);
+                if *new_line {
+                    node.classes.push("katex-newline");
+                    if let Some(size) = size {
+                        node.set_em("margin-top", self.em_size(*size, options));
+                    }
+                }
+                Ok(node)
+            }
+            ParseNode::Href { href, body } => {
+                let children = self.expression(body, options, GroupKind::Partial)?;
+                let node = Node::span(self.arena, &[], children, Some(options));
+                if let Kind::Span { tag, .. } = &mut node.kind {
+                    *tag = "a";
+                }
+                node.set_attribute("href", href);
+                Ok(node)
+            }
+            ParseNode::Html { attributes, body } => self.html(attributes, body, options),
+            ParseNode::IncludeGraphics(image) => Ok(self.image(image, options)),
             ParseNode::Text { body, font } => {
                 let options = with_text_font(options, *font);
                 self.real_group(&["mord", "text"], body, &options)
@@ -58,10 +168,7 @@ impl<'a> Builder<'a> {
             }
             ParseNode::Kern(size) => Ok(self.glue(*size, options)),
             ParseNode::Verb { body, star } => self.verb(body, *star, options),
-            _ => Err(ParseError::new(format!(
-                "HTML of {} is not implemented",
-                node.type_name()
-            ))),
+            _ => Err(not_implemented(node)),
         }
     }
 
@@ -83,7 +190,7 @@ impl<'a> Builder<'a> {
         Ok(node)
     }
 
-    fn real_group(
+    pub fn real_group(
         &self,
         classes: &[&'a str],
         body: Nodes<'a>,
@@ -208,6 +315,169 @@ impl<'a> Builder<'a> {
         Ok(Node::span(self.arena, &classes, children, options))
     }
 
+    /// Move a node down.
+    fn shifted(&self, node: NodeRef<'a>, shift: f64) -> NodeRef<'a> {
+        self.vlist(Position::Shift(shift), [VItem::Elem(VElem::new(node))])
+    }
+
+    fn overline(
+        &self,
+        body: &ParseNode<'a>,
+        options: &Options<'a>,
+    ) -> Result<NodeRef<'a>, ParseError> {
+        let body = self.group(body, &options.having_style(options.style.cramp()))?;
+        let thickness = options.metrics().default_rule_thickness;
+        let line = self.line("overline-line", thickness, options);
+        let list = self.vlist(
+            Position::Shift(0.0),
+            [
+                VItem::Elem(VElem::new(body)),
+                VItem::Kern(3.0 * thickness),
+                VItem::Elem(VElem::new(line)),
+                VItem::Kern(thickness),
+            ],
+        );
+        Ok(self.wrap(&["mord", "katex-overline"], list, Some(options)))
+    }
+
+    fn underline(
+        &self,
+        body: &ParseNode<'a>,
+        options: &Options<'a>,
+    ) -> Result<NodeRef<'a>, ParseError> {
+        let body = self.group(body, options)?;
+        let thickness = options.metrics().default_rule_thickness;
+        let line = self.line("underline-line", thickness, options);
+        let list = self.vlist(
+            Position::Top(body.height),
+            [
+                VItem::Kern(thickness),
+                VItem::Elem(VElem::new(line)),
+                VItem::Kern(3.0 * thickness),
+                VItem::Elem(VElem::new(body)),
+            ],
+        );
+        Ok(self.wrap(&["mord", "katex-underline"], list, Some(options)))
+    }
+
+    /// Build a node without width.
+    fn lap(
+        &self,
+        body: &ParseNode<'a>,
+        alignment: Lap,
+        options: &Options<'a>,
+    ) -> Result<NodeRef<'a>, ParseError> {
+        let body = self.group(body, options)?;
+        let (class, inner) = match alignment {
+            Lap::Left => ("llap", self.wrap(&["katex-inner"], body, None)),
+            Lap::Right => ("rlap", self.wrap(&["katex-inner"], body, None)),
+            Lap::Center => {
+                // The CSS rule that centers needs one more span.
+                let body = self.wrap(&[], body, None);
+                ("clap", self.wrap(&["katex-inner"], body, Some(options)))
+            }
+        };
+        let strut = self.empty_span(&["katex-strut"]);
+        set_strut_size(strut, inner.height, inner.depth);
+        let fix = self.empty_span(&["katex-fix"]);
+        let children = bump_vec![in self.arena; strut, inner, fix];
+        let node = Node::span(self.arena, &[class], children, Some(options));
+        let node = self.wrap(&["katex-thinbox"], node, Some(options));
+        Ok(self.wrap(&["mord", "katex-vbox"], node, Some(options)))
+    }
+
+    /// Build a node without height, depth, or both.
+    fn smash(
+        &self,
+        body: &ParseNode<'a>,
+        height: bool,
+        depth: bool,
+        options: &Options<'a>,
+    ) -> Result<NodeRef<'a>, ParseError> {
+        let node = self.wrap(&[], self.group(body, options)?, None);
+        if height {
+            node.height = 0.0;
+        }
+        if depth {
+            node.depth = 0.0;
+        }
+        Ok(match (height, depth) {
+            (false, false) => node,
+            (true, true) => self.wrap(&["mord", "katex-smash"], node, Some(options)),
+            // A list hides the line height from the browser.
+            _ => self.wrap(&["mord"], self.shifted(node, 0.0), Some(options)),
+        })
+    }
+
+    fn rule(&self, rule: &Rule, options: &Options<'a>) -> NodeRef<'a> {
+        let width = self.em_size(rule.width, options);
+        let height = self.em_size(rule.height, options);
+        let shift = rule.shift.map_or(0.0, |shift| self.em_size(shift, options));
+        let node = self.empty_span(&["mord", "katex-rule"]);
+        node.apply(options);
+        node.set_em("border-right-width", width);
+        node.set_em("border-top-width", height);
+        node.set_em("bottom", shift);
+        node.height = height + shift;
+        node.depth = -shift;
+        // Makes the browser reserve enough space above the baseline.
+        node.max_font_size = height * 1.125 * options.multiplier();
+        node
+    }
+
+    /// Build nodes in a span with custom attributes.
+    fn html(
+        &self,
+        attributes: &[(&'a str, &'a str)],
+        body: Nodes<'a>,
+        options: &Options<'a>,
+    ) -> Result<NodeRef<'a>, ParseError> {
+        let children = self.expression(body, options, GroupKind::Partial)?;
+        let mut classes = bump_vec![in self.arena; "enclosing"];
+        for (name, value) in attributes {
+            if *name == "class" {
+                classes.extend(value.split_whitespace());
+            }
+        }
+        let node = Node::span(self.arena, &classes, children, Some(options));
+        for (name, value) in attributes {
+            let is_forbidden =
+                |c: char| c.is_whitespace() || c < ' ' || matches!(c, '"' | '\'' | '>' | '/' | '=');
+            if name.contains(is_forbidden) {
+                return Err(ParseError::new(format!("Invalid attribute name '{name}'")));
+            }
+            if *name != "class" {
+                node.set_attribute(name, value);
+            }
+        }
+        Ok(node)
+    }
+
+    fn image(&self, image: &IncludeGraphics<'a>, options: &Options<'a>) -> NodeRef<'a> {
+        let size = |size: Measurement| {
+            let is_set = size.number > 0.0;
+            is_set.then(|| self.em_size(size, options))
+        };
+        let height = self.em_size(image.height, options);
+        let depth = size(image.total_height).map_or(0.0, |total| total - height);
+        let width = size(image.width).unwrap_or(0.0);
+        let kind = Kind::Image {
+            src: image.src,
+            alt: image.alt,
+        };
+        let node = Node::new(self.arena, kind, &["mord"]);
+        node.set_em("height", height + depth);
+        if width > 0.0 {
+            node.set_em("width", width);
+        }
+        if depth > 0.0 {
+            node.set_em("vertical-align", -depth);
+        }
+        node.height = height;
+        node.depth = depth;
+        node
+    }
+
     /// Superscript and subscript, placed by rule 18 of appendix G of the TeXbook.
     fn sup_sub(
         &self,
@@ -260,10 +530,9 @@ impl<'a> Builder<'a> {
         };
         let margin_right = Some((0.5 / metrics.pt_per_em) / multiplier);
         // The italic correction of a single symbol does not apply to its subscript.
-        let margin_left = match &base.kind {
-            Kind::Symbol(symbol) => Some(-symbol.italic),
-            _ => None,
-        };
+        let is_symbol = matches!(base.kind, Kind::Symbol(_))
+            || matches!(base_node, Some(ParseNode::Op(op)) if op.has_oval());
+        let margin_left = is_symbol.then_some(-base.italic);
         let sup_elem = |node| VElem {
             margin_right,
             ..VElem::new(node)
@@ -318,6 +587,11 @@ impl<'a> Builder<'a> {
             Some(options),
         ))
     }
+}
+
+fn not_implemented(node: &ParseNode) -> ParseError {
+    let name = node.type_name();
+    ParseError::new(format!("HTML of {name} is not implemented"))
 }
 
 fn class_name(class: MathClass) -> &'static str {

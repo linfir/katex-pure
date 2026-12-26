@@ -5,8 +5,9 @@ use std::cell::Cell;
 use bumpalo::{Bump, collections::Vec as BumpVec};
 
 use super::{
-    css::{self, Style, Value, write_em, write_escaped},
+    css::{self, Style, Value, write_escaped, write_property},
     options::Options,
+    svg::Svg,
 };
 use crate::data;
 
@@ -24,16 +25,28 @@ pub struct Node<'a> {
     pub height: f64,
     pub depth: f64,
     pub max_font_size: f64,
+    /// Italic correction, for symbols and what is made of one.
+    pub italic: f64,
     /// A binary operator that its neighbors turn into an ordinary atom.
     pub is_demoted: Cell<bool>,
     /// Space added after the node because of its neighbors.
     pub glue: Cell<Option<&'a Glue<'a>>>,
+    /// Set for a `\middle`, which `\left` and `\right` build again with their size.
+    pub middle: Option<&'a Middle<'a>>,
+}
+
+#[derive(Debug)]
+pub struct Middle<'a> {
+    pub delim: &'a str,
+    pub options: Options<'a>,
 }
 
 #[derive(Debug)]
 pub enum Kind<'a> {
     Symbol(Symbol<'a>),
     Span {
+        /// Name of the HTML element.
+        tag: &'static str,
         children: Children<'a>,
         attributes: BumpVec<'a, (&'a str, &'a str)>,
     },
@@ -41,12 +54,16 @@ pub enum Kind<'a> {
     Fragment {
         children: Children<'a>,
     },
+    Svg(&'a Svg<'a>),
+    Image {
+        src: &'a str,
+        alt: &'a str,
+    },
 }
 
 #[derive(Clone, Copy, Debug)]
 pub struct Symbol<'a> {
     pub text: &'a str,
-    pub italic: f64,
     pub skew: f64,
     pub width: f64,
 }
@@ -59,7 +76,7 @@ pub struct Glue<'a> {
 }
 
 impl<'a> Node<'a> {
-    fn new(arena: &'a Bump, kind: Kind<'a>, classes: &[&'a str]) -> NodeRef<'a> {
+    pub fn new(arena: &'a Bump, kind: Kind<'a>, classes: &[&'a str]) -> NodeRef<'a> {
         let mut list = BumpVec::with_capacity_in(classes.len() + 1, arena);
         list.extend_from_slice(classes);
         arena.alloc(Node {
@@ -69,8 +86,10 @@ impl<'a> Node<'a> {
             height: 0.0,
             depth: 0.0,
             max_font_size: 0.0,
+            italic: 0.0,
             is_demoted: Cell::new(false),
             glue: Cell::new(None),
+            middle: None,
         })
     }
 
@@ -85,7 +104,6 @@ impl<'a> Node<'a> {
         };
         let symbol = Symbol {
             text,
-            italic: 0.0,
             skew: 0.0,
             width: 0.0,
         };
@@ -105,6 +123,7 @@ impl<'a> Node<'a> {
     ) -> NodeRef<'a> {
         let attributes = BumpVec::new_in(arena);
         let kind = Kind::Span {
+            tag: "span",
             children,
             attributes,
         };
@@ -145,7 +164,7 @@ impl<'a> Node<'a> {
 
     pub fn children(&self) -> &[NodeRef<'a>] {
         match &self.kind {
-            Kind::Symbol(_) => &[],
+            Kind::Symbol(_) | Kind::Svg(_) | Kind::Image { .. } => &[],
             Kind::Span { children, .. } | Kind::Fragment { children } => children,
         }
     }
@@ -187,8 +206,8 @@ impl<'a> Node<'a> {
     pub fn is_partial_group(&self) -> bool {
         match self.kind {
             Kind::Fragment { .. } => true,
-            Kind::Span { .. } => self.has_class("enclosing"),
-            Kind::Symbol(_) => false,
+            Kind::Span { tag, .. } => tag == "a" || self.has_class("enclosing"),
+            _ => false,
         }
     }
 
@@ -196,23 +215,25 @@ impl<'a> Node<'a> {
     pub fn write(&self, out: &mut String) {
         match &self.kind {
             Kind::Symbol(symbol) => {
-                let has_italic = symbol.italic > 0.0;
+                let has_italic = self.italic > 0.0;
                 if self.classes.is_empty() && self.style.is_empty() && !has_italic {
                     write_escaped(symbol.text, out);
                 } else {
                     out.push_str("<span");
                     self.write_classes(out);
-                    self.write_style(has_italic.then_some(symbol.italic), out);
+                    self.write_style(has_italic.then_some(self.italic), out);
                     out.push('>');
                     write_escaped(symbol.text, out);
                     out.push_str("</span>");
                 }
             }
             Kind::Span {
+                tag,
                 children,
                 attributes,
             } => {
-                out.push_str("<span");
+                out.push('<');
+                out.push_str(tag);
                 self.write_classes(out);
                 self.write_style(None, out);
                 for (name, value) in attributes {
@@ -224,9 +245,22 @@ impl<'a> Node<'a> {
                 }
                 out.push('>');
                 write_all(children, out);
-                out.push_str("</span>");
+                out.push_str("</");
+                out.push_str(tag);
+                out.push('>');
             }
             Kind::Fragment { children } => write_all(children, out),
+            Kind::Svg(svg) => svg.write(out),
+            Kind::Image { src, alt } => {
+                out.push_str("<img src=\"");
+                write_escaped(src, out);
+                out.push_str("\" alt=\"");
+                write_escaped(alt, out);
+                out.push('"');
+                self.write_style(None, out);
+                // The quote is a mistake of KaTeX.
+                out.push_str("'/>");
+            }
         }
         if let Some(glue) = self.glue.get() {
             glue.write(out);
@@ -281,16 +315,6 @@ fn write_all(nodes: &[NodeRef], out: &mut String) {
     for node in nodes {
         node.write(out);
     }
-}
-
-fn write_property(name: &str, value: Value, out: &mut String) {
-    out.push_str(name);
-    out.push(':');
-    match value {
-        Value::Em(x) => write_em(x, out),
-        Value::Str(s) => write_escaped(s, out),
-    }
-    out.push(';');
 }
 
 /// Class that selects a font for a script that KaTeX's own ones lack.

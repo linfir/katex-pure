@@ -49,7 +49,7 @@ const {default: functions} = await load("functions.ts");
 const {default: symbols} = await load("symbols.ts");
 const {default: metricMap} = await load("fontMetricsData.js");
 const {extraCharacterMap, getGlobalMetrics} = await load("fontMetrics.ts");
-const {path: svgPaths} = await load("svgGeometry.ts");
+const {path: fixedPaths, sqrtPath} = await load("svgGeometry.ts");
 const {default: unicodeAccents} = await load("unicodeAccents.js");
 const {default: unicodeSymbols} = await load("unicodeSymbols.js");
 const {uSubsAndSups, unicodeSubRegEx} = await load("unicodeSupOrSub.ts");
@@ -207,6 +207,10 @@ fontMetrics();
 symbolTables();
 macroTable();
 functionTable();
+const svgPaths = {...fixedPaths};
+for (const name of ["sqrtMain", "sqrtSize1", "sqrtSize2", "sqrtSize3", "sqrtSize4"]) {
+    svgPaths[name] = sqrtPath(name, 0, 0);
+}
 write("svg_paths.rs",
     "/// Fixed SVG paths, on a scale of 1000 units per em.",
     table("PATHS", "(&str, &str)", sorted(svgPaths).map(([k, v]) => `(${str(k)}, ${str(v)})`)));

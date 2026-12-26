@@ -79,7 +79,17 @@ fn errors_are_shown() {
 
 #[test]
 fn deepest_nesting_fits_in_the_stack() {
-    for (open, close) in [("{", "}"), ("x^{", "}"), ("\\text{$", "$}")] {
+    for (open, close) in [
+        ("{", "}"),
+        ("x^{", "}"),
+        ("\\text{$", "$}"),
+        ("\\frac{", "}2"),
+        ("\\sqrt{", "}"),
+        ("\\left(", "\\right)"),
+        ("\\sum\\limits_{", "}"),
+        ("\\operatorname{", "}"),
+        ("\\smash[t]{", "}"),
+    ] {
         // The deepest input that the parser accepts.
         let html = (1..200)
             .rev()
@@ -87,4 +97,35 @@ fn deepest_nesting_fits_in_the_stack() {
             .find_map(|tex| render_to_string(&tex, &Options::default()).ok());
         assert!(html.is_some_and(|html| html.len() > 1000), "{open}");
     }
+}
+
+#[test]
+fn punctuation_before_a_closing_delimiter() {
+    let html = |tex| render_to_string(tex, &Options::default()).unwrap();
+    let glue = "<span class=\"mpunct\">,</span>\
+                <span class=\"mspace\" style=\"margin-right:0.1667em;\"></span>\
+                <span class=\"mclose";
+    assert!(html("\\left(a,\\right)").contains(glue));
+}
+
+#[test]
+fn middle_delimiters_grow_with_the_content() {
+    let html = render_to_string(
+        "\\left(\\rule{1em}{2em}\\middle/\\right)",
+        &Options::default(),
+    );
+    let html = html.unwrap();
+    let sizes: Vec<_> = html
+        .split("delimsizing ")
+        .skip(1)
+        .map(|rest| &rest[..5])
+        .collect();
+    // The parentheses are stacks, which slashes cannot be.
+    assert_eq!(sizes, ["mult\"", "size4", "mult\""]);
+}
+
+#[test]
+fn unknown_delimiters_are_errors() {
+    let error = render_to_string("\\left\\surd x\\right)", &Options::default());
+    assert!(error.is_err());
 }

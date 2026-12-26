@@ -34,8 +34,8 @@ impl<'a> Builder<'a> {
                 node.height = metrics.height;
                 node.depth = metrics.depth;
                 let has_italic = mode == Mode::Math && options.font != Some(MathFont::It);
+                node.italic = if has_italic { metrics.italic } else { 0.0 };
                 if let Kind::Symbol(symbol) = &mut node.kind {
-                    symbol.italic = if has_italic { metrics.italic } else { 0.0 };
                     symbol.skew = metrics.skew;
                     symbol.width = metrics.width;
                 }
@@ -180,7 +180,7 @@ impl<'a> Builder<'a> {
                 merged
                     .get_or_insert_with(|| BumpString::from_str_in(prev_symbol.text, self.arena))
                     .push_str(symbol.text);
-                prev_symbol.italic = symbol.italic;
+                prev.italic = next.italic;
                 prev.height = prev.height.max(next.height);
                 prev.depth = prev.depth.max(next.depth);
             } else {
@@ -199,7 +199,7 @@ fn can_combine(prev: &Node, next: &Node) -> bool {
     prev.classes == next.classes
         && a.skew == b.skew
         && prev.max_font_size == next.max_font_size
-        && (a.italic == 0.0 || !prev.has_class("mathnormal"))
+        && (prev.italic == 0.0 || !prev.has_class("mathnormal"))
         // Keep the space around operators.
         // KaTeX also does it for "mord", but in a list that always has other classes, even empty.
         && prev.classes[..] != ["mbin"]
@@ -208,7 +208,7 @@ fn can_combine(prev: &Node, next: &Node) -> bool {
 }
 
 /// Metrics of a symbol given by its name in the symbol table, or by its text.
-fn find_metrics(text: &str, font: Font, mode: Mode) -> Option<CharMetrics> {
+pub fn find_metrics(text: &str, font: Font, mode: Mode) -> Option<CharMetrics> {
     let replace = data::find_symbol(mode, text).and_then(|symbol| symbol.replace);
     let c = replace.or_else(|| text.chars().next())?;
     data::char_metrics(c, font, mode)

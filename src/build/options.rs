@@ -22,6 +22,18 @@ impl MathStyle {
         level: 1,
         cramped: false,
     };
+    pub const SCRIPT: Self = MathStyle {
+        level: 2,
+        cramped: false,
+    };
+    pub const SCRIPT_SCRIPT: Self = MathStyle {
+        level: 3,
+        cramped: false,
+    };
+
+    pub fn is_display(self) -> bool {
+        self.level == 0
+    }
 
     pub fn sup(self) -> Self {
         let level = if self.level < 2 { 2 } else { 3 };
@@ -191,6 +203,31 @@ impl<'a> Options<'a> {
         }
     }
 
+    /// Change the style and go back to `\normalsize`.
+    pub fn having_base_style(self, style: MathStyle) -> Self {
+        Options {
+            style,
+            size: size_at_style(BASE_SIZE, style),
+            ..self
+        }
+    }
+
+    /// Go back to `\normalsize`, at the scale of the current style.
+    pub fn having_base_sizing(self) -> Self {
+        Options {
+            style: self.style.text(),
+            size: size_at_style(BASE_SIZE, self.style),
+            ..self
+        }
+    }
+
+    pub fn with_phantom(self) -> Self {
+        Options {
+            phantom: true,
+            ..self
+        }
+    }
+
     pub fn with_color(self, color: &'a str) -> Self {
         Options {
             color: Some(color),
@@ -237,6 +274,17 @@ impl<'a> Options<'a> {
             return &[];
         }
         &TABLE[usize::from(old.size) - 1][usize::from(self.size) - 1]
+    }
+}
+
+impl Options<'_> {
+    /// Classes that change the size to the one of `\normalsize`.
+    pub fn base_sizing_classes(&self) -> &'static [&'static str] {
+        Options {
+            size: BASE_SIZE,
+            ..*self
+        }
+        .sizing_classes(self)
     }
 }
 
