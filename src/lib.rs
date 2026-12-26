@@ -1,6 +1,8 @@
 //! Port of KaTeX in pure Rust, for server-side rendering.
 
-// Not used yet.
+// Some parts are not used yet.
+#[allow(dead_code)]
+mod build;
 #[allow(dead_code)]
 mod data;
 mod error;
@@ -25,6 +27,15 @@ pub use options::{Options, Strict};
 /// Render a TeX expression to HTML, like `katex.renderToString` with `output: "html"`.
 pub fn render_to_string(tex: &str, options: &Options) -> Result<String, ParseError> {
     let arena = Bump::new();
-    parser::parse(&arena, tex, options)?;
-    Err(ParseError::new("not implemented"))
+    let mut html = String::new();
+    let result = parser::parse(&arena, tex, options)
+        .and_then(|nodes| build::write_html(&arena, nodes, options, &mut html));
+    match result {
+        Ok(()) => Ok(html),
+        Err(error) if options.throw_on_error => Err(error),
+        Err(error) => {
+            build::write_error(&arena, tex, &error, options, &mut html);
+            Ok(html)
+        }
+    }
 }

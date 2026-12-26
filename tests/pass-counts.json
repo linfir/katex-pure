@@ -1,18 +1,18 @@
 {
   "bee": {
-    "html": 0,
+    "html": 14942,
     "error": 0
   },
   "screenshotter": {
-    "html": 0,
+    "html": 15,
     "error": 0
   },
   "spec": {
-    "html": 0,
-    "error": 282
+    "html": 475,
+    "error": 284
   },
   "supported": {
-    "html": 0,
+    "html": 639,
     "error": 0
   }
 }

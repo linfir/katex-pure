@@ -488,6 +488,20 @@ impl<'a> From<Nodes<'a>> for ParseNode<'a> {
 }
 
 impl ParseNode<'_> {
+    /// Whether the node is a single character, maybe in braces or with a font or a color.
+    pub fn is_character_box(&self) -> bool {
+        match self {
+            ParseNode::Symbol(symbol) => !matches!(
+                symbol.group,
+                Group::Spacing | Group::AccentToken | Group::OpToken
+            ),
+            ParseNode::OrdGroup(OrdGroup { body: [node], .. })
+            | ParseNode::Color { body: [node], .. } => node.is_character_box(),
+            ParseNode::Font { body, .. } => body.is_character_box(),
+            _ => false,
+        }
+    }
+
     /// KaTeX's name for the type of the node, for error messages.
     pub fn type_name(&self) -> &'static str {
         match self {
