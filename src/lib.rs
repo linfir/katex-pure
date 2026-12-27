@@ -1,6 +1,8 @@
 #![doc = include_str!("../README.md")]
 #![warn(missing_docs)]
 
+#[cfg(feature = "assets")]
+pub mod assets;
 mod build;
 mod data;
 mod error;

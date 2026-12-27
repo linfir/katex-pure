@@ -3,8 +3,13 @@ name = "katex-pure"
 version = "0.1.0"
 edition = "2024"
 description = "Port of KaTeX in pure Rust, for server-side rendering"
-license = "MIT"
-include = ["/src", "/README.md", "/LICENSE"]
+license = "MIT AND OFL-1.1"
+include = ["/src", "/assets", "/README.md", "/LICENSE"]
+
+[features]
+default = ["assets"]
+# Embed the style sheet and the fonts.
+assets = []
 
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -46,6 +46,11 @@ data: katex-src
     node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/generate-data.mjs vendor/katex-src src/data
     cargo +nightly fmt
 
+# Copy the style sheet and the fonts of KaTeX into assets/, listed in src/assets.rs
+assets: katex-dist
+    node tools/extract-assets.mjs vendor/katex-dist assets src/assets.rs
+    cargo +nightly fmt
+
 # Regenerate corpus/bee.jsonl from the formulas of bee's sites
 corpus-bee:
     bee export-math corpus/bee.jsonl

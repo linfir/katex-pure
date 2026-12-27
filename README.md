@@ -30,9 +30,10 @@ assert!(html.starts_with("<span class=\"katex-display\">"));
 # }
 ```
 
-Pages need the style sheet and the fonts of KaTeX, which this crate does not include.
-Take `katex.min.css` and the `fonts` directory from the [0.19.1 release][release].
-Other versions may use different class names.
+Pages also need the style sheet and the fonts of KaTeX.
+They are embedded in the `assets` module, as files to serve or to write next to your pages.
+Turn off the default `assets` feature to leave them out, about 280 KB.
+Then take them from the [0.19.1 release][release], since other versions may use different class names.
 
 [release]: https://github.com/KaTeX/KaTeX/releases/tag/v0.19.1
 
@@ -94,8 +95,11 @@ The recipes below need [just](https://just.systems) and Node, and download KaTeX
 - `just fuzz` does the same on random formulas.
 - `just bench` times the corpus.
 - `just data` generates the tables of `src/data/` from the sources of KaTeX.
+- `just assets` copies the style sheet and the `woff2` fonts from its release.
 
 ## License
 
 MIT, like KaTeX, from which the code and the data tables are derived.
 See the `LICENSE` file for both copyright notices.
+
+The fonts in `assets/fonts` are under the [SIL Open Font License 1.1](https://openfontlicense.org), with the notices in their metadata.
