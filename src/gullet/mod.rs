@@ -459,7 +459,6 @@ fn replace_placeholders<'a>(
             output.push(*number);
             continue;
         }
-        // KaTeX crashes if the number is valid but larger than the number of arguments.
         let arg = parse_arg_number(number.text).and_then(|n| args.get(n - 1));
         let Some(arg) = arg else {
             return Err(ParseError::at("Not a valid argument number", number.loc));

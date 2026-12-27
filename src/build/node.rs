@@ -268,9 +268,9 @@ impl<'a> Node<'a> {
                 out.push_str("\" alt=\"");
                 write_escaped(alt, out);
                 out.push('"');
+                self.write_classes(out);
                 self.write_style(None, out);
-                // The quote is a mistake of KaTeX.
-                out.push_str("'/>");
+                out.push_str("/>");
             }
         }
         if let Some(glue) = self.glue.get() {

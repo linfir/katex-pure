@@ -3,7 +3,7 @@
 An unofficial port of [KaTeX](https://katex.org) to pure Rust, for rendering math on the server.
 It turns TeX into HTML without JavaScript, and its only dependency is `bumpalo`.
 
-The output is meant to be the same as KaTeX 0.19.1, byte for byte.
+The output is meant to be the same as KaTeX 0.19.4, byte for byte.
 It is compared with the real KaTeX on more than 33,000 formulas, and on random ones.
 
 Most of the port was written by [Claude](https://claude.com/claude-code).
@@ -35,9 +35,9 @@ assert!(html.starts_with("<span class=\"katex-display\">"));
 Pages also need the style sheet and the fonts of KaTeX.
 They are embedded in the `assets` module, as files to serve or to write next to your pages.
 Turn off the default `assets` feature to leave them out, about 280 KB.
-Then take them from the [0.19.1 release][release], since other versions may use different class names.
+Then take them from the [0.19.4 release][release], since other versions may use different class names.
 
-[release]: https://github.com/KaTeX/KaTeX/releases/tag/v0.19.1
+[release]: https://github.com/KaTeX/KaTeX/releases/tag/v0.19.4
 
 ## Errors
 
