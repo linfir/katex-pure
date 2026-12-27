@@ -3,6 +3,8 @@ use std::fmt;
 use crate::token::SourceLocation;
 
 /// An error in the TeX input.
+///
+/// Its [`Display`](fmt::Display) text is the message of KaTeX, with the position of the error if known.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ParseError {
     message: String,

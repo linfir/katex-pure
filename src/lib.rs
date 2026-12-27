@@ -1,4 +1,5 @@
-//! Port of KaTeX in pure Rust, for server-side rendering.
+#![doc = include_str!("../README.md")]
+#![warn(missing_docs)]
 
 mod build;
 mod data;
@@ -21,6 +22,22 @@ const ARENA_CAPACITY: usize = 16 * 1024;
 const HTML_RATIO: usize = 32;
 
 /// Render a TeX expression to HTML, like `katex.renderToString` with `output: "html"`.
+///
+/// The input is the formula alone, without `$` around it.
+///
+/// # Errors
+///
+/// Fails if the input is invalid, unless [`Options::throw_on_error`] is false.
+///
+/// # Examples
+///
+/// ```
+/// use katex_pure::{Options, render_to_string};
+///
+/// let html = render_to_string("x", &Options::default())?;
+/// assert!(html.contains("<span class=\"mord mathnormal\">x</span>"));
+/// # Ok::<(), katex_pure::ParseError>(())
+/// ```
 pub fn render_to_string(tex: &str, options: &Options) -> Result<String, ParseError> {
     let arena = Bump::with_capacity(ARENA_CAPACITY);
     let mut html = String::with_capacity(HTML_RATIO * tex.len());
