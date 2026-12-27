@@ -192,11 +192,19 @@ impl<'a> Builder<'a> {
         };
         let is_root = kind == GroupKind::Root;
         demote_operators(&children, is_root);
-        self.add_glue(&children, &glue_options, kind);
+        // The closing delimiter has the outer style.
+        let has_end_glue = kind == GroupKind::Delimited && !options.style.is_tight();
+        self.add_glue(&children, &glue_options, is_root, has_end_glue);
         Ok(children)
     }
 
-    fn add_glue(&self, nodes: &[NodeRef<'a>], options: &Options<'a>, kind: GroupKind) {
+    fn add_glue(
+        &self,
+        nodes: &[NodeRef<'a>],
+        options: &Options<'a>,
+        is_root: bool,
+        has_end_glue: bool,
+    ) {
         let make_glue = |space: u8| -> &'a Glue {
             let size = Measurement {
                 number: space.into(),
@@ -210,7 +218,7 @@ impl<'a> Builder<'a> {
         };
         // Only depends on the space, so share it between nodes.
         let mut cache: [Option<&'a Glue>; 6] = [None; 6];
-        let mut atoms = Atoms::new(kind == GroupKind::Root);
+        let mut atoms = Atoms::new(is_root);
         atoms.visit(nodes, &mut |atoms, node| {
             let (Some(prev), Some(class), Some(last)) = (
                 atoms.prev.and_then(AtomClass::of),
@@ -231,8 +239,7 @@ impl<'a> Builder<'a> {
             last.glue.set(Some(glue));
         });
         // The only space before a closing delimiter is after punctuation.
-        if kind == GroupKind::Delimited
-            && !options.style.is_tight()
+        if has_end_glue
             && atoms.prev.and_then(AtomClass::of) == Some(AtomClass::Punct)
             && let Some(last) = atoms.last
         {

@@ -112,6 +112,10 @@ fn punctuation_before_a_closing_delimiter() {
                 <span class=\"mspace\" style=\"margin-right:0.1667em;\"></span>\
                 <span class=\"mclose";
     assert!(html("\\left(a,\\right)").contains(glue));
+    // Only the style around the delimiters matters.
+    let count = |tex| html(tex).matches("mspace").count();
+    assert_eq!(count("\\scriptstyle\\left(\\textstyle,\\right)"), 0);
+    assert_eq!(count("\\left(\\scriptstyle,\\right)"), 1);
 }
 
 #[test]
