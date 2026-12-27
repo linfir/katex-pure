@@ -6,6 +6,8 @@ It turns TeX into HTML without JavaScript, and its only dependency is `bumpalo`.
 The output is meant to be the same as KaTeX 0.19.1, byte for byte.
 It is compared with the real KaTeX on more than 33,000 formulas, and on random ones.
 
+Most of the port was written by [Claude](https://claude.com/claude-code).
+
 ## Usage
 
 The crate is not on crates.io yet:
