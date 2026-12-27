@@ -2,7 +2,7 @@
 
 mod font_metrics;
 mod functions;
-mod index;
+pub mod index;
 mod macros;
 mod svg_paths;
 mod symbols;
