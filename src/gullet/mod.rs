@@ -74,6 +74,8 @@ pub struct MacroExpander<'a> {
     pub macros: Namespace<'a>,
     /// Upcoming tokens, in reverse order.
     stack: Vec<Token<'a>>,
+    /// An unused vector, kept to avoid allocating new ones.
+    spare: Vec<Token<'a>>,
     pub mode: Mode,
 }
 
@@ -99,7 +101,8 @@ impl<'a> MacroExpander<'a> {
             next_lexer_id: 1,
             lexer: Lexer::new(input, 0, options.strict),
             macros,
-            stack: Vec::new(),
+            stack: Vec::with_capacity(32),
+            spare: Vec::with_capacity(32),
             mode,
         }
     }
@@ -146,6 +149,7 @@ impl<'a> MacroExpander<'a> {
         };
         self.push_token(Token::new(Token::EOF, arg.end.loc));
         self.push_tokens(&arg.tokens);
+        self.spare = arg.tokens;
         let loc = SourceLocation::range(start.loc, arg.end.loc);
         Ok(Some(Token::new("", loc)))
     }
@@ -157,6 +161,13 @@ impl<'a> MacroExpander<'a> {
         Ok(())
     }
 
+    /// An empty vector, which may have some capacity.
+    fn take_spare(&mut self) -> Vec<Token<'a>> {
+        let mut tokens = std::mem::take(&mut self.spare);
+        tokens.clear();
+        tokens
+    }
+
     /// Consume a macro argument.
     /// It ends at the given delimiters, or is a single token or group if there are none.
     pub fn consume_arg(&mut self, delims: &[&str]) -> Result<MacroArg<'a>, ParseError> {
@@ -165,7 +176,7 @@ impl<'a> MacroExpander<'a> {
             self.consume_spaces()?;
         }
         let start = self.future()?;
-        let mut tokens = Vec::new();
+        let mut tokens = self.take_spare();
         let mut depth = 0;
         let mut matched = 0;
         let end = loop {
@@ -290,6 +301,9 @@ impl<'a> MacroExpander<'a> {
             let tokens = replace_placeholders(&expansion.tokens, &args, self.token_budget)?;
             self.stack.extend(tokens.into_iter().rev());
         }
+        if let Cow::Owned(tokens) = expansion.tokens {
+            self.spare = tokens;
+        }
         self.token_budget = self
             .token_budget
             .checked_sub(self.stack.len() - len)
@@ -372,7 +386,7 @@ impl<'a> MacroExpander<'a> {
         let id = self.next_lexer_id;
         self.next_lexer_id += 1;
         let mut lexer = Lexer::new(body, id, self.options.strict);
-        let mut tokens = Vec::new();
+        let mut tokens = self.take_spare();
         loop {
             let token = lexer.lex()?;
             if token.is_eof() {
@@ -468,12 +482,20 @@ fn parse_arg_number(text: &str) -> Option<usize> {
 
 /// Number of arguments of a macro given by its text.
 fn count_placeholders(body: &str) -> usize {
+    const NAMES: [&str; 9] = ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9"];
     if !body.contains('#') {
         return 0;
     }
-    let stripped = body.replace("##", "");
+    let stripped = if body.contains("##") {
+        Cow::Owned(body.replace("##", ""))
+    } else {
+        Cow::Borrowed(body)
+    };
     (1..)
-        .take_while(|n| stripped.contains(&format!("#{n}")))
+        .take_while(|&n| match NAMES.get(n - 1) {
+            Some(name) => stripped.contains(name),
+            None => stripped.contains(&format!("#{n}")),
+        })
         .count()
 }
 

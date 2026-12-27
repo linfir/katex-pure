@@ -297,7 +297,7 @@ impl<'a> Builder<'a> {
         }
 
         let root = Node::span(self.arena, &["katex-html"], children, None);
-        root.set_attribute("aria-hidden", "true");
+        root.set_attributes(&[("aria-hidden", "true")]);
         let (height, depth) = (root.height, root.depth);
         // Align the tag with the formula.
         if has_tag
@@ -344,8 +344,11 @@ impl<'a> Builder<'a> {
     pub fn error(&self, tex: &'a str, error: &ParseError, color: &str) -> NodeRef<'a> {
         let node = self.wrap(&["katex-error"], Node::symbol(self.arena, tex, &[]), None);
         let title = format!("ParseError: {error}");
-        node.set_attribute("title", self.arena.alloc_str(&title));
-        node.set_attribute("style", self.arena.alloc_str(&format!("color:{color}")));
+        let style = format!("color:{color}");
+        node.set_attributes(self.arena.alloc([
+            ("title", &*self.arena.alloc_str(&title)),
+            ("style", &*self.arena.alloc_str(&style)),
+        ]));
         node
     }
 

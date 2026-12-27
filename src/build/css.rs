@@ -1,5 +1,7 @@
 //! CSS values, formatted like KaTeX does.
 
+use std::fmt::Write;
+
 /// Value of a CSS property.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Value<'a> {
@@ -49,46 +51,35 @@ fn write_rounded(x: f64, out: &mut String) {
     let scaled = abs * 1e4;
     let floor = scaled.floor();
     let fraction = scaled - floor;
-    let rounded = if (fraction - 0.5).abs() > 1e-3 {
-        floor as u64 + u64::from(fraction > 0.5)
-    } else if is_tie(abs) {
-        floor as u64 + 1
-    } else {
-        // `scaled` is itself rounded, so let the standard library decide.
-        let digits = format!("{abs:.4}").replace('.', "");
-        digits.parse().expect("only digits")
-    };
+    let mut distance = fraction - 0.5;
+    if distance.abs() < 1e-3 {
+        // `scaled` is itself rounded, so add its exact error.
+        distance += abs.mul_add(1e4, -scaled);
+    }
+    // Ties go away from zero.
+    let rounded = floor as u64 + u64::from(distance >= 0.0);
     if rounded == 0 {
         return out.push('0');
     }
     if x < 0.0 {
         out.push('-');
     }
-    let mut buffer = [0; 20];
-    out.push_str(write_digits(rounded / 10_000, 1, &mut buffer));
-    let decimals = rounded % 10_000;
+    let push_digit = |digit: u64, out: &mut String| out.push(char::from(b'0' + digit as u8));
+    let (integer, mut decimals) = (rounded / 10_000, rounded % 10_000);
+    if integer < 10 {
+        push_digit(integer, out);
+    } else {
+        let _ = write!(out, "{integer}");
+    }
     if decimals != 0 {
         out.push('.');
-        out.push_str(write_digits(decimals, 4, &mut buffer).trim_end_matches('0'));
+        let mut unit = 1000;
+        while decimals != 0 {
+            push_digit(decimals / unit, out);
+            decimals %= unit;
+            unit /= 10;
+        }
     }
-}
-
-/// Whether a number is halfway between two multiples of 1e-4.
-/// It is then an odd multiple of 1/32, since no other multiple of 1/20000 is a float.
-fn is_tie(x: f64) -> bool {
-    let n = x * 32.0;
-    n.fract() == 0.0 && n % 2.0 == 1.0
-}
-
-/// Write an integer with at least `min_len` digits.
-fn write_digits(mut n: u64, min_len: usize, buffer: &mut [u8; 20]) -> &str {
-    let mut start = buffer.len();
-    while n > 0 || buffer.len() - start < min_len {
-        start -= 1;
-        buffer[start] = b'0' + (n % 10) as u8;
-        n /= 10;
-    }
-    std::str::from_utf8(&buffer[start..]).expect("only digits")
 }
 
 /// Write a number as JavaScript does, for those that are too large for `write_rounded`.
@@ -168,6 +159,22 @@ mod tests {
             (f64::NAN, "NaNem"),
         ] {
             assert_eq!(em(x), expected, "{x}");
+        }
+    }
+
+    /// The standard library rounds exactly, except that ties go to even.
+    #[test]
+    fn ems_near_ties() {
+        for i in 0..200_000_u32 {
+            let tie = (f64::from(i) + 0.5) / 1e4;
+            for x in [tie.next_down(), tie, tie.next_up(), tie * 3.7] {
+                let exact = format!("{x:.4}");
+                let is_tie = (x * 32.0).fract() == 0.0;
+                if !is_tie {
+                    let expected: f64 = exact.parse().unwrap();
+                    assert_eq!(em(x), format!("{expected}em"), "{x:e}");
+                }
+            }
         }
     }
 

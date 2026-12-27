@@ -18,7 +18,7 @@ pub type Children<'a> = BumpVec<'a, NodeRef<'a>>;
 pub struct Node<'a> {
     pub kind: Kind<'a>,
     /// The first one is often the math class.
-    /// Unlike in KaTeX, none is empty.
+    /// Unlike in KaTeX, none is empty, and they are already escaped.
     pub classes: BumpVec<'a, &'a str>,
     pub style: Style<'a>,
     /// Sizes are in ems.
@@ -48,7 +48,7 @@ pub enum Kind<'a> {
         /// Name of the HTML element.
         tag: &'static str,
         children: Children<'a>,
-        attributes: BumpVec<'a, (&'a str, &'a str)>,
+        attributes: &'a [(&'a str, &'a str)],
     },
     /// Children without an element of their own.
     Fragment {
@@ -132,11 +132,10 @@ impl<'a> Node<'a> {
         children: Children<'a>,
         options: Option<&Options<'a>>,
     ) -> NodeRef<'a> {
-        let attributes = BumpVec::new_in(arena);
         let kind = Kind::Span {
             tag: "span",
             children,
-            attributes,
+            attributes: &[],
         };
         let node = Node::new(arena, kind, classes);
         node.fit_children();
@@ -188,9 +187,9 @@ impl<'a> Node<'a> {
         self.set_style(name, Value::Em(value));
     }
 
-    pub fn set_attribute(&mut self, name: &'a str, value: &'a str) {
+    pub fn set_attributes(&mut self, list: &'a [(&'a str, &'a str)]) {
         match &mut self.kind {
-            Kind::Span { attributes, .. } => attributes.push((name, value)),
+            Kind::Span { attributes, .. } => *attributes = list,
             _ => unreachable!("only spans have attributes"),
         }
     }
@@ -247,7 +246,7 @@ impl<'a> Node<'a> {
                 out.push_str(tag);
                 self.write_classes(out);
                 self.write_style(None, out);
-                for (name, value) in attributes {
+                for (name, value) in *attributes {
                     out.push(' ');
                     out.push_str(name);
                     out.push_str("=\"");
@@ -288,7 +287,7 @@ impl<'a> Node<'a> {
             if i > 0 {
                 out.push(' ');
             }
-            write_escaped(class, out);
+            out.push_str(class);
         }
         out.push('"');
     }

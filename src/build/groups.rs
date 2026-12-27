@@ -4,7 +4,7 @@ use bumpalo::{collections::Vec as BumpVec, vec as bump_vec};
 
 use super::{
     Builder,
-    css::Value,
+    css::{Value, write_escaped},
     expression::{AtomClass, GroupKind, set_strut_size},
     node::{Kind, Node, NodeRef},
     options::{MathStyle, Options, TextFamily, TextShape, TextWeight, reset_size_class},
@@ -140,7 +140,7 @@ impl<'a> Builder<'a> {
                 if let Kind::Span { tag, .. } = &mut node.kind {
                     *tag = "a";
                 }
-                node.set_attribute("href", href);
+                node.set_attributes(self.arena.alloc([("href", *href)]));
                 Ok(node)
             }
             ParseNode::Html { attributes, body } => self.html(attributes, body, options),
@@ -462,10 +462,13 @@ impl<'a> Builder<'a> {
         let mut classes = bump_vec![in self.arena; "enclosing"];
         for (name, value) in attributes {
             if *name == "class" {
-                classes.extend(value.split_whitespace());
+                let mut escaped = String::new();
+                write_escaped(value, &mut escaped);
+                classes.extend(self.arena.alloc_str(&escaped).split_whitespace());
             }
         }
         let node = Node::span(self.arena, &classes, children, Some(options));
+        let mut others = BumpVec::with_capacity_in(attributes.len(), self.arena);
         for (name, value) in attributes {
             let is_forbidden =
                 |c: char| c.is_whitespace() || c < ' ' || matches!(c, '"' | '\'' | '>' | '/' | '=');
@@ -473,9 +476,10 @@ impl<'a> Builder<'a> {
                 return Err(ParseError::new(format!("Invalid attribute name '{name}'")));
             }
             if *name != "class" {
-                node.set_attribute(name, value);
+                others.push((*name, *value));
             }
         }
+        node.set_attributes(others.into_bump_slice());
         Ok(node)
     }
 
